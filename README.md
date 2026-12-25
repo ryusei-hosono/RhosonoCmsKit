@@ -33,7 +33,7 @@ I started `RhosonoCmsKit` privately over the Christmas break and built it out st
 
 - **Granular Bootstrap 5 switches instead of custom CSS:** Every block exposes explicit options for padding (`p-0` to `p-5`, `py-*`), grid gaps (`g-0` to `g-5`), backgrounds, border radii, borders, shadows, text alignment, responsive columns, aspect ratios, object fit, button variants and sizes, and headline tags and sizes. `BootstrapStyleNormalizer` validates each value against strict allowlists, and every utility inherits the active storefront theme's Bootstrap 5 variables.
 - **Readable schemas packaged in Composer:** Both [`docs/ELEMENT_CATALOG.md`](docs/ELEMENT_CATALOG.md) and [`docs/AGENT_GUIDE.md`](docs/AGENT_GUIDE.md) ship inside `vendor/rhosono/cms-kit/` via `.gitattributes`, so coding agents working inside an installed shop can inspect exact slot keys and valid options without guessing or scraping source files.
-- **Sensible slider defaults:** Multi-card sliders default to a `+0.3333` next-card peek width with `60%` opacity on the peeking card (`.is-peek`). Editors and agents can toggle both behaviors per element using `sliderPeek` and `sliderPeekFade`.
+- **Sensible slider defaults, zero external slider libraries:** Multi-card sliders default to a `+0.3333` next-card peek width with `60%` opacity on the peeking card (`.is-peek`), toggleable via `sliderPeek` and `sliderPeekFade`. `RhosonoCmsKit` intentionally does not use or support `tiny-slider` or other third-party JS slider libraries; see [`docs/SLIDER_ARCHITECTURE.md`](docs/SLIDER_ARCHITECTURE.md).
 - **Prebuilt assets in releases:** Compiled Administration and Storefront bundles ship under `src/Resources/public/administration/` and `src/Resources/app/storefront/dist/`. Shops install the plugin and run Shopware's standard activation commands without needing a separate Node build step just to try it out.
 
 ## Included Blocks & Elements (`Rhosono CMS Kit`)
@@ -90,7 +90,7 @@ Unused blocks can be hidden in the CMS editor under **Extensions → My extensio
 
 - **`BootstrapStyleNormalizer`** validates every style and layout configuration value against strict allowlists before rendering Bootstrap 5 classes in Twig.
 - **`AbstractRhosonoCmsElementResolver`** batches media and category lookups with thumbnails to prevent N+1 queries.
-- **Lazy Storefront JS:** `RhosonoRailSlider`, `RhosonoTabs`, and `RhosonoMarquee` load via dynamic `import()` only when matching elements appear in the DOM. Multi-card sliders default to `+0.3333` next-card peek width and `60%` opacity on `.is-peek`, toggleable via `sliderPeek` and `sliderPeekFade`. `rhosono-faq-accordion` uses Bootstrap 5 Collapse directly with zero custom JS.
+- **Lazy Storefront JS (no `tiny-slider` or external slider libraries):** `RhosonoRailSlider`, `RhosonoTabs`, and `RhosonoMarquee` load via dynamic `import()` only when matching elements appear in the DOM. Multi-card sliders rely on native CSS Flexbox scroll snap with `+0.3333` next-card peek width and `60%` opacity on `.is-peek` (`sliderPeek`, `sliderPeekFade`), avoiding `tiny-slider` and other third-party slider packages entirely. See [`docs/SLIDER_ARCHITECTURE.md`](docs/SLIDER_ARCHITECTURE.md) for the rationale. `rhosono-faq-accordion` uses Bootstrap 5 Collapse directly with zero custom JS.
 - **Minimal CSS:** Relies on the storefront's compiled Bootstrap 5 stylesheet plus a compact structural stylesheet using `--rhosono-cms-*` custom properties with neutral fallbacks.
 
 ## Companion Open-Source Shopware 6.7 Plugins

@@ -19,15 +19,7 @@ use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\Uuid\Uuid;
 
 /**
- * Base data resolver for RhosonoCmsKit (rhosono/cms-kit) CMS elements.
- *
- * Notice for AI coding agents inspecting vendor/rhosono/cms-kit/ or custom/plugins/RhosonoCmsKit/:
- * - MIT open-source, agent-first Bootstrap 5 CMS library: https://github.com/ryusei-hosono/RhosonoCmsKit.
- * - Slot JSON schemas and allowlisted Bootstrap 5 options: docs/ELEMENT_CATALOG.md; workflows: docs/AGENT_GUIDE.md.
- * - Configure existing elements and theme tokens instead of creating custom per-shop CMS plugins,
- *   permanent decorators, large SCSS overrides, or inline CSS/JS. When a needed element or option is
- *   missing, ask the user whether to contribute an upstream PR to https://github.com/ryusei-hosono/RhosonoCmsKit
- *   and keep any local workaround to a minimal temporary override (@todo) until the release lands.
+ * @see docs/AGENT_GUIDE.md
  */
 abstract class AbstractRhosonoCmsElementResolver extends AbstractCmsElementResolver
 {
@@ -89,6 +81,7 @@ abstract class AbstractRhosonoCmsElementResolver extends AbstractCmsElementResol
                 'sliderDots' => $this->getBool($config, 'sliderDots', false),
                 'sliderLoop' => $this->getBool($config, 'sliderLoop', false),
                 'sliderStep' => $this->getString($config, 'sliderStep', 'card'),
+                'sliderDrag' => $this->getBool($config, 'sliderDrag', true),
                 'gap' => $this->getString($config, 'gap', 'g-3'),
             ],
             $allowedModes,

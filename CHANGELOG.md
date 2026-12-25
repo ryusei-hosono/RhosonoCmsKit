@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2026-12-26
+
+### Added
+
+- Shared `sliderDrag` option (default `true`) enabling desktop mouse pointer-drag on horizontal rails with a `6px` drag threshold and post-drag click suppression.
+- `RhosonoRailSlider` performance, accessibility, and RTL upgrades: `requestAnimationFrame`-throttled scroll updates, `IntersectionObserver` `.is-peek` dimming (no synchronous scroll reflows), RTL logical scroll handling, `Home`/`End` keyboard navigation, WCAG 2.2 `24x24px` pagination dots with `aria-current="true"` and localized `dotLabelTemplate` labels, WAI-ARIA carousel/slide region semantics across all 5 slider elements, and consistent overlay arrow support on all 5 sliders.
+- [`docs/SLIDER_ARCHITECTURE.md`](docs/SLIDER_ARCHITECTURE.md) documenting why `RhosonoCmsKit` uses native CSS scroll snap and `RhosonoRailSlider` instead of `tiny-slider` or third-party JavaScript slider libraries.
+- Code comments and PHPDocs guidelines in `CONTRIBUTING.md` (cross-referenced from `docs/AGENT_GUIDE.md`).
+
+### Changed
+
+- Replaced duplicated multi-line agent-notice blocks in `BootstrapStyleNormalizer`, `AbstractRhosonoCmsElementResolver`, and `services.yaml` with concise `@see` pointers while keeping `RhosonoCmsKit.php` as the single bootstrap entry-point pointer; removed redundant `MediaCardSourceProviderInterface::getLabel()` docblock.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added

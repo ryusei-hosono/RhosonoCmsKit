@@ -19,9 +19,6 @@ interface MediaCardSourceProviderInterface
      */
     public function getKey(): string;
 
-    /**
-     * Human-readable label describing the card source.
-     */
     public function getLabel(): string;
 
     /**

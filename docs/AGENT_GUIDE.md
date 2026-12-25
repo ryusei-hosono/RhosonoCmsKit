@@ -16,6 +16,7 @@ Do not do the following in a shop project that installs `RhosonoCmsKit`:
 - **Do not write permanent decorators** on `BootstrapStyleNormalizer` or any `*CmsElementResolver` class. Permanent decorators drift silently across plugin updates and break upstream fixes.
 - **Do not add large custom SCSS overrides** to restyle padding, gaps, backgrounds, borders, shadows, radii, typography scale, or button variants. Those are first-class slot options.
 - **Do not inject inline `<style>`, `style="..."`, or `<script>` tags** into CMS content or block templates. Inline markup bypasses theme variables, breaks CSP expectations, and cannot be maintained cleanly by editors.
+- **Do not introduce `tiny-slider` or third-party JavaScript slider libraries** (Swiper, Splide, Glide, etc.). `RhosonoCmsKit` intentionally uses native CSS Flexbox scroll snap with `RhosonoRailSlider` instead. Read [SLIDER_ARCHITECTURE.md](SLIDER_ARCHITECTURE.md) before modifying slider behavior.
 
 ---
 
@@ -153,7 +154,7 @@ If a PHP adapter is unavoidable, annotate the class header with the same `@todo 
 
 ### File-by-File Blueprint for an Upstream PR
 
-Follow this checklist when adding a new shared option or a new CMS block/element in `RhosonoCmsKit`.
+Follow this checklist when adding a new shared option or a new CMS block/element in `RhosonoCmsKit`. Follow the **Comments & PHPDocs** rule in [CONTRIBUTING.md](../CONTRIBUTING.md): no WHAT-comments or copied agent notices in internal classes/YAML; preserve PHPStan `level: max` type annotations and genuine WHY-comments.
 
 #### Adding a Shared Style or Layout Option
 
@@ -174,7 +175,7 @@ Follow this checklist when adding a new shared option or a new CMS block/element
 4. **Storefront Twig:**
    - `src/Resources/views/storefront/block/cms-block-rhosono-<slug>.html.twig` rendering `block.slots.getSlot('content')`.
    - `src/Resources/views/storefront/element/cms-element-rhosono-<slug>.html.twig` using Bootstrap 5 classes and optional partials under `rhosono-cms-kit/`.
-5. **Storefront JS (only if interactive):** add a lazy-loaded `window.PluginBaseClass` plugin under `src/Resources/app/storefront/src/plugin/` and register it with `PluginManager.register()` in `src/Resources/app/storefront/src/main.js`. Respect `prefers-reduced-motion`.
+5. **Storefront JS (only if interactive):** add a lazy-loaded `window.PluginBaseClass` plugin under `src/Resources/app/storefront/src/plugin/` and register it with `PluginManager.register()` in `src/Resources/app/storefront/src/main.js`. Respect `prefers-reduced-motion`. For horizontal rails, reuse `RhosonoRailSlider` and never add `tiny-slider`, Swiper, Splide, or other external slider libraries (see [SLIDER_ARCHITECTURE.md](SLIDER_ARCHITECTURE.md)).
 6. **Administration 3-Tab Config:**
    - `src/Resources/app/administration/src/module/sw-cms/configs/<slug>.html.twig` with `content`, `layout`, and `style` tabs reusing `<rhosono-cms-layout-config>` (if repeating items) and `<rhosono-cms-style-config>`.
    - Register the block and element in `src/Resources/app/administration/src/main.js` via `registerKitBlock(...)`.

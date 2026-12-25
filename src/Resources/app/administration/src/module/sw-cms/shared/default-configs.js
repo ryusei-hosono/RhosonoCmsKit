@@ -47,6 +47,7 @@ export function createLayoutDefaults(displayMode = 'grid', overrides = {}) {
         sliderDots: staticField(false),
         sliderLoop: staticField(false),
         sliderStep: staticField('card'),
+        sliderDrag: staticField(true),
         ...Object.fromEntries(
             Object.entries(overrides).map(([key, value]) => [
                 key,

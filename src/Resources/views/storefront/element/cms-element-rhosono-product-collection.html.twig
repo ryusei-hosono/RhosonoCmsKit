@@ -8,6 +8,7 @@
         {% set boxDisplayMode = style.objectFitClass == 'object-fit-cover' ? 'cover' : 'contain' %}
         {% set activeTabClass = style.primaryButtonClasses|replace({'btn ': ''}) %}
         {% set inactiveTabClass = style.secondaryButtonClasses|replace({'btn ': ''}) %}
+        {% set carouselLabel = data.headline ?: ('rhosonoCmsKit.slider.carouselFallbackLabel'|trans|sw_sanitize) %}
 
         <section
             {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
@@ -18,7 +19,7 @@
                 data-rhosono-tab-inactive="{{ inactiveTabClass }}"
             {% elseif isSlider %}
                 data-rhosono-rail
-                data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade, step: layout.sliderStep }|json_encode|e('html_attr') }}"
+                data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade, step: layout.sliderStep, drag: layout.sliderDrag, dotLabelTemplate: ('rhosonoCmsKit.slider.goToSlide'|trans|sw_sanitize) }|json_encode|e('html_attr') }}"
             {% endif %}
         >
             {% if style.containerWidthClass %}<div class="{{ style.containerWidthClass }}">{% endif %}
@@ -84,12 +85,17 @@
                         role="tabpanel"
                         data-rhosono-tab-panel="{{ tab.key }}"
                         {% if not loop.first %}hidden{% endif %}
-                        {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade, step: layout.sliderStep }|json_encode|e('html_attr') }}"{% endif %}
+                        {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade, step: layout.sliderStep, drag: layout.sliderDrag, dotLabelTemplate: ('rhosonoCmsKit.slider.goToSlide'|trans|sw_sanitize) }|json_encode|e('html_attr') }}"{% endif %}
                     {% endif %}
                 >
                     {% if tab.products|length > 0 %}
                         {% if isSlider %}
-                            <div class="position-relative">
+                            <div
+                                class="position-relative"
+                                role="region"
+                                aria-roledescription="{{ 'rhosonoCmsKit.slider.carouselRoleDescription'|trans|sw_sanitize }}"
+                                aria-label="{{ carouselLabel }}"
+                            >
                                 {% if layout.sliderArrows == 'overlay' %}
                                     <button type="button" class="btn btn-light btn-sm rounded-circle shadow-sm rhosono-rail-btn rhosono-rail-btn--prev" data-rhosono-rail-prev aria-label="{{ 'rhosonoCmsKit.slider.previous'|trans|sw_sanitize }}">&lsaquo;</button>
                                     <button type="button" class="btn btn-light btn-sm rounded-circle shadow-sm rhosono-rail-btn rhosono-rail-btn--next" data-rhosono-rail-next aria-label="{{ 'rhosonoCmsKit.slider.next'|trans|sw_sanitize }}">&rsaquo;</button>
@@ -98,13 +104,17 @@
                                     class="rhosono-rail"
                                     style="{{ layout.railCssVars }}"
                                     tabindex="0"
-                                    role="group"
-                                    aria-roledescription="carousel"
-                                    {% if data.headline %}aria-label="{{ data.headline }}"{% endif %}
+                                    aria-label="{{ carouselLabel }}"
                                     data-rhosono-rail-track
                                 >
                                     {% for product in tab.products %}
-                                        <div class="rhosono-rail__item{{ layout.sliderPeek and layout.sliderPeekFade and loop.index > layout.colsDesktop ? ' is-peek' : '' }}" data-rhosono-rail-slide>
+                                        <div
+                                            class="rhosono-rail__item{{ layout.sliderPeek and layout.sliderPeekFade and loop.index > layout.colsDesktop ? ' is-peek' : '' }}"
+                                            role="group"
+                                            aria-roledescription="{{ 'rhosonoCmsKit.slider.slideRoleDescription'|trans|sw_sanitize }}"
+                                            aria-label="{{ 'rhosonoCmsKit.slider.slidePosition'|trans({ '%index%': loop.index, '%total%': loop.length })|sw_sanitize }}"
+                                            data-rhosono-rail-slide
+                                        >
                                             {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {
                                                 product: product,
                                                 layout: data.boxLayout,
@@ -114,7 +124,7 @@
                                     {% endfor %}
                                 </div>
                                 {% if layout.sliderDots %}
-                                    <div class="d-flex justify-content-center gap-2 mt-3" data-rhosono-rail-dots></div>
+                                    <div class="d-flex justify-content-center gap-2 mt-3" role="group" aria-label="{{ 'rhosonoCmsKit.slider.paginationLabel'|trans|sw_sanitize }}" data-rhosono-rail-dots></div>
                                 {% endif %}
                             </div>
                         {% else %}

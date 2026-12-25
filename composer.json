@@ -1,7 +1,7 @@
 {
     "name": "rhosono/cms-kit",
     "description": "Modular Bootstrap 5 CMS element and block library for Shopware 6.7 with grid and slider layouts, responsive columns, spacing utilities, and automatic FAQPage JSON-LD.",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "type": "shopware-platform-plugin",
     "license": "MIT",
     "keywords": [

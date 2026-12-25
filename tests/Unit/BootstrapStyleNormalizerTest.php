@@ -98,6 +98,7 @@ final class BootstrapStyleNormalizerTest extends TestCase
         self::assertSame('overlay', $layout->getSliderArrows());
         self::assertTrue($layout->isSliderDots());
         self::assertTrue($layout->isSliderLoop());
+        self::assertTrue($layout->isSliderDrag());
     }
 
     public function testNormalizeLayoutAllowsDisablingSliderPeek(): void
@@ -171,5 +172,20 @@ final class BootstrapStyleNormalizerTest extends TestCase
         self::assertSame('page', $layout->getSliderStep());
         self::assertStringContainsString('row-cols-md-5', $layout->getGridRowClasses());
         self::assertStringContainsString('--rhosono-cols-md: 5.3333; --rhosono-gaps-md: 5;', $layout->getRailCssVars());
+    }
+
+    public function testNormalizeLayoutAllowsDisablingSliderDrag(): void
+    {
+        $layout = $this->normalizer->normalizeLayout(
+            [
+                'displayMode' => 'slider',
+                'sliderDrag' => false,
+            ],
+            ['grid', 'slider'],
+            'grid',
+            6,
+        );
+
+        self::assertFalse($layout->isSliderDrag());
     }
 }

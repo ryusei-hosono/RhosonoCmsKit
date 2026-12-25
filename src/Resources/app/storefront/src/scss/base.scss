@@ -109,6 +109,26 @@
         display: none;
     }
 
+    &:focus-visible {
+        outline: 2px solid var(--bs-primary, #0d6efd);
+        outline-offset: 2px;
+    }
+
+    &.is-draggable {
+        cursor: grab;
+    }
+
+    &.is-dragging {
+        cursor: grabbing;
+        scroll-snap-type: none;
+        scroll-behavior: auto;
+        user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        scroll-behavior: auto;
+    }
+
     &__item {
         --rhosono-gap-total: calc(
             var(--rhosono-rail-gap) * var(--rhosono-gaps)
@@ -170,15 +190,40 @@
 }
 
 .rhosono-rail-dot {
-    width: 0.625rem;
-    height: 0.625rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
     border-radius: 999px;
     border: 0;
     padding: 0;
-    background-color: var(--bs-border-color, #cbd5e1);
+    background-color: transparent;
+    cursor: pointer;
 
-    &.is-active {
+    &::after {
+        content: '';
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 999px;
+        background-color: var(--bs-border-color, #cbd5e1);
+        transition: background-color 150ms ease;
+    }
+
+    &.is-active::after {
         background-color: var(--bs-primary, #0d6efd);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--bs-primary, #0d6efd);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::after {
+            transition: none;
+        }
     }
 }
 

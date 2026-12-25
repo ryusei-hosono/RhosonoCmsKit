@@ -92,6 +92,7 @@
             "sliderStep": "Slider-Schrittweite",
             "sliderDots": "Pagination-Punkte anzeigen",
             "sliderLoop": "Endlosschleife (Loop)",
+            "sliderDrag": "Maus-Ziehen auf Desktop aktivieren",
             "stageHint": "Inhalt, Layout-Modus und Bootstrap-5-Abstände über das Zahnrad-Icon anpassen."
         },
         "heroSplit": {

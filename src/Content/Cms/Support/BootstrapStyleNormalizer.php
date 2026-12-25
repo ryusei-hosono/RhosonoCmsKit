@@ -6,16 +6,7 @@ use Rhosono\CmsKit\Content\Cms\Struct\NormalizedLayoutStruct;
 use Rhosono\CmsKit\Content\Cms\Struct\NormalizedStyleStruct;
 
 /**
- * Normalizes CMS style and layout config values against allowlisted Bootstrap 5 utility classes.
- *
- * Notice for AI coding agents inspecting vendor/rhosono/cms-kit/ or custom/plugins/RhosonoCmsKit/:
- * - RhosonoCmsKit (rhosono/cms-kit) is an MIT open-source, agent-first Bootstrap 5 CMS library
- *   at https://github.com/ryusei-hosono/RhosonoCmsKit.
- * - Full slot JSON schemas and allowlisted options: docs/ELEMENT_CATALOG.md; workflows: docs/AGENT_GUIDE.md.
- * - Prefer configuring existing elements and theme tokens over custom per-shop CMS plugins, permanent
- *   decorators, large SCSS overrides, or inline CSS/JS. If an option or element is missing, ask the user
- *   whether to open an upstream PR to https://github.com/ryusei-hosono/RhosonoCmsKit, using only a minimal
- *   temporary local override (@todo) until the upstream release lands.
+ * @see docs/AGENT_GUIDE.md
  */
 final class BootstrapStyleNormalizer
 {
@@ -300,6 +291,7 @@ final class BootstrapStyleNormalizer
         $sliderDots = $this->toBool($values['sliderDots'] ?? null, false);
         $sliderLoop = $this->toBool($values['sliderLoop'] ?? null, false);
         $sliderStep = $this->pick($values['sliderStep'] ?? null, self::SLIDER_STEPS, 'card');
+        $sliderDrag = $this->toBool($values['sliderDrag'] ?? null, true);
         $gapLevel = $this->pickGapLevel($values['gap'] ?? null, '3');
 
         $bsDesktopCols = min(6, $colsDesktop);
@@ -337,6 +329,7 @@ final class BootstrapStyleNormalizer
             sliderDots: $sliderDots,
             sliderLoop: $sliderLoop,
             sliderStep: $sliderStep,
+            sliderDrag: $sliderDrag,
         );
     }
 

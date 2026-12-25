@@ -79,6 +79,8 @@ Every URL config field (`primaryUrl`, `secondaryUrl`, `footerUrl`, `contactUrl`,
 
 Elements with repeating items (`rhosono-media-cards`, `rhosono-product-collection`, `rhosono-logo-strip`, `rhosono-process-steps`, `rhosono-reviews`) pass layout fields through `BootstrapStyleNormalizer::normalizeLayout()`.
 
+Horizontal sliders use native CSS Flexbox scroll snap with `RhosonoRailSlider` rather than `tiny-slider` or any external slider library; see [SLIDER_ARCHITECTURE.md](SLIDER_ARCHITECTURE.md).
+
 | Field | Type | Allowed values / range | Normalizer default | Notes |
 | --- | --- | --- | --- | --- |
 | `displayMode` | `string` | Element-specific allowlist (see per-element tables) | Element-specific | Invalid values fall back to the element default |
@@ -89,7 +91,10 @@ Elements with repeating items (`rhosono-media-cards`, `rhosono-product-collectio
 | `sliderPeekFade` | `bool` | `true`, `false` | `true` | Forced to `false` when `sliderPeek` is `false`. Adds `.is-peek` (`opacity: var(--rhosono-cms-peek-opacity, 0.6)`) to partially visible edge cards |
 | `sliderArrows` | `string` | `header`, `overlay`, `none` | `header` | See per-element notes below for template arrow placement |
 | `sliderDots` | `bool` | `true`, `false` | `false` | Rendered by `rhosono-media-cards`, `rhosono-product-collection`, and `rhosono-reviews` |
-| `sliderLoop` | `bool` | `true`, `false` | `false` | Passed to `RhosonoRailSlider` JS plugin (`data-rhosono-rail-options`) |
+| `sliderLoop` | `bool` | `true`, `false` | `false` | Passed to `RhosonoRailSlider` via `data-rhosono-rail-options` (no DOM cloning) |
+| `sliderDrag` | `bool` | `true`, `false` | `true` | Enables desktop mouse pointer-drag (`pointerType === 'mouse'`, `6px` threshold, post-drag click suppression) in `RhosonoRailSlider` via `data-rhosono-rail-options` |
+
+Templates also pass `dotLabelTemplate` in `data-rhosono-rail-options` (localized from the `rhosonoCmsKit.slider.goToSlide` snippet using `%index%` and `%total%` placeholders) so pagination dots carry translated `aria-label` strings.
 
 How `sliderPeek` affects `--rhosono-cols-*` and `--rhosono-gaps-*`:
 

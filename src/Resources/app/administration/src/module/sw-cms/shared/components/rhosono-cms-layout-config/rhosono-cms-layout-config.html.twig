@@ -87,6 +87,13 @@
                 :label="$t('rhosonoCmsKit.common.sliderLoop')"
                 @update:model-value="emitUpdate"
             />
+
+            <mt-switch
+                v-if="element.config.sliderDrag"
+                v-model="element.config.sliderDrag.value"
+                :label="$t('rhosonoCmsKit.common.sliderDrag')"
+                @update:model-value="emitUpdate"
+            />
         </div>
     </template>
 

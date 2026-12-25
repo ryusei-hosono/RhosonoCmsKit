@@ -92,6 +92,7 @@
             "sliderStep": "Slider arrow step",
             "sliderDots": "Show pagination dots",
             "sliderLoop": "Loop slider",
+            "sliderDrag": "Enable desktop mouse drag",
             "stageHint": "Configure content, layout mode, and Bootstrap 5 spacing via the element gear icon."
         },
         "heroSplit": {

@@ -2,7 +2,13 @@
     "rhosonoCmsKit": {
         "slider": {
             "previous": "Previous",
-            "next": "Next"
+            "next": "Next",
+            "carouselRoleDescription": "carousel",
+            "carouselFallbackLabel": "Content slider",
+            "slideRoleDescription": "slide",
+            "slidePosition": "%index% of %total%",
+            "paginationLabel": "Choose slide position",
+            "goToSlide": "Go to position %index% of %total%"
         },
         "reviews": {
             "ratingAria": "%rating% out of 5 stars",
