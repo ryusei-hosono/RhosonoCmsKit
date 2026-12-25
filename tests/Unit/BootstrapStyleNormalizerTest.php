@@ -132,4 +132,44 @@ final class BootstrapStyleNormalizerTest extends TestCase
         self::assertSame('', $this->normalizer->sanitizeUrl('javascript:alert(1)'));
         self::assertSame('', $this->normalizer->sanitizeUrl('//evil.example.com'));
     }
+
+    public function testNormalizeStyleSupportsCardBackgroundContainerWidthAndMediaOptions(): void
+    {
+        $style = $this->normalizer->normalizeStyle([
+            'cardBackground' => 'bg-dark text-white',
+            'cardPadding' => 'p-0',
+            'containerWidth' => 'rhosono-container-narrow',
+            'objectPosition' => 'rhosono-pos-center-top',
+            'mediaBlend' => 'multiply',
+        ]);
+
+        self::assertSame('bg-dark text-white', $style->getCardBackgroundClass());
+        self::assertSame('p-0', $style->getCardPaddingClass());
+        self::assertTrue($style->isCardDarkSurface());
+        self::assertStringContainsString('bg-dark text-white', $style->getCardClasses());
+        self::assertSame('rhosono-container-narrow', $style->getContainerWidthClass());
+        self::assertSame('rhosono-pos-center-top', $style->getObjectPositionClass());
+        self::assertSame('rhosono-media-multiply', $style->getMediaBlendClass());
+    }
+
+    public function testNormalizeLayoutAllowsFiveTabletColumnsAndSliderStep(): void
+    {
+        $layout = $this->normalizer->normalizeLayout(
+            [
+                'displayMode' => 'slider',
+                'colsMobile' => 2,
+                'colsTablet' => 5,
+                'colsDesktop' => 5,
+                'sliderStep' => 'page',
+            ],
+            ['grid', 'slider'],
+            'grid',
+            8,
+        );
+
+        self::assertSame(5, $layout->getColsTablet());
+        self::assertSame('page', $layout->getSliderStep());
+        self::assertStringContainsString('row-cols-md-5', $layout->getGridRowClasses());
+        self::assertStringContainsString('--rhosono-cols-md: 5.3333; --rhosono-gaps-md: 5;', $layout->getRailCssVars());
+    }
 }

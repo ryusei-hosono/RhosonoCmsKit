@@ -38,8 +38,11 @@
             "primaryUrl": "Primary button URL",
             "secondaryLabel": "Secondary button label",
             "secondaryUrl": "Secondary button URL",
+            "headerLinkLabel": "Header link label",
+            "headerLinkUrl": "Header link URL",
             "footerLabel": "Footer link label",
             "footerUrl": "Footer link URL",
+            "showLinkArrow": "Show trailing arrow",
             "addItem": "Add item",
             "moveUp": "Move up",
             "moveDown": "Move down",
@@ -69,12 +72,16 @@
             "cardPadding": "Card padding",
             "gap": "Grid / item gap",
             "background": "Background",
+            "cardBackground": "Card background",
+            "containerWidth": "Inner container width",
             "borderRadius": "Border radius",
             "border": "Border",
             "shadow": "Shadow",
             "textAlign": "Text alignment",
             "aspectRatio": "Aspect ratio",
             "objectFit": "Image / video fit",
+            "objectPosition": "Focal point (object-position)",
+            "mediaBlend": "Media blend mode",
             "displayMode": "Display mode",
             "colsMobile": "Columns mobile (xs)",
             "colsTablet": "Columns tablet (md)",
@@ -82,6 +89,7 @@
             "sliderPeek": "Next card peek (+0.33)",
             "sliderPeekFade": "Dim peeking card (60% opacity)",
             "sliderArrows": "Slider arrows",
+            "sliderStep": "Slider arrow step",
             "sliderDots": "Show pagination dots",
             "sliderLoop": "Loop slider",
             "stageHint": "Configure content, layout mode, and Bootstrap 5 spacing via the element gear icon."
@@ -94,10 +102,19 @@
             "posterMedia": "Video poster image (optional)",
             "badgeTitle": "Floating badge title",
             "badgeSubtitle": "Floating badge subtitle",
+            "badgeUrl": "Badge link URL (optional)",
+            "badgePosition": "Badge corner position",
+            "kickerStyle": "Kicker style",
+            "mobileMediaFirst": "Media above text on mobile",
+            "mediaEdgeToEdge": "Edge-to-edge split media",
+            "loadOriginalImage": "Load original image file",
+            "mediaUrl": "Media link URL (optional)",
+            "bullets": "Bullet points",
             "kpis": "KPIs"
         },
         "mediaCards": {
             "cardStyle": "Card layout",
+            "mediaMaxHeight": "Tile max media height (px)",
             "sourceMode": "Data source",
             "parentCategory": "Parent category",
             "maxItems": "Max items",
@@ -106,8 +123,15 @@
         },
         "productCollection": {
             "boxLayout": "Product card layout",
+            "tabsLayout": "Tab bar position",
             "respectCloseout": "Hide out-of-stock closeouts",
             "deduplicateVariants": "Prefer parent products",
+            "requireCoverImage": "Require cover image",
+            "fallbackToLatest": "Fallback to latest products if empty",
+            "footnoteText": "Footnote text (e.g. VAT / shipping)",
+            "footnoteLinkLabel": "Footnote link label",
+            "footnoteLinkUrl": "Footnote link URL",
+            "emptyMessage": "Empty tab message",
             "tabs": "Tabs / Sources",
             "sourceType": "Source type",
             "productStream": "Dynamic product group",
@@ -116,6 +140,8 @@
             "limit": "Max products"
         },
         "logoStrip": {
+            "itemStyle": "Item presentation",
+            "itemMinHeight": "Min tile height (px)",
             "grayscaleHover": "Grayscale with color on hover",
             "logoMaxHeight": "Max logo height (px)",
             "items": "Logos"
@@ -131,9 +157,14 @@
         "faqAccordion": {
             "layoutVariant": "FAQ layout",
             "accordionStyle": "Accordion style",
+            "accordionIcon": "Toggle icon style",
+            "allowHtml": "Render sanitized HTML in answers",
             "firstOpen": "Open first item by default",
             "allowMultiple": "Allow multiple open items",
             "emitJsonLd": "Output FAQPage JSON-LD",
+            "itemOpen": "Open initially",
+            "secondaryMedia": "Second media (optional collage)",
+            "secondaryMediaAlt": "Second media alt text",
             "contactLabel": "Contact box label",
             "contactValue": "Contact box text",
             "contactUrl": "Contact box link (tel:/mailto:/URL)",
@@ -144,6 +175,8 @@
         "reviews": {
             "showAggregate": "Show aggregate star rating",
             "aggregateSource": "Aggregate source",
+            "aggregateScope": "Review scope",
+            "summaryLayout": "Summary layout",
             "itemsSource": "Review cards source",
             "fallbackRating": "Fallback rating (0–5)",
             "fallbackCount": "Fallback review count",
@@ -158,7 +191,15 @@
             "meta": "Meta / Date"
         },
         "ctaBanner": {
-            "bannerLayout": "Banner alignment"
+            "bannerLayout": "Banner alignment",
+            "actionsLayout": "Buttons layout",
+            "highlightLabel": "Highlight / phone label",
+            "highlightUrl": "Highlight URL (tel:/mailto:/URL)",
+            "highlightMeta": "Highlight meta / hours",
+            "secondaryKicker": "Column 2 kicker",
+            "secondaryHeadline": "Column 2 headline",
+            "secondaryText": "Column 2 text",
+            "showDivider": "Show divider between columns"
         }
     }
 }

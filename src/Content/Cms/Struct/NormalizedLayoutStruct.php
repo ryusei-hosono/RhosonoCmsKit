@@ -18,6 +18,7 @@ final class NormalizedLayoutStruct extends Struct
         private readonly string $sliderArrows,
         private readonly bool $sliderDots,
         private readonly bool $sliderLoop,
+        private readonly string $sliderStep = 'card',
     ) {
     }
 
@@ -74,6 +75,11 @@ final class NormalizedLayoutStruct extends Struct
     public function isSliderLoop(): bool
     {
         return $this->sliderLoop;
+    }
+
+    public function getSliderStep(): string
+    {
+        return $this->sliderStep;
     }
 
     public function getApiAlias(): string

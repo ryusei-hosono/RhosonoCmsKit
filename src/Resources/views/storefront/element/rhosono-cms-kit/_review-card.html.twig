@@ -1,17 +1,18 @@
 <article class="card h-100 {{ style.cardClasses }}">
     <div class="card-body d-flex flex-column p-0">
         {% set fill = (item.rating / 5 * 100)|round(1) %}
-        <span class="rhosono-stars mb-2" style="--rhosono-star-fill: {{ fill }}%;" role="img" aria-label="{{ 'rhosonoCmsKit.reviews.ratingAria'|trans({ '%rating%': item.rating|number_format(1, '.', '') })|sw_sanitize }}"></span>
+        {% set sep = decimalSep|default('.') %}
+        <span class="rhosono-stars mb-2" style="--rhosono-star-fill: {{ fill }}%;" role="img" aria-label="{{ 'rhosonoCmsKit.reviews.ratingAria'|trans({ '%rating%': item.rating|number_format(1, sep, '') })|sw_sanitize }}"></span>
         {% if item.title %}
-            <h3 class="h6 mb-2">{{ item.title }}</h3>
+            <h3 class="h6 mb-2 {{ style.isCardDarkSurface ? 'text-white' : '' }}">{{ item.title }}</h3>
         {% endif %}
         {% if item.content %}
-            <p class="small text-body-secondary mb-3 flex-grow-1">{{ item.content }}</p>
+            <p class="small mb-3 flex-grow-1 {{ style.isCardDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ item.content }}</p>
         {% endif %}
-        <div class="d-flex justify-content-between align-items-center small pt-2 border-top mt-auto">
+        <div class="d-flex justify-content-between align-items-center small pt-2 border-top mt-auto {{ style.isCardDarkSurface ? 'border-light border-opacity-25 text-white' : '' }}">
             <span class="fw-semibold">{{ item.author }}</span>
             {% if item.meta %}
-                <span class="text-body-secondary">{{ item.meta }}</span>
+                <span class="{{ style.isCardDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ item.meta }}</span>
             {% endif %}
         </div>
     </div>

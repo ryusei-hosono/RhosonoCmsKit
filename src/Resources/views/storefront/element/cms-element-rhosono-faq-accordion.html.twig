@@ -4,74 +4,187 @@
         {% set style = data.style %}
         {% set accordionId = 'rhosono-faq-' ~ element.id %}
         {% set isSplit = data.layoutVariant == 'split-4-8' %}
+        {% set isMediaSplit = data.layoutVariant == 'split-media-right' or data.layoutVariant == 'split-media-left' %}
         {% set isFlush = data.accordionStyle == 'flush' %}
+        {% set accordionIconClass = data.accordionIcon == 'plus' ? 'rhosono-accordion-plus' : '' %}
 
         <section
             {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
             class="cms-element-rhosono-faq-accordion rhosono-cms-kit {{ style.wrapperClasses }}"
         >
-            <div class="{{ isSplit ? 'row ' ~ style.gapGridClass : '' }}">
-                {% if isSplit or data.headline or data.lead or (data.contactLabel and data.contactValue) %}
-                    <div class="{{ isSplit ? 'col-lg-4' : 'mb-4' }}">
+            {% if style.containerWidthClass %}<div class="{{ style.containerWidthClass }}">{% endif %}
+
+            {% if isMediaSplit %}
+                <div class="row align-items-center {{ style.gapGridClass }}">
+                    <div class="col-lg-6 {{ data.layoutVariant == 'split-media-left' ? 'order-lg-2' : 'order-lg-1' }}">
                         {% if data.headline %}
                             <{{ style.headlineTag }} class="mb-2 {{ style.headlineSizeClass }}">{{ data.headline }}</{{ style.headlineTag }}>
                         {% endif %}
                         {% if data.lead %}
-                            <p class="mb-3 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ data.lead }}</p>
+                            <p class="mb-4 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ data.lead }}</p>
                         {% endif %}
-                        {% if data.contactLabel or data.contactValue %}
-                            <div class="p-3 bg-body-tertiary text-body {{ style.borderRadiusClass }}">
-                                {% if data.contactLabel %}
-                                    <div class="small text-body-secondary mb-1">{{ data.contactLabel }}</div>
-                                {% endif %}
-                                {% if data.contactUrl %}
-                                    <a href="{{ data.contactUrl }}" class="fw-semibold text-decoration-none">{{ data.contactValue ?: data.contactUrl }}</a>
-                                {% else %}
-                                    <div class="fw-semibold">{{ data.contactValue }}</div>
-                                {% endif %}
-                            </div>
-                        {% endif %}
-                    </div>
-                {% endif %}
-
-                <div class="{{ isSplit ? 'col-lg-8' : '' }}">
-                    <div class="accordion {{ isFlush ? 'accordion-flush' : 'd-flex flex-column ' ~ style.gapFlexClass }}" id="{{ accordionId }}">
-                        {% for item in data.items %}
-                            {% set headingId = accordionId ~ '-h-' ~ loop.index %}
-                            {% set panelId = accordionId ~ '-p-' ~ loop.index %}
-                            {% set isOpen = data.firstOpen and loop.first %}
-                            <div class="accordion-item {{ not isFlush ? 'border ' ~ style.borderRadiusClass ~ ' overflow-hidden' : '' }}">
-                                <h3 class="accordion-header" id="{{ headingId }}">
-                                    <button
-                                        class="accordion-button {{ isOpen ? '' : 'collapsed' }}"
-                                        type="button"
-                                        data-bs-toggle="collapse"
-                                        data-bs-target="#{{ panelId }}"
-                                        aria-expanded="{{ isOpen ? 'true' : 'false' }}"
-                                        aria-controls="{{ panelId }}"
+                        <div class="accordion {{ isFlush ? 'accordion-flush' : 'd-flex flex-column ' ~ style.gapFlexClass }} {{ accordionIconClass }}" id="{{ accordionId }}">
+                            {% for item in data.items %}
+                                {% set headingId = accordionId ~ '-h-' ~ loop.index %}
+                                {% set panelId = accordionId ~ '-p-' ~ loop.index %}
+                                {% set isOpen = item.open is not null ? item.open : (data.firstOpen and loop.first) %}
+                                <div class="accordion-item {{ not isFlush ? 'border ' ~ style.borderRadiusClass ~ ' overflow-hidden' : '' }}">
+                                    <h3 class="accordion-header" id="{{ headingId }}">
+                                        <button
+                                            class="accordion-button {{ isOpen ? '' : 'collapsed' }}"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#{{ panelId }}"
+                                            aria-expanded="{{ isOpen ? 'true' : 'false' }}"
+                                            aria-controls="{{ panelId }}"
+                                        >
+                                            {{ item.question }}
+                                        </button>
+                                    </h3>
+                                    <div
+                                        id="{{ panelId }}"
+                                        class="accordion-collapse collapse {{ isOpen ? 'show' : '' }}"
+                                        aria-labelledby="{{ headingId }}"
+                                        {% if not data.allowMultiple %}data-bs-parent="#{{ accordionId }}"{% endif %}
                                     >
-                                        {{ item.question }}
-                                    </button>
-                                </h3>
-                                <div
-                                    id="{{ panelId }}"
-                                    class="accordion-collapse collapse {{ isOpen ? 'show' : '' }}"
-                                    aria-labelledby="{{ headingId }}"
-                                    {% if not data.allowMultiple %}data-bs-parent="#{{ accordionId }}"{% endif %}
-                                >
-                                    <div class="accordion-body">
-                                        {{ item.answer|nl2br }}
+                                        <div class="accordion-body">
+                                            {% if data.allowHtml %}
+                                                {{ item.answer|sw_sanitize }}
+                                            {% else %}
+                                                {{ item.answer|nl2br }}
+                                            {% endif %}
+                                            {% if item.linkLabel and item.linkUrl %}
+                                                <div class="mt-2">
+                                                    <a href="{{ item.linkUrl }}" class="fw-semibold text-decoration-none">{{ item.linkLabel }} &rarr;</a>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 {{ data.mediaMobileFirst ? 'order-first ' : '' }}{{ data.layoutVariant == 'split-media-left' ? 'order-lg-1' : 'order-lg-2' }}">
+                        {% if data.media and data.secondaryMedia %}
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="overflow-hidden {{ style.borderRadiusClass }} {{ style.aspectRatioClass }}">
+                                        {% sw_thumbnails 'rhosono-faq-media-primary' with {
+                                            media: data.media,
+                                            sizes: { default: '50vw', lg: '25vw' },
+                                            attributes: {
+                                                class: 'w-100 h-100 ' ~ style.objectFitClass ~ (style.mediaBlendClass ? ' ' ~ style.mediaBlendClass : ''),
+                                                alt: data.mediaAlt ?: (data.media.translated.alt ?: data.headline),
+                                                loading: 'lazy'
+                                            }
+                                        } %}
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="overflow-hidden {{ style.borderRadiusClass }} {{ style.aspectRatioClass }}">
+                                        {% sw_thumbnails 'rhosono-faq-media-secondary' with {
+                                            media: data.secondaryMedia,
+                                            sizes: { default: '50vw', lg: '25vw' },
+                                            attributes: {
+                                                class: 'w-100 h-100 ' ~ style.objectFitClass ~ (style.mediaBlendClass ? ' ' ~ style.mediaBlendClass : ''),
+                                                alt: data.secondaryMediaAlt ?: (data.secondaryMedia.translated.alt ?: data.headline),
+                                                loading: 'lazy'
+                                            }
+                                        } %}
                                     </div>
                                 </div>
                             </div>
-                        {% endfor %}
+                        {% elseif data.media %}
+                            <div class="overflow-hidden {{ style.borderRadiusClass }} {{ style.aspectRatioClass }}">
+                                {% sw_thumbnails 'rhosono-faq-media-single' with {
+                                    media: data.media,
+                                    sizes: { default: '100vw', lg: '50vw' },
+                                    attributes: {
+                                        class: 'w-100 h-100 ' ~ style.objectFitClass ~ (style.mediaBlendClass ? ' ' ~ style.mediaBlendClass : ''),
+                                        alt: data.mediaAlt ?: (data.media.translated.alt ?: data.headline),
+                                        loading: 'lazy'
+                                    }
+                                } %}
+                            </div>
+                        {% endif %}
                     </div>
                 </div>
-            </div>
+            {% else %}
+                <div class="{{ isSplit ? 'row ' ~ style.gapGridClass : '' }}">
+                    {% if isSplit or data.headline or data.lead or (data.contactLabel and data.contactValue) %}
+                        <div class="{{ isSplit ? 'col-lg-4' : 'mb-4' }}">
+                            {% if data.headline %}
+                                <{{ style.headlineTag }} class="mb-2 {{ style.headlineSizeClass }}">{{ data.headline }}</{{ style.headlineTag }}>
+                            {% endif %}
+                            {% if data.lead %}
+                                <p class="mb-3 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ data.lead }}</p>
+                            {% endif %}
+                            {% if data.contactLabel or data.contactValue %}
+                                <div class="p-3 bg-body-tertiary text-body {{ style.borderRadiusClass }}">
+                                    {% if data.contactLabel %}
+                                        <div class="small text-body-secondary mb-1">{{ data.contactLabel }}</div>
+                                    {% endif %}
+                                    {% if data.contactUrl %}
+                                        <a href="{{ data.contactUrl }}" class="fw-semibold text-decoration-none">{{ data.contactValue ?: data.contactUrl }}</a>
+                                    {% else %}
+                                        <div class="fw-semibold">{{ data.contactValue }}</div>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <div class="{{ isSplit ? 'col-lg-8' : '' }}">
+                        <div class="accordion {{ isFlush ? 'accordion-flush' : 'd-flex flex-column ' ~ style.gapFlexClass }} {{ accordionIconClass }}" id="{{ accordionId }}">
+                            {% for item in data.items %}
+                                {% set headingId = accordionId ~ '-h-' ~ loop.index %}
+                                {% set panelId = accordionId ~ '-p-' ~ loop.index %}
+                                {% set isOpen = item.open is not null ? item.open : (data.firstOpen and loop.first) %}
+                                <div class="accordion-item {{ not isFlush ? 'border ' ~ style.borderRadiusClass ~ ' overflow-hidden' : '' }}">
+                                    <h3 class="accordion-header" id="{{ headingId }}">
+                                        <button
+                                            class="accordion-button {{ isOpen ? '' : 'collapsed' }}"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#{{ panelId }}"
+                                            aria-expanded="{{ isOpen ? 'true' : 'false' }}"
+                                            aria-controls="{{ panelId }}"
+                                        >
+                                            {{ item.question }}
+                                        </button>
+                                    </h3>
+                                    <div
+                                        id="{{ panelId }}"
+                                        class="accordion-collapse collapse {{ isOpen ? 'show' : '' }}"
+                                        aria-labelledby="{{ headingId }}"
+                                        {% if not data.allowMultiple %}data-bs-parent="#{{ accordionId }}"{% endif %}
+                                    >
+                                        <div class="accordion-body">
+                                            {% if data.allowHtml %}
+                                                {{ item.answer|sw_sanitize }}
+                                            {% else %}
+                                                {{ item.answer|nl2br }}
+                                            {% endif %}
+                                            {% if item.linkLabel and item.linkUrl %}
+                                                <div class="mt-2">
+                                                    <a href="{{ item.linkUrl }}" class="fw-semibold text-decoration-none">{{ item.linkLabel }} &rarr;</a>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
 
             {% if data.jsonLd %}
                 <script type="application/ld+json">{{ data.jsonLd|raw }}</script>
             {% endif %}
+
+            {% if style.containerWidthClass %}</div>{% endif %}
         </section>
     {% endif %}
 {% endblock %}

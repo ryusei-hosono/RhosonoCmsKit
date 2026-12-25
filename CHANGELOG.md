@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-12-26
+
+### Added
+
+- Shared `cardBackground`, `containerWidth` (`container`, `container-lg`, `rhosono-container-narrow`), `objectPosition`, `mediaBlend` (`normal`, `multiply`), and `sliderStep` (`card`, `page`) options.
+- `RhosonoRailSlider`: 1-card stepping default, keyboard `ArrowLeft`/`ArrowRight` navigation, `focusin` scroll-into-view, ARIA carousel attributes, `destroy()` cleanup, and `overscroll-behavior-inline: contain`.
+- `RhosonoTabs`: configurable active/inactive button classes and shared header arrow forwarding via `rhosono:rail-step` / `rhosono:rail-state`.
+- `rhosono-hero-split`: `4-8`/`8-4` variants, `bullets[]`, `mediaUrl`/`mediaOpenInNewTab`, `badgeUrl`/`badgePosition`, `kickerStyle` (`badge`/`plain`), `mobileMediaFirst`, `mediaEdgeToEdge`, `loadOriginalImage`, natural height when `aspectRatio` is empty, and `decoding="sync"` when `eagerLoad` is enabled.
+- `rhosono-media-cards`: `MediaCardSourceProviderInterface` tagged extension point (`rhosono_cms_kit.media_card_source_provider`) with manual fallback, `cardStyle: 'tile'`, `mediaMaxHeight`, `headerLinkLabel`/`headerLinkUrl`/`headerLinkOpenInNewTab`, `showLinkArrow`, per-item `objectFit`/`mediaBlend`/`imageUrl`, missing-media placeholder, frameless card padding support, and responsive bento featured span (`>=576px`) + larger `sizes`.
+- `rhosono-product-collection`: fixed `sliderArrows: 'header'` (for single and multi-tab rails), `headerLink*`, `footer*`, `footnote*`, `emptyMessage` + localized empty snippet, `tabsLayout` (`inline`/`below`), `requireCoverImage`, `fallbackToLatest`, and forwarded `objectFit` to `box.html.twig`.
+- `rhosono-logo-strip`: `itemStyle` (`logo`/`link-tile`), `itemMinHeight`, `headerLink*`, `showLinkArrow`, multi-word wrapping, slider dots, and `colsTablet` max raised to `5`.
+- `rhosono-process-steps`: slider dots, ARIA carousel attributes, `sliderStep`, and `containerWidth`.
+- `rhosono-faq-accordion`: `allowHtml` (rendered with `sw_sanitize` while keeping `strip_tags()` for `FAQPage` JSON-LD), `accordionIcon` (`chevron`/`plus`), `split-media-right`/`split-media-left` with single or dual collage media + `mediaMobileFirst`, and per-item `open`, `linkLabel`, and `linkUrl`.
+- `rhosono-reviews`: `primaryLinkOpenInNewTab`/`secondaryLinkOpenInNewTab` (default `false`), `aggregateScope` (`sales_channel`/`all`), `summaryLayout` (`inline`/`bar`), and locale-aware decimal formatting.
+- `rhosono-cta-banner`: `dual` two-column info/CTA layout with `highlight*`, `secondaryKicker`/`secondaryHeadline`/`secondaryText`, `showDivider`, and `actionsLayout` (`inline`/`stacked`).
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

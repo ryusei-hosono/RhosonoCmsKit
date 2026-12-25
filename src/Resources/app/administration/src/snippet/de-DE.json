@@ -38,8 +38,11 @@
             "primaryUrl": "Primärer Button-Link",
             "secondaryLabel": "Sekundärer Button-Text",
             "secondaryUrl": "Sekundärer Button-Link",
+            "headerLinkLabel": "Header-Link-Text",
+            "headerLinkUrl": "Header-Link-URL",
             "footerLabel": "Footer-Link-Text",
             "footerUrl": "Footer-Link-URL",
+            "showLinkArrow": "Pfeil hinter Links anzeigen",
             "addItem": "Eintrag hinzufügen",
             "moveUp": "Nach oben",
             "moveDown": "Nach unten",
@@ -69,12 +72,16 @@
             "cardPadding": "Innenabstand Karten",
             "gap": "Abstand zwischen Elementen (Gap)",
             "background": "Hintergrund",
+            "cardBackground": "Karten-Hintergrund",
+            "containerWidth": "Innenbreite (Container)",
             "borderRadius": "Eckenradius",
             "border": "Rahmen",
             "shadow": "Schatten",
             "textAlign": "Textausrichtung",
             "aspectRatio": "Seitenverhältnis",
             "objectFit": "Bild-/Video-Einpassung",
+            "objectPosition": "Bildfokus (object-position)",
+            "mediaBlend": "Mischmodus (Blend Mode)",
             "displayMode": "Darstellung",
             "colsMobile": "Spalten Mobil (xs)",
             "colsTablet": "Spalten Tablet (md)",
@@ -82,6 +89,7 @@
             "sliderPeek": "Nächste Karte anschneiden (+0,33)",
             "sliderPeekFade": "Angeschnittene Karte abdunkeln (60 % Deckkraft)",
             "sliderArrows": "Slider-Pfeile",
+            "sliderStep": "Slider-Schrittweite",
             "sliderDots": "Pagination-Punkte anzeigen",
             "sliderLoop": "Endlosschleife (Loop)",
             "stageHint": "Inhalt, Layout-Modus und Bootstrap-5-Abstände über das Zahnrad-Icon anpassen."
@@ -94,10 +102,19 @@
             "posterMedia": "Video-Posterbild (optional)",
             "badgeTitle": "Badge-Titel",
             "badgeSubtitle": "Badge-Untertitel",
+            "badgeUrl": "Badge-Link-URL (optional)",
+            "badgePosition": "Badge-Position",
+            "kickerStyle": "Kicker-Stil",
+            "mobileMediaFirst": "Medium mobil über Text",
+            "mediaEdgeToEdge": "Randabfallendes Split-Medium",
+            "loadOriginalImage": "Originalbild laden",
+            "mediaUrl": "Medien-Link-URL (optional)",
+            "bullets": "Stichpunkte",
             "kpis": "Kennzahlen (KPIs)"
         },
         "mediaCards": {
             "cardStyle": "Karten-Stil",
+            "mediaMaxHeight": "Max. Medienhöhe bei Kachel (px)",
             "sourceMode": "Datenquelle",
             "parentCategory": "Elternkategorie",
             "maxItems": "Max. Einträge",
@@ -106,8 +123,15 @@
         },
         "productCollection": {
             "boxLayout": "Produktkarten-Layout",
+            "tabsLayout": "Position der Tab-Leiste",
             "respectCloseout": "Ausverkaufte Abverkäufe ausblenden",
             "deduplicateVariants": "Hauptprodukte bevorzugen",
+            "requireCoverImage": "Nur Produkte mit Bild",
+            "fallbackToLatest": "Fallback auf neueste Produkte bei leerem Stream",
+            "footnoteText": "Fußnotentext (z. B. MwSt. / Versand)",
+            "footnoteLinkLabel": "Fußnoten-Linktext",
+            "footnoteLinkUrl": "Fußnoten-Link-URL",
+            "emptyMessage": "Hinweis bei leerem Tab",
             "tabs": "Tabs / Quellen",
             "sourceType": "Quellentyp",
             "productStream": "Dynamische Produktgruppe",
@@ -116,6 +140,8 @@
             "limit": "Max. Produkte"
         },
         "logoStrip": {
+            "itemStyle": "Darstellungsstil",
+            "itemMinHeight": "Mindesthöhe Kachel (px)",
             "grayscaleHover": "Graustufen, Farbe bei Hover",
             "logoMaxHeight": "Max. Logo-Höhe (px)",
             "items": "Logos"
@@ -131,9 +157,14 @@
         "faqAccordion": {
             "layoutVariant": "FAQ-Layout",
             "accordionStyle": "Akkordeon-Stil",
+            "accordionIcon": "Icon-Stil",
+            "allowHtml": "Bereinigtes HTML in Antworten erlauben",
             "firstOpen": "Ersten Eintrag geöffnet starten",
             "allowMultiple": "Mehrere Einträge gleichzeitig öffnen",
             "emitJsonLd": "FAQPage-JSON-LD ausgeben",
+            "itemOpen": "Initial geöffnet",
+            "secondaryMedia": "Zweites Medium (optional Collage)",
+            "secondaryMediaAlt": "Alt-Text zweites Medium",
             "contactLabel": "Kontaktbox-Label",
             "contactValue": "Kontaktbox-Text",
             "contactUrl": "Kontaktbox-Link (tel:/mailto:/URL)",
@@ -144,6 +175,8 @@
         "reviews": {
             "showAggregate": "Gesamtwertung anzeigen",
             "aggregateSource": "Quelle Gesamtwertung",
+            "aggregateScope": "Bewertungs-Bereich",
+            "summaryLayout": "Zusammenfassungs-Layout",
             "itemsSource": "Quelle Bewertungskarten",
             "fallbackRating": "Fallback-Wertung (0–5)",
             "fallbackCount": "Fallback-Anzahl",
@@ -158,7 +191,15 @@
             "meta": "Meta / Datum"
         },
         "ctaBanner": {
-            "bannerLayout": "Banner-Ausrichtung"
+            "bannerLayout": "Banner-Ausrichtung",
+            "actionsLayout": "Button-Anordnung",
+            "highlightLabel": "Highlight / Telefonnummer",
+            "highlightUrl": "Highlight-Link (tel:/mailto:/URL)",
+            "highlightMeta": "Hinweis / Öffnungszeiten",
+            "secondaryKicker": "Spalte 2 Kicker",
+            "secondaryHeadline": "Spalte 2 Überschrift",
+            "secondaryText": "Spalte 2 Text",
+            "showDivider": "Trennlinie zwischen Spalten"
         }
     }
 }

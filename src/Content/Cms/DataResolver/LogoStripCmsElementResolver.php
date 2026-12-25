@@ -15,6 +15,11 @@ final class LogoStripCmsElementResolver extends AbstractRhosonoCmsElementResolve
      */
     private const DISPLAY_MODES = ['grid', 'slider', 'marquee'];
 
+    /**
+     * @var list<string>
+     */
+    private const ITEM_STYLES = ['logo', 'link-tile'];
+
     public function getType(): string
     {
         return 'rhosono-logo-strip';
@@ -41,6 +46,9 @@ final class LogoStripCmsElementResolver extends AbstractRhosonoCmsElementResolve
         $config = $slot->getFieldConfig();
         $mediaMap = $this->getMediaMap($result, $this->mediaCriteriaKey($slot, 'logos'));
 
+        $itemStyleRaw = $this->getString($config, 'itemStyle', 'logo');
+        $itemStyle = \in_array($itemStyleRaw, self::ITEM_STYLES, true) ? $itemStyleRaw : 'logo';
+
         $items = [];
         foreach ($this->getArray($config, 'items') as $item) {
             $name = $this->getItemString($item, 'name');
@@ -60,6 +68,8 @@ final class LogoStripCmsElementResolver extends AbstractRhosonoCmsElementResolve
         }
 
         $logoMaxHeight = max(24, min(120, $this->getInt($config, 'logoMaxHeight', 48)));
+        $itemMinHeightRaw = $this->getInt($config, 'itemMinHeight', 0);
+        $itemMinHeight = $itemMinHeightRaw > 0 ? max(32, min(200, $itemMinHeightRaw)) : 0;
 
         $slot->setData(new LogoStripStruct(
             style: $this->resolveStyle($config),
@@ -70,6 +80,11 @@ final class LogoStripCmsElementResolver extends AbstractRhosonoCmsElementResolve
             grayscaleHover: $this->getBool($config, 'grayscaleHover', false),
             logoMaxHeight: $logoMaxHeight,
             items: $items,
+            itemStyle: $itemStyle,
+            itemMinHeight: $itemMinHeight,
+            headerLinkLabel: $this->getString($config, 'headerLinkLabel'),
+            headerLinkUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'headerLinkUrl')),
+            showLinkArrow: $this->getBool($config, 'showLinkArrow', false),
         ));
     }
 }

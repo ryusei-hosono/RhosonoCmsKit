@@ -26,6 +26,7 @@ services:
         arguments:
             - '@Rhosono\CmsKit\Content\Cms\Support\BootstrapStyleNormalizer'
             - '@sales_channel.category.repository'
+            - !tagged_iterator rhosono_cms_kit.media_card_source_provider
         tags:
             - { name: shopware.cms.data_resolver }
 

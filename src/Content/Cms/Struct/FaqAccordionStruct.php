@@ -2,12 +2,13 @@
 
 namespace Rhosono\CmsKit\Content\Cms\Struct;
 
+use Shopware\Core\Content\Media\MediaEntity;
 use Shopware\Core\Framework\Struct\Struct;
 
 final class FaqAccordionStruct extends Struct
 {
     /**
-     * @param list<array{question: string, answer: string}> $items
+     * @param list<array{question: string, answer: string, open: ?bool, linkLabel: string, linkUrl: string}> $items
      */
     public function __construct(
         private readonly NormalizedStyleStruct $style,
@@ -22,6 +23,13 @@ final class FaqAccordionStruct extends Struct
         private readonly string $contactUrl,
         private readonly array $items,
         private readonly string $jsonLd,
+        private readonly bool $allowHtml = false,
+        private readonly string $accordionIcon = 'chevron',
+        private readonly ?MediaEntity $media = null,
+        private readonly string $mediaAlt = '',
+        private readonly ?MediaEntity $secondaryMedia = null,
+        private readonly string $secondaryMediaAlt = '',
+        private readonly bool $mediaMobileFirst = false,
     ) {
     }
 
@@ -76,7 +84,7 @@ final class FaqAccordionStruct extends Struct
     }
 
     /**
-     * @return list<array{question: string, answer: string}>
+     * @return list<array{question: string, answer: string, open: ?bool, linkLabel: string, linkUrl: string}>
      */
     public function getItems(): array
     {
@@ -86,6 +94,41 @@ final class FaqAccordionStruct extends Struct
     public function getJsonLd(): string
     {
         return $this->jsonLd;
+    }
+
+    public function isAllowHtml(): bool
+    {
+        return $this->allowHtml;
+    }
+
+    public function getAccordionIcon(): string
+    {
+        return $this->accordionIcon;
+    }
+
+    public function getMedia(): ?MediaEntity
+    {
+        return $this->media;
+    }
+
+    public function getMediaAlt(): string
+    {
+        return $this->mediaAlt;
+    }
+
+    public function getSecondaryMedia(): ?MediaEntity
+    {
+        return $this->secondaryMedia;
+    }
+
+    public function getSecondaryMediaAlt(): string
+    {
+        return $this->secondaryMediaAlt;
+    }
+
+    public function isMediaMobileFirst(): bool
+    {
+        return $this->mediaMobileFirst;
     }
 
     public function getApiAlias(): string

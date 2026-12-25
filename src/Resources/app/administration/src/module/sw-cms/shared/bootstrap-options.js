@@ -86,6 +86,26 @@ export const BACKGROUND_OPTIONS = [
     },
 ];
 
+export const CARD_BACKGROUND_OPTIONS = [
+    { id: 'inherit', value: '', label: 'Default / Theme' },
+    ...BACKGROUND_OPTIONS,
+];
+
+export const CONTAINER_WIDTH_OPTIONS = [
+    { id: 'none', value: '', label: 'Section default' },
+    { id: 'container', value: 'container', label: 'Boxed (container)' },
+    {
+        id: 'container-lg',
+        value: 'container-lg',
+        label: 'Wide boxed (container-lg)',
+    },
+    {
+        id: 'narrow',
+        value: 'rhosono-container-narrow',
+        label: 'Narrow editorial (980px)',
+    },
+];
+
 export const RADIUS_OPTIONS = [
     { id: 'rounded-0', value: 'rounded-0', label: 'None (rounded-0)' },
     { id: 'rounded-1', value: 'rounded-1', label: 'Small (rounded-1)' },
@@ -212,6 +232,32 @@ export const OBJECT_FIT_OPTIONS = [
     },
 ];
 
+export const OBJECT_POSITION_OPTIONS = [
+    { id: 'center', value: '', label: 'Center (default)' },
+    { id: 'top', value: 'rhosono-pos-top', label: 'Top (center top)' },
+    {
+        id: 'center-top',
+        value: 'rhosono-pos-center-top',
+        label: 'Upper focus (center 44%)',
+    },
+    {
+        id: 'bottom',
+        value: 'rhosono-pos-bottom',
+        label: 'Bottom (center bottom)',
+    },
+    { id: 'left', value: 'rhosono-pos-left', label: 'Left (left center)' },
+    { id: 'right', value: 'rhosono-pos-right', label: 'Right (right center)' },
+];
+
+export const MEDIA_BLEND_OPTIONS = [
+    { id: 'normal', value: 'normal', label: 'Normal' },
+    {
+        id: 'multiply',
+        value: 'multiply',
+        label: 'Multiply (cutouts on tinted bg)',
+    },
+];
+
 export const MOBILE_COLS_OPTIONS = [
     { id: 1, value: 1, label: '1 Column (row-cols-1)' },
     { id: 2, value: 2, label: '2 Columns (row-cols-2)' },
@@ -222,6 +268,7 @@ export const TABLET_COLS_OPTIONS = [
     { id: 2, value: 2, label: '2 Columns (row-cols-md-2)' },
     { id: 3, value: 3, label: '3 Columns (row-cols-md-3)' },
     { id: 4, value: 4, label: '4 Columns (row-cols-md-4)' },
+    { id: 5, value: 5, label: '5 Columns (row-cols-md-5)' },
 ];
 
 export const DESKTOP_COLS_OPTIONS = [
@@ -237,4 +284,9 @@ export const SLIDER_ARROW_OPTIONS = [
     { id: 'header', value: 'header', label: 'Header top-right' },
     { id: 'overlay', value: 'overlay', label: 'Overlay left / right' },
     { id: 'none', value: 'none', label: 'Hidden' },
+];
+
+export const SLIDER_STEP_OPTIONS = [
+    { id: 'card', value: 'card', label: 'One card per click' },
+    { id: 'page', value: 'page', label: 'One viewport page (80%)' },
 ];

@@ -1,21 +1,29 @@
 {% set tag = item.url ? 'a' : 'div' %}
+{% set isLinkTile = itemStyle == 'link-tile' %}
 <{{ tag }}
     {% if item.url %}href="{{ item.url }}"{% endif %}
     {% if item.url and item.openInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
-    class="d-flex align-items-center justify-content-center h-100 text-decoration-none text-body rhosono-logo-item {{ grayscaleHover ? 'rhosono-logo-grayscale' : '' }} {{ style.cardClasses }}"
+    class="d-flex align-items-center {{ isLinkTile ? 'justify-content-between text-start gap-2' : 'justify-content-center text-center' }} h-100 text-decoration-none {{ style.isCardDarkSurface ? 'text-white' : 'text-body' }} rhosono-logo-item {{ grayscaleHover ? 'rhosono-logo-grayscale' : '' }} {{ style.cardClasses }}"
+    {% if itemMinHeight > 0 %}style="min-height: {{ itemMinHeight }}px;"{% endif %}
 >
     {% if item.media %}
         {% sw_thumbnails 'rhosono-logo-thumb' with {
             media: item.media,
             sizes: { default: '180px' },
             attributes: {
-                class: 'img-fluid object-fit-contain rhosono-logo-img',
+                class: 'img-fluid object-fit-contain rhosono-logo-img' ~ (style.mediaBlendClass ? ' ' ~ style.mediaBlendClass : ''),
                 alt: item.name,
                 loading: 'lazy',
                 style: 'max-height: ' ~ maxHeight ~ 'px;'
             }
         } %}
+        {% if isLinkTile and showLinkArrow and item.url %}
+            <span aria-hidden="true" class="flex-shrink-0">&rarr;</span>
+        {% endif %}
     {% else %}
-        <span class="fw-semibold text-truncate">{{ item.name }}</span>
+        <span class="fw-semibold">{{ item.name }}</span>
+        {% if isLinkTile and showLinkArrow and item.url %}
+            <span aria-hidden="true" class="flex-shrink-0">&rarr;</span>
+        {% endif %}
     {% endif %}
 </{{ tag }}>

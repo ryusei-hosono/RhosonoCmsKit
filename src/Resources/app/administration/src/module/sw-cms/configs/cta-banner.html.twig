@@ -11,10 +11,22 @@
             <mt-text-field v-model="element.config.headline.value" :label="$t('rhosonoCmsKit.common.headline')" @update:model-value="emitUpdate" />
             <mt-textarea v-model="element.config.text.value" :label="$t('rhosonoCmsKit.common.text')" @update:model-value="emitUpdate" />
 
+            <div class="rhosono-cms-config__grid-3">
+                <mt-text-field v-model="element.config.highlightLabel.value" :label="$t('rhosonoCmsKit.ctaBanner.highlightLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.highlightUrl.value" :label="$t('rhosonoCmsKit.ctaBanner.highlightUrl')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.highlightMeta.value" :label="$t('rhosonoCmsKit.ctaBanner.highlightMeta')" @update:model-value="emitUpdate" />
+            </div>
+
             <div class="rhosono-cms-config__grid">
                 <mt-text-field v-model="element.config.primaryLabel.value" :label="$t('rhosonoCmsKit.common.primaryLabel')" @update:model-value="emitUpdate" />
                 <mt-text-field v-model="element.config.primaryUrl.value" :label="$t('rhosonoCmsKit.common.primaryUrl')" @update:model-value="emitUpdate" />
             </div>
+
+            <template v-if="element.config.bannerLayout.value === 'dual'">
+                <mt-text-field v-model="element.config.secondaryKicker.value" :label="$t('rhosonoCmsKit.ctaBanner.secondaryKicker')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.secondaryHeadline.value" :label="$t('rhosonoCmsKit.ctaBanner.secondaryHeadline')" @update:model-value="emitUpdate" />
+                <mt-textarea v-model="element.config.secondaryText.value" :label="$t('rhosonoCmsKit.ctaBanner.secondaryText')" @update:model-value="emitUpdate" />
+            </template>
 
             <div class="rhosono-cms-config__grid">
                 <mt-text-field v-model="element.config.secondaryLabel.value" :label="$t('rhosonoCmsKit.common.secondaryLabel')" @update:model-value="emitUpdate" />
@@ -23,7 +35,11 @@
         </div>
 
         <div v-else-if="active === 'layout'" class="rhosono-cms-config">
-            <mt-select v-model="element.config.bannerLayout.value" :label="$t('rhosonoCmsKit.ctaBanner.bannerLayout')" :options="bannerLayoutOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            <div class="rhosono-cms-config__grid">
+                <mt-select v-model="element.config.bannerLayout.value" :label="$t('rhosonoCmsKit.ctaBanner.bannerLayout')" :options="bannerLayoutOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                <mt-select v-model="element.config.actionsLayout.value" :label="$t('rhosonoCmsKit.ctaBanner.actionsLayout')" :options="actionsLayoutOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            </div>
+            <mt-switch v-if="element.config.bannerLayout.value === 'dual'" v-model="element.config.showDivider.value" :label="$t('rhosonoCmsKit.ctaBanner.showDivider')" @update:model-value="emitUpdate" />
         </div>
 
         <rhosono-cms-style-config v-else :element="element" :show-card-padding="false" @update="emitUpdate" />

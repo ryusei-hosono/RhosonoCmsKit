@@ -18,6 +18,16 @@ final class ReviewsCmsElementResolver extends AbstractRhosonoCmsElementResolver
      */
     private const DISPLAY_MODES = ['slider', 'grid'];
 
+    /**
+     * @var list<string>
+     */
+    private const AGGREGATE_SCOPES = ['sales_channel', 'all'];
+
+    /**
+     * @var list<string>
+     */
+    private const SUMMARY_LAYOUTS = ['inline', 'bar'];
+
     public function __construct(
         BootstrapStyleNormalizer $normalizer,
         private readonly Connection $connection,
@@ -41,6 +51,10 @@ final class ReviewsCmsElementResolver extends AbstractRhosonoCmsElementResolver
         $salesChannelId = $resolverContext->getSalesChannelContext()->getSalesChannelId();
         $showAggregate = $this->getBool($config, 'showAggregate', true);
         $aggregateSource = $this->getString($config, 'aggregateSource', 'shopware');
+        $scopeRaw = $this->getString($config, 'aggregateScope', 'sales_channel');
+        $aggregateScope = \in_array($scopeRaw, self::AGGREGATE_SCOPES, true) ? $scopeRaw : 'sales_channel';
+        $summaryRaw = $this->getString($config, 'summaryLayout', 'inline');
+        $summaryLayout = \in_array($summaryRaw, self::SUMMARY_LAYOUTS, true) ? $summaryRaw : 'inline';
         $itemsSource = $this->getString($config, 'itemsSource', 'manual');
 
         $fallbackRatingRaw = $config->get('fallbackRating')?->getValue();
@@ -48,7 +62,7 @@ final class ReviewsCmsElementResolver extends AbstractRhosonoCmsElementResolver
         $reviewCount = max(0, $this->getInt($config, 'fallbackCount', 0));
 
         if ($showAggregate && $aggregateSource === 'shopware') {
-            $aggregate = $this->fetchShopwareAggregate($salesChannelId);
+            $aggregate = $this->fetchShopwareAggregate($salesChannelId, $aggregateScope);
             if ($aggregate !== null) {
                 $rating = $aggregate['rating'];
                 $reviewCount = $aggregate['count'];
@@ -58,7 +72,7 @@ final class ReviewsCmsElementResolver extends AbstractRhosonoCmsElementResolver
         $items = [];
         if ($itemsSource === 'shopware') {
             $limit = max(1, min(18, $this->getInt($config, 'maxItems', 6)));
-            $items = $this->fetchLatestShopwareReviews($salesChannelId, $limit);
+            $items = $this->fetchLatestShopwareReviews($salesChannelId, $aggregateScope, $limit);
         }
 
         if ($items === []) {
@@ -96,23 +110,32 @@ final class ReviewsCmsElementResolver extends AbstractRhosonoCmsElementResolver
             secondaryLinkLabel: $this->getString($config, 'secondaryLinkLabel'),
             secondaryLinkUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'secondaryLinkUrl')),
             items: $items,
+            primaryLinkOpenInNewTab: $this->getBool($config, 'primaryLinkOpenInNewTab', false),
+            secondaryLinkOpenInNewTab: $this->getBool($config, 'secondaryLinkOpenInNewTab', false),
+            summaryLayout: $summaryLayout,
         ));
     }
 
     /**
      * @return array{rating: float, count: int}|null
      */
-    private function fetchShopwareAggregate(string $salesChannelId): ?array
+    private function fetchShopwareAggregate(string $salesChannelId, string $scope): ?array
     {
-        if (!Uuid::isValid($salesChannelId)) {
+        if ($scope !== 'all' && !Uuid::isValid($salesChannelId)) {
             return null;
         }
 
         try {
-            $row = $this->connection->fetchAssociative(
-                'SELECT AVG(points) AS avg_rating, COUNT(*) AS total_count FROM product_review WHERE status = 1 AND sales_channel_id = :scId',
-                ['scId' => Uuid::fromHexToBytes($salesChannelId)],
-            );
+            if ($scope === 'all') {
+                $row = $this->connection->fetchAssociative(
+                    'SELECT AVG(points) AS avg_rating, COUNT(*) AS total_count FROM product_review WHERE status = 1',
+                );
+            } else {
+                $row = $this->connection->fetchAssociative(
+                    'SELECT AVG(points) AS avg_rating, COUNT(*) AS total_count FROM product_review WHERE status = 1 AND sales_channel_id = :scId',
+                    ['scId' => Uuid::fromHexToBytes($salesChannelId)],
+                );
+            }
 
             if (!\is_array($row)) {
                 return null;
@@ -138,17 +161,23 @@ final class ReviewsCmsElementResolver extends AbstractRhosonoCmsElementResolver
     /**
      * @return list<array{author: string, rating: float, title: string, content: string, meta: string}>
      */
-    private function fetchLatestShopwareReviews(string $salesChannelId, int $limit): array
+    private function fetchLatestShopwareReviews(string $salesChannelId, string $scope, int $limit): array
     {
-        if (!Uuid::isValid($salesChannelId)) {
+        if ($scope !== 'all' && !Uuid::isValid($salesChannelId)) {
             return [];
         }
 
         try {
-            $rows = $this->connection->fetchAllAssociative(
-                'SELECT title, content, points, external_user, created_at FROM product_review WHERE status = 1 AND sales_channel_id = :scId ORDER BY created_at DESC LIMIT ' . $limit,
-                ['scId' => Uuid::fromHexToBytes($salesChannelId)],
-            );
+            if ($scope === 'all') {
+                $rows = $this->connection->fetchAllAssociative(
+                    'SELECT title, content, points, external_user, created_at FROM product_review WHERE status = 1 ORDER BY created_at DESC LIMIT ' . $limit,
+                );
+            } else {
+                $rows = $this->connection->fetchAllAssociative(
+                    'SELECT title, content, points, external_user, created_at FROM product_review WHERE status = 1 AND sales_channel_id = :scId ORDER BY created_at DESC LIMIT ' . $limit,
+                    ['scId' => Uuid::fromHexToBytes($salesChannelId)],
+                );
+            }
 
             $items = [];
             foreach ($rows as $row) {

@@ -13,12 +13,15 @@ final class MediaCardsStruct extends Struct
      *     title: string,
      *     description: string,
      *     media: ?MediaEntity,
+     *     imageUrl: string,
      *     alt: string,
      *     categoryId: string,
      *     url: string,
      *     ctaLabel: string,
      *     openInNewTab: bool,
-     *     featured: bool
+     *     featured: bool,
+     *     objectFit: string,
+     *     mediaBlend: string
      * }> $items
      */
     public function __construct(
@@ -30,6 +33,11 @@ final class MediaCardsStruct extends Struct
         private readonly string $footerUrl,
         private readonly string $cardStyle,
         private readonly array $items,
+        private readonly int $mediaMaxHeight = 0,
+        private readonly string $headerLinkLabel = '',
+        private readonly string $headerLinkUrl = '',
+        private readonly bool $headerLinkOpenInNewTab = false,
+        private readonly bool $showLinkArrow = false,
     ) {
     }
 
@@ -74,17 +82,45 @@ final class MediaCardsStruct extends Struct
      *     title: string,
      *     description: string,
      *     media: ?MediaEntity,
+     *     imageUrl: string,
      *     alt: string,
      *     categoryId: string,
      *     url: string,
      *     ctaLabel: string,
      *     openInNewTab: bool,
-     *     featured: bool
+     *     featured: bool,
+     *     objectFit: string,
+     *     mediaBlend: string
      * }>
      */
     public function getItems(): array
     {
         return $this->items;
+    }
+
+    public function getMediaMaxHeight(): int
+    {
+        return $this->mediaMaxHeight;
+    }
+
+    public function getHeaderLinkLabel(): string
+    {
+        return $this->headerLinkLabel;
+    }
+
+    public function getHeaderLinkUrl(): string
+    {
+        return $this->headerLinkUrl;
+    }
+
+    public function isHeaderLinkOpenInNewTab(): bool
+    {
+        return $this->headerLinkOpenInNewTab;
+    }
+
+    public function isShowLinkArrow(): bool
+    {
+        return $this->showLinkArrow;
     }
 
     public function getApiAlias(): string

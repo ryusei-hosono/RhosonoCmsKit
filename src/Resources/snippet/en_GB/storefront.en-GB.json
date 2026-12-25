@@ -7,6 +7,9 @@
         "reviews": {
             "ratingAria": "%rating% out of 5 stars",
             "countLabel": "reviews"
+        },
+        "productCollection": {
+            "empty": "No products found in this selection."
         }
     }
 }

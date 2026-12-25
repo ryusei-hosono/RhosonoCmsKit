@@ -36,6 +36,11 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
     private const BOX_LAYOUTS = ['standard', 'image', 'minimal'];
 
     /**
+     * @var list<string>
+     */
+    private const TABS_LAYOUTS = ['inline', 'below'];
+
+    /**
      * @param SalesChannelRepository<SalesChannelProductCollection> $salesChannelProductRepository
      */
     public function __construct(
@@ -68,9 +73,14 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
         $boxLayoutRaw = $this->getString($config, 'boxLayout', 'standard');
         $boxLayout = \in_array($boxLayoutRaw, self::BOX_LAYOUTS, true) ? $boxLayoutRaw : 'standard';
 
+        $tabsLayoutRaw = $this->getString($config, 'tabsLayout', 'inline');
+        $tabsLayout = \in_array($tabsLayoutRaw, self::TABS_LAYOUTS, true) ? $tabsLayoutRaw : 'inline';
+
         $respectCloseout = $this->getBool($config, 'respectCloseout', true)
             && $this->systemConfigService->getBool('core.listing.hideCloseoutProductsWhenOutOfStock', $salesChannelId);
         $deduplicateVariants = $this->getBool($config, 'deduplicateVariants', true);
+        $requireCoverImage = $this->getBool($config, 'requireCoverImage', false);
+        $fallbackToLatest = $this->getBool($config, 'fallbackToLatest', false);
 
         $tabs = [];
         foreach ($this->getArray($config, 'tabs') as $index => $tabConfig) {
@@ -86,6 +96,8 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
                 $limit,
                 $respectCloseout,
                 $deduplicateVariants,
+                $requireCoverImage,
+                $fallbackToLatest,
                 $resolverContext,
             );
 
@@ -110,6 +122,15 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
             subtitle: $this->getString($config, 'subtitle'),
             boxLayout: $boxLayout,
             tabs: $tabs,
+            headerLinkLabel: $this->getString($config, 'headerLinkLabel'),
+            headerLinkUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'headerLinkUrl')),
+            footerLabel: $this->getString($config, 'footerLabel'),
+            footerUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'footerUrl')),
+            footnoteText: $this->getString($config, 'footnoteText'),
+            footnoteLinkLabel: $this->getString($config, 'footnoteLinkLabel'),
+            footnoteLinkUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'footnoteLinkUrl')),
+            emptyMessage: $this->getString($config, 'emptyMessage'),
+            tabsLayout: $tabsLayout,
         ));
     }
 
@@ -123,6 +144,8 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
         int $limit,
         bool $respectCloseout,
         bool $deduplicateVariants,
+        bool $requireCoverImage,
+        bool $fallbackToLatest,
         ResolverContext $resolverContext,
     ): ProductCollection {
         $context = $resolverContext->getSalesChannelContext();
@@ -138,6 +161,10 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
             $criteria->addFilter($this->closeoutFilterFactory->create($context));
         }
 
+        if ($requireCoverImage) {
+            $criteria->addFilter(new NotFilter(NotFilter::CONNECTION_AND, [new EqualsFilter('coverId', null)]));
+        }
+
         if ($deduplicateVariants) {
             $criteria->addFilter(new EqualsFilter('parentId', null));
         }
@@ -146,14 +173,18 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
             if ($sourceType === 'product_stream') {
                 $streamId = $this->getItemString($tabConfig, 'productStreamId');
                 if ($streamId === '' || !Uuid::isValid($streamId)) {
-                    return new ProductCollection();
+                    return $fallbackToLatest
+                        ? $this->loadLatestFallback($limit, $respectCloseout, $requireCoverImage, $resolverContext)
+                        : new ProductCollection();
                 }
 
                 $this->applyProductStream($criteria, $streamId, $context->getContext());
             } elseif ($sourceType === 'category') {
                 $categoryId = $this->getItemString($tabConfig, 'categoryId');
                 if ($categoryId === '' || !Uuid::isValid($categoryId)) {
-                    return new ProductCollection();
+                    return $fallbackToLatest
+                        ? $this->loadLatestFallback($limit, $respectCloseout, $requireCoverImage, $resolverContext)
+                        : new ProductCollection();
                 }
 
                 $criteria->addFilter(new EqualsFilter('categoriesRo.id', $categoryId));
@@ -174,6 +205,9 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
                 $criteria = new Criteria($validIds);
                 $criteria->setLimit($limit);
                 $criteria->addFilter(new EqualsFilter('active', true));
+                if ($requireCoverImage) {
+                    $criteria->addFilter(new NotFilter(NotFilter::CONNECTION_AND, [new EqualsFilter('coverId', null)]));
+                }
                 $criteria->addAssociation('cover.media.thumbnails');
                 $criteria->addAssociation('manufacturer');
                 $criteria->addAssociation('options.group');
@@ -191,8 +225,7 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
                 };
             }
 
-            $searchResult = $this->salesChannelProductRepository->search($criteria, $context);
-            $entities = $searchResult->getEntities();
+            $entities = $this->salesChannelProductRepository->search($criteria, $context)->getEntities();
 
             if ($deduplicateVariants && $entities->count() === 0 && $sourceType !== 'manual') {
                 $fallbackCriteria = clone $criteria;
@@ -202,6 +235,9 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
                 $fallbackCriteria->addFilter(new NotFilter(NotFilter::CONNECTION_AND, [new EqualsFilter('displayGroup', null)]));
                 if ($respectCloseout) {
                     $fallbackCriteria->addFilter($this->closeoutFilterFactory->create($context));
+                }
+                if ($requireCoverImage) {
+                    $fallbackCriteria->addFilter(new NotFilter(NotFilter::CONNECTION_AND, [new EqualsFilter('coverId', null)]));
                 }
                 if ($sourceType === 'product_stream') {
                     $streamId = $this->getItemString($tabConfig, 'productStreamId');
@@ -213,6 +249,10 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
                 $entities = $this->salesChannelProductRepository->search($fallbackCriteria, $context)->getEntities();
             }
 
+            if ($entities->count() === 0 && $fallbackToLatest && $sourceType !== 'manual') {
+                return $this->loadLatestFallback($limit, $respectCloseout, $requireCoverImage, $resolverContext);
+            }
+
             return new ProductCollection($entities->getElements());
         } catch (\Throwable $exception) {
             $this->logger->warning('Failed to resolve RhosonoCmsKit product collection tab.', [
@@ -222,6 +262,35 @@ final class ProductCollectionCmsElementResolver extends AbstractRhosonoCmsElemen
 
             return new ProductCollection();
         }
+    }
+
+    private function loadLatestFallback(
+        int $limit,
+        bool $respectCloseout,
+        bool $requireCoverImage,
+        ResolverContext $resolverContext,
+    ): ProductCollection {
+        $context = $resolverContext->getSalesChannelContext();
+        $criteria = new Criteria();
+        $criteria->setLimit($limit);
+        $criteria->addFilter(new EqualsFilter('active', true));
+        $criteria->addFilter(new ProductAvailableFilter($context->getSalesChannelId()));
+        $criteria->addFilter(new EqualsFilter('parentId', null));
+        if ($respectCloseout) {
+            $criteria->addFilter($this->closeoutFilterFactory->create($context));
+        }
+        if ($requireCoverImage) {
+            $criteria->addFilter(new NotFilter(NotFilter::CONNECTION_AND, [new EqualsFilter('coverId', null)]));
+        }
+        $criteria->addAssociation('cover.media.thumbnails');
+        $criteria->addAssociation('manufacturer');
+        $criteria->addAssociation('options.group');
+        $criteria->addSorting(new FieldSorting('releaseDate', FieldSorting::DESCENDING));
+        $criteria->addSorting(new FieldSorting('createdAt', FieldSorting::DESCENDING));
+
+        return new ProductCollection(
+            $this->salesChannelProductRepository->search($criteria, $context)->getEntities()->getElements(),
+        );
     }
 
     private function applyProductStream(Criteria $criteria, string $streamId, Context $context): void

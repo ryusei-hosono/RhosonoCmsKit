@@ -9,8 +9,10 @@
         <section
             {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
             class="cms-element-rhosono-process-steps rhosono-cms-kit {{ style.wrapperClasses }}"
-            {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade }|json_encode|e('html_attr') }}"{% endif %}
+            {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade, step: layout.sliderStep }|json_encode|e('html_attr') }}"{% endif %}
         >
+            {% if style.containerWidthClass %}<div class="{{ style.containerWidthClass }}">{% endif %}
+
             {% if data.headline or data.lead or (isSlider and layout.sliderArrows == 'header') %}
                 <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
                     <div>
@@ -43,7 +45,15 @@
                     {% endfor %}
                 </ol>
             {% elseif isSlider %}
-                <div class="rhosono-rail" style="{{ layout.railCssVars }}" data-rhosono-rail-track>
+                <div
+                    class="rhosono-rail"
+                    style="{{ layout.railCssVars }}"
+                    tabindex="0"
+                    role="group"
+                    aria-roledescription="carousel"
+                    {% if data.headline %}aria-label="{{ data.headline }}"{% endif %}
+                    data-rhosono-rail-track
+                >
                     {% for step in data.steps %}
                         <div class="rhosono-rail__item{{ layout.sliderPeek and layout.sliderPeekFade and loop.index > layout.colsDesktop ? ' is-peek' : '' }}" data-rhosono-rail-slide>
                             <div class="h-100 {{ style.cardClasses }}">
@@ -56,6 +66,9 @@
                         </div>
                     {% endfor %}
                 </div>
+                {% if layout.sliderDots %}
+                    <div class="d-flex justify-content-center gap-2 mt-3" data-rhosono-rail-dots></div>
+                {% endif %}
             {% else %}
                 <div class="{{ layout.gridRowClasses }}">
                     {% for step in data.steps %}
@@ -77,6 +90,8 @@
                     <a href="{{ data.ctaUrl }}" class="{{ style.primaryButtonClasses }}">{{ data.ctaLabel }}</a>
                 </div>
             {% endif %}
+
+            {% if style.containerWidthClass %}</div>{% endif %}
         </section>
     {% endif %}
 {% endblock %}

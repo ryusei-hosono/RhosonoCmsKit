@@ -10,6 +10,8 @@ export function createStyleDefaults(overrides = {}) {
         cardPadding: staticField('p-3'),
         gap: staticField('g-3'),
         background: staticField('bg-transparent'),
+        cardBackground: staticField(''),
+        containerWidth: staticField(''),
         borderRadius: staticField('rounded-3'),
         border: staticField('border-0'),
         shadow: staticField('shadow-none'),
@@ -21,6 +23,8 @@ export function createStyleDefaults(overrides = {}) {
         buttonSize: staticField(''),
         aspectRatio: staticField(''),
         objectFit: staticField('object-fit-cover'),
+        objectPosition: staticField(''),
+        mediaBlend: staticField('normal'),
         extraClasses: staticField(''),
         ...Object.fromEntries(
             Object.entries(overrides).map(([key, value]) => [
@@ -42,6 +46,7 @@ export function createLayoutDefaults(displayMode = 'grid', overrides = {}) {
         sliderArrows: staticField('header'),
         sliderDots: staticField(false),
         sliderLoop: staticField(false),
+        sliderStep: staticField('card'),
         ...Object.fromEntries(
             Object.entries(overrides).map(([key, value]) => [
                 key,

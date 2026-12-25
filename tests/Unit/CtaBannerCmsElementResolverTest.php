@@ -41,4 +41,33 @@ final class CtaBannerCmsElementResolverTest extends TestCase
         self::assertSame('', $data->getSecondaryUrl());
         self::assertStringContainsString('p-5', $data->getStyle()->getWrapperClasses());
     }
+
+    public function testEnrichSupportsDualLayoutAndHighlight(): void
+    {
+        $resolver = new CtaBannerCmsElementResolver(new BootstrapStyleNormalizer());
+        $slot = new CmsSlotEntity();
+        $slot->setUniqueIdentifier('slot-cta-dual');
+        $slot->setFieldConfig(new FieldConfigCollection([
+            new FieldConfig('bannerLayout', FieldConfig::SOURCE_STATIC, 'dual'),
+            new FieldConfig('actionsLayout', FieldConfig::SOURCE_STATIC, 'stacked'),
+            new FieldConfig('headline', FieldConfig::SOURCE_STATIC, 'Support'),
+            new FieldConfig('highlightLabel', FieldConfig::SOURCE_STATIC, '+49 123 456'),
+            new FieldConfig('highlightUrl', FieldConfig::SOURCE_STATIC, 'tel:+49123456'),
+            new FieldConfig('highlightMeta', FieldConfig::SOURCE_STATIC, 'Mon–Fri 08:00–17:00'),
+            new FieldConfig('secondaryHeadline', FieldConfig::SOURCE_STATIC, 'Newsletter'),
+            new FieldConfig('secondaryText', FieldConfig::SOURCE_STATIC, 'Monthly updates'),
+            new FieldConfig('showDivider', FieldConfig::SOURCE_STATIC, false),
+        ]));
+
+        $context = new ResolverContext($this->createMock(SalesChannelContext::class), new Request());
+        $resolver->enrich($slot, $context, new ElementDataCollection());
+
+        $data = $slot->getData();
+        self::assertInstanceOf(CtaBannerStruct::class, $data);
+        self::assertSame('dual', $data->getBannerLayout());
+        self::assertSame('stacked', $data->getActionsLayout());
+        self::assertSame('tel:+49123456', $data->getHighlightUrl());
+        self::assertSame('Newsletter', $data->getSecondaryHeadline());
+        self::assertFalse($data->isShowDivider());
+    }
 }

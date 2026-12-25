@@ -50,6 +50,35 @@
                 <mt-text-field v-model="element.config.badgeSubtitle.value" :label="$t('rhosonoCmsKit.heroSplit.badgeSubtitle')" @update:model-value="emitUpdate" />
             </div>
 
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.badgeUrl.value" :label="$t('rhosonoCmsKit.heroSplit.badgeUrl')" @update:model-value="emitUpdate" />
+                <mt-select v-model="element.config.badgePosition.value" :label="$t('rhosonoCmsKit.heroSplit.badgePosition')" :options="badgePositionOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.mediaUrl.value" :label="$t('rhosonoCmsKit.heroSplit.mediaUrl')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.mediaOpenInNewTab.value" :label="$t('rhosonoCmsKit.common.openInNewTab')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__section-header">
+                <span>{{ $t('rhosonoCmsKit.heroSplit.bullets') }} ({{ element.config.bullets.value.length }})</span>
+                <mt-button variant="secondary" size="x-small" @click="pushItem('bullets', { text: '' })">
+                    {{ $t('rhosonoCmsKit.common.addItem') }}
+                </mt-button>
+            </div>
+
+            <div v-for="(bullet, bIndex) in element.config.bullets.value" :key="'b-' + bIndex" class="rhosono-cms-config__item">
+                <div class="rhosono-cms-config__item-header">
+                    <span>{{ $t('rhosonoCmsKit.common.item') }} #{{ bIndex + 1 }}</span>
+                    <div class="rhosono-cms-config__item-actions">
+                        <mt-button variant="secondary" size="x-small" :disabled="bIndex === 0" @click="moveItem('bullets', bIndex, -1)">↑</mt-button>
+                        <mt-button variant="secondary" size="x-small" :disabled="bIndex === element.config.bullets.value.length - 1" @click="moveItem('bullets', bIndex, 1)">↓</mt-button>
+                        <mt-button variant="critical" size="x-small" @click="removeItem('bullets', bIndex)">×</mt-button>
+                    </div>
+                </div>
+                <mt-text-field v-model="bullet.text" :label="$t('rhosonoCmsKit.common.text')" @update:model-value="emitUpdate" />
+            </div>
+
             <div class="rhosono-cms-config__section-header">
                 <span>{{ $t('rhosonoCmsKit.heroSplit.kpis') }} ({{ element.config.kpis.value.length }})</span>
                 <mt-button variant="secondary" size="x-small" @click="pushItem('kpis', { value: '', label: '' })">
@@ -78,7 +107,15 @@
                 <mt-select v-model="element.config.layoutVariant.value" :label="$t('rhosonoCmsKit.heroSplit.layoutVariant')" :options="layoutVariantOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
                 <mt-select v-model="element.config.mediaPosition.value" :label="$t('rhosonoCmsKit.heroSplit.mediaPosition')" :options="mediaPositionOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
             </div>
-            <mt-switch v-model="element.config.eagerLoad.value" :label="$t('rhosonoCmsKit.heroSplit.eagerLoad')" @update:model-value="emitUpdate" />
+            <div class="rhosono-cms-config__grid">
+                <mt-select v-model="element.config.kickerStyle.value" :label="$t('rhosonoCmsKit.heroSplit.kickerStyle')" :options="kickerStyleOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.eagerLoad.value" :label="$t('rhosonoCmsKit.heroSplit.eagerLoad')" @update:model-value="emitUpdate" />
+            </div>
+            <div class="rhosono-cms-config__grid-3">
+                <mt-switch v-model="element.config.mobileMediaFirst.value" :label="$t('rhosonoCmsKit.heroSplit.mobileMediaFirst')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.mediaEdgeToEdge.value" :label="$t('rhosonoCmsKit.heroSplit.mediaEdgeToEdge')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.loadOriginalImage.value" :label="$t('rhosonoCmsKit.heroSplit.loadOriginalImage')" @update:model-value="emitUpdate" />
+            </div>
             <rhosono-cms-layout-config :element="element" :show-grid-controls="false" @update="emitUpdate" />
         </div>
 

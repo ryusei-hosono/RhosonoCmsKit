@@ -13,8 +13,31 @@
             </div>
 
             <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.headerLinkLabel.value" :label="$t('rhosonoCmsKit.common.headerLinkLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.headerLinkUrl.value" :label="$t('rhosonoCmsKit.common.headerLinkUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.footerLabel.value" :label="$t('rhosonoCmsKit.common.footerLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.footerUrl.value" :label="$t('rhosonoCmsKit.common.footerUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid-3">
+                <mt-text-field v-model="element.config.footnoteText.value" :label="$t('rhosonoCmsKit.productCollection.footnoteText')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.footnoteLinkLabel.value" :label="$t('rhosonoCmsKit.productCollection.footnoteLinkLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.footnoteLinkUrl.value" :label="$t('rhosonoCmsKit.productCollection.footnoteLinkUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <mt-text-field v-model="element.config.emptyMessage.value" :label="$t('rhosonoCmsKit.productCollection.emptyMessage')" @update:model-value="emitUpdate" />
+
+            <div class="rhosono-cms-config__grid">
                 <mt-switch v-model="element.config.respectCloseout.value" :label="$t('rhosonoCmsKit.productCollection.respectCloseout')" @update:model-value="emitUpdate" />
                 <mt-switch v-model="element.config.deduplicateVariants.value" :label="$t('rhosonoCmsKit.productCollection.deduplicateVariants')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-switch v-model="element.config.requireCoverImage.value" :label="$t('rhosonoCmsKit.productCollection.requireCoverImage')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.fallbackToLatest.value" :label="$t('rhosonoCmsKit.productCollection.fallbackToLatest')" @update:model-value="emitUpdate" />
             </div>
 
             <div class="rhosono-cms-config__section-header">
@@ -73,10 +96,13 @@
         </div>
 
         <div v-else-if="active === 'layout'" class="rhosono-cms-config">
-            <mt-select v-model="element.config.boxLayout.value" :label="$t('rhosonoCmsKit.productCollection.boxLayout')" :options="boxLayoutOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
-            <rhosono-cms-layout-config :element="element" :mode-options="modeOptions" :show-media-controls="false" :max-desktop-cols="6" @update="emitUpdate" />
+            <div class="rhosono-cms-config__grid">
+                <mt-select v-model="element.config.boxLayout.value" :label="$t('rhosonoCmsKit.productCollection.boxLayout')" :options="boxLayoutOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                <mt-select v-model="element.config.tabsLayout.value" :label="$t('rhosonoCmsKit.productCollection.tabsLayout')" :options="tabsLayoutOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            </div>
+            <rhosono-cms-layout-config :element="element" :mode-options="modeOptions" :show-media-controls="true" :max-desktop-cols="6" @update="emitUpdate" />
         </div>
 
-        <rhosono-cms-style-config v-else :element="element" :show-card-padding="false" :show-buttons="false" @update="emitUpdate" />
+        <rhosono-cms-style-config v-else :element="element" :show-card-padding="false" :show-buttons="true" @update="emitUpdate" />
     </template>
 </sw-tabs>

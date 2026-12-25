@@ -19,6 +19,11 @@ final class LogoStripStruct extends Struct
         private readonly bool $grayscaleHover,
         private readonly int $logoMaxHeight,
         private readonly array $items,
+        private readonly string $itemStyle = 'logo',
+        private readonly int $itemMinHeight = 0,
+        private readonly string $headerLinkLabel = '',
+        private readonly string $headerLinkUrl = '',
+        private readonly bool $showLinkArrow = false,
     ) {
     }
 
@@ -63,6 +68,31 @@ final class LogoStripStruct extends Struct
     public function getItems(): array
     {
         return $this->items;
+    }
+
+    public function getItemStyle(): string
+    {
+        return $this->itemStyle;
+    }
+
+    public function getItemMinHeight(): int
+    {
+        return $this->itemMinHeight;
+    }
+
+    public function getHeaderLinkLabel(): string
+    {
+        return $this->headerLinkLabel;
+    }
+
+    public function getHeaderLinkUrl(): string
+    {
+        return $this->headerLinkUrl;
+    }
+
+    public function isShowLinkArrow(): bool
+    {
+        return $this->showLinkArrow;
     }
 
     public function getApiAlias(): string

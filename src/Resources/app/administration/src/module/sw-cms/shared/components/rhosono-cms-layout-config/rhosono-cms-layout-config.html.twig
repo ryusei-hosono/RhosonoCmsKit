@@ -47,6 +47,15 @@
                 :hide-clearable-button="true"
                 @update:model-value="emitUpdate"
             />
+
+            <mt-select
+                v-if="element.config.sliderStep"
+                v-model="element.config.sliderStep.value"
+                :label="$t('rhosonoCmsKit.common.sliderStep')"
+                :options="sliderStepOptions"
+                :hide-clearable-button="true"
+                @update:model-value="emitUpdate"
+            />
         </div>
 
         <div class="rhosono-cms-config__grid">
@@ -97,6 +106,24 @@
             v-model="element.config.objectFit.value"
             :label="$t('rhosonoCmsKit.common.objectFit')"
             :options="objectFitOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-if="element.config.objectPosition"
+            v-model="element.config.objectPosition.value"
+            :label="$t('rhosonoCmsKit.common.objectPosition')"
+            :options="objectPositionOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-if="element.config.mediaBlend"
+            v-model="element.config.mediaBlend.value"
+            :label="$t('rhosonoCmsKit.common.mediaBlend')"
+            :options="mediaBlendOptions"
             :hide-clearable-button="true"
             @update:model-value="emitUpdate"
         />

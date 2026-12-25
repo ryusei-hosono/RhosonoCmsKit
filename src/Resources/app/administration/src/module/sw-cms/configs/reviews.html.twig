@@ -17,20 +17,27 @@
                 <mt-select v-model="element.config.aggregateSource.value" :label="$t('rhosonoCmsKit.reviews.aggregateSource')" :options="aggregateSourceOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
             </div>
 
+            <div class="rhosono-cms-config__grid">
+                <mt-select v-model="element.config.aggregateScope.value" :label="$t('rhosonoCmsKit.reviews.aggregateScope')" :options="aggregateScopeOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                <mt-select v-model="element.config.summaryLayout.value" :label="$t('rhosonoCmsKit.reviews.summaryLayout')" :options="summaryLayoutOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            </div>
+
             <div class="rhosono-cms-config__grid-3">
                 <mt-number-field v-model="element.config.fallbackRating.value" :min="0" :max="5" :step="0.1" number-type="float" :label="$t('rhosonoCmsKit.reviews.fallbackRating')" @update:model-value="emitUpdate" />
                 <mt-number-field v-model="element.config.fallbackCount.value" :min="0" :label="$t('rhosonoCmsKit.reviews.fallbackCount')" @update:model-value="emitUpdate" />
                 <mt-number-field v-model="element.config.maxItems.value" :min="1" :max="18" :label="$t('rhosonoCmsKit.reviews.maxItems')" @update:model-value="emitUpdate" />
             </div>
 
-            <div class="rhosono-cms-config__grid">
+            <div class="rhosono-cms-config__grid-3">
                 <mt-text-field v-model="element.config.primaryLinkLabel.value" :label="$t('rhosonoCmsKit.reviews.primaryLinkLabel')" @update:model-value="emitUpdate" />
                 <mt-text-field v-model="element.config.primaryLinkUrl.value" :label="$t('rhosonoCmsKit.reviews.primaryLinkUrl')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.primaryLinkOpenInNewTab.value" :label="$t('rhosonoCmsKit.common.openInNewTab')" @update:model-value="emitUpdate" />
             </div>
 
-            <div class="rhosono-cms-config__grid">
+            <div class="rhosono-cms-config__grid-3">
                 <mt-text-field v-model="element.config.secondaryLinkLabel.value" :label="$t('rhosonoCmsKit.reviews.secondaryLinkLabel')" @update:model-value="emitUpdate" />
                 <mt-text-field v-model="element.config.secondaryLinkUrl.value" :label="$t('rhosonoCmsKit.reviews.secondaryLinkUrl')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.secondaryLinkOpenInNewTab.value" :label="$t('rhosonoCmsKit.common.openInNewTab')" @update:model-value="emitUpdate" />
             </div>
 
             <mt-select v-model="element.config.itemsSource.value" :label="$t('rhosonoCmsKit.reviews.itemsSource')" :options="itemsSourceOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />

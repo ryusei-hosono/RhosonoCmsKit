@@ -21,6 +21,12 @@ final class NormalizedStyleStruct extends Struct
         private readonly string $secondaryButtonClasses,
         private readonly string $anchorId,
         private readonly bool $isDarkSurface,
+        private readonly string $cardBackgroundClass = '',
+        private readonly string $cardPaddingClass = 'p-3',
+        private readonly bool $isCardDarkSurface = false,
+        private readonly string $containerWidthClass = '',
+        private readonly string $objectPositionClass = '',
+        private readonly string $mediaBlendClass = '',
     ) {
     }
 
@@ -92,6 +98,36 @@ final class NormalizedStyleStruct extends Struct
     public function isDarkSurface(): bool
     {
         return $this->isDarkSurface;
+    }
+
+    public function getCardBackgroundClass(): string
+    {
+        return $this->cardBackgroundClass;
+    }
+
+    public function getCardPaddingClass(): string
+    {
+        return $this->cardPaddingClass;
+    }
+
+    public function isCardDarkSurface(): bool
+    {
+        return $this->isCardDarkSurface;
+    }
+
+    public function getContainerWidthClass(): string
+    {
+        return $this->containerWidthClass;
+    }
+
+    public function getObjectPositionClass(): string
+    {
+        return $this->objectPositionClass;
+    }
+
+    public function getMediaBlendClass(): string
+    {
+        return $this->mediaBlendClass;
     }
 
     public function getApiAlias(): string

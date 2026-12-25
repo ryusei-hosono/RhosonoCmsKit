@@ -145,7 +145,54 @@ final class BootstrapStyleNormalizer
     /**
      * @var list<string>
      */
+    private const CARD_BACKGROUNDS = [
+        '',
+        'bg-transparent',
+        'bg-body',
+        'bg-white',
+        'bg-light',
+        'bg-body-tertiary',
+        'bg-primary text-white',
+        'bg-secondary text-white',
+        'bg-dark text-white',
+    ];
+
+    /**
+     * @var list<string>
+     */
+    private const CONTAINER_WIDTHS = [
+        '',
+        'container',
+        'container-lg',
+        'rhosono-container-narrow',
+    ];
+
+    /**
+     * @var list<string>
+     */
+    private const OBJECT_POSITIONS = [
+        '',
+        'rhosono-pos-top',
+        'rhosono-pos-center-top',
+        'rhosono-pos-bottom',
+        'rhosono-pos-left',
+        'rhosono-pos-right',
+    ];
+
+    /**
+     * @var list<string>
+     */
+    private const MEDIA_BLENDS = ['normal', 'multiply'];
+
+    /**
+     * @var list<string>
+     */
     private const SLIDER_ARROWS = ['none', 'header', 'overlay'];
+
+    /**
+     * @var list<string>
+     */
+    private const SLIDER_STEPS = ['card', 'page'];
 
     /**
      * @var array<int|string, string>
@@ -169,6 +216,8 @@ final class BootstrapStyleNormalizer
         $cardPadding = $this->pick($values['cardPadding'] ?? null, self::CARD_PADDING, 'p-3');
         $gapLevel = $this->pickGapLevel($values['gap'] ?? null, '3');
         $background = $this->pick($values['background'] ?? null, self::BACKGROUNDS, 'bg-transparent');
+        $cardBackground = $this->pick($values['cardBackground'] ?? null, self::CARD_BACKGROUNDS, '');
+        $containerWidth = $this->pick($values['containerWidth'] ?? null, self::CONTAINER_WIDTHS, '');
         $borderRadius = $this->pick($values['borderRadius'] ?? null, self::RADII, 'rounded-3');
         $border = $this->pick($values['border'] ?? null, self::BORDERS, 'border-0');
         $shadow = $this->pick($values['shadow'] ?? null, self::SHADOWS, 'shadow-none');
@@ -180,6 +229,8 @@ final class BootstrapStyleNormalizer
         $buttonSize = $this->pick($values['buttonSize'] ?? null, self::BUTTON_SIZES, '');
         $aspectRatio = $this->pick($values['aspectRatio'] ?? null, self::ASPECT_RATIOS, '');
         $objectFit = $this->pick($values['objectFit'] ?? null, self::OBJECT_FITS, 'object-fit-cover');
+        $objectPosition = $this->pick($values['objectPosition'] ?? null, self::OBJECT_POSITIONS, '');
+        $mediaBlend = $this->pick($values['mediaBlend'] ?? null, self::MEDIA_BLENDS, 'normal');
         $extraClasses = $this->sanitizeExtraClasses($values['extraClasses'] ?? null);
         $anchorId = $this->sanitizeAnchorId($values['anchorId'] ?? null);
 
@@ -196,6 +247,7 @@ final class BootstrapStyleNormalizer
 
         $cardClassList = array_filter([
             $cardPadding,
+            $cardBackground,
             $borderRadius,
             $border,
             $shadow,
@@ -219,6 +271,12 @@ final class BootstrapStyleNormalizer
             secondaryButtonClasses: $secondaryBtnClasses,
             anchorId: $anchorId,
             isDarkSurface: \in_array($background, self::DARK_BACKGROUNDS, true),
+            cardBackgroundClass: $cardBackground,
+            cardPaddingClass: $cardPadding,
+            isCardDarkSurface: \in_array($cardBackground, self::DARK_BACKGROUNDS, true),
+            containerWidthClass: $containerWidth,
+            objectPositionClass: $objectPosition,
+            mediaBlendClass: $mediaBlend === 'multiply' ? 'rhosono-media-multiply' : '',
         );
     }
 
@@ -234,13 +292,14 @@ final class BootstrapStyleNormalizer
     ): NormalizedLayoutStruct {
         $displayMode = $this->pick($values['displayMode'] ?? null, $allowedModes, $defaultMode);
         $colsMobile = $this->clampInt($values['colsMobile'] ?? null, 1, 2, 1);
-        $colsTablet = $this->clampInt($values['colsTablet'] ?? null, 1, 4, 2);
+        $colsTablet = $this->clampInt($values['colsTablet'] ?? null, 1, 5, 2);
         $colsDesktop = $this->clampInt($values['colsDesktop'] ?? null, 1, max(1, $maxDesktopCols), min(4, $maxDesktopCols));
         $sliderPeek = $this->toBool($values['sliderPeek'] ?? null, true);
         $sliderPeekFade = $sliderPeek && $this->toBool($values['sliderPeekFade'] ?? null, true);
         $sliderArrows = $this->pick($values['sliderArrows'] ?? null, self::SLIDER_ARROWS, 'header');
         $sliderDots = $this->toBool($values['sliderDots'] ?? null, false);
         $sliderLoop = $this->toBool($values['sliderLoop'] ?? null, false);
+        $sliderStep = $this->pick($values['sliderStep'] ?? null, self::SLIDER_STEPS, 'card');
         $gapLevel = $this->pickGapLevel($values['gap'] ?? null, '3');
 
         $bsDesktopCols = min(6, $colsDesktop);
@@ -277,6 +336,7 @@ final class BootstrapStyleNormalizer
             sliderArrows: $sliderArrows,
             sliderDots: $sliderDots,
             sliderLoop: $sliderLoop,
+            sliderStep: $sliderStep,
         );
     }
 

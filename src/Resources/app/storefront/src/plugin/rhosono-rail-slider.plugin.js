@@ -3,6 +3,7 @@ export default class RhosonoRailSliderPlugin extends window.PluginBaseClass {
         loop: false,
         peek: true,
         peekFade: true,
+        step: 'card',
     };
 
     init() {
@@ -23,23 +24,32 @@ export default class RhosonoRailSliderPlugin extends window.PluginBaseClass {
 
         this.onScrollBound = this.updateControls.bind(this);
         this.onRefreshBound = this.handleRefresh.bind(this);
+        this.onPrevClickBound = () => this.scrollByDirection(-1);
+        this.onNextClickBound = () => this.scrollByDirection(1);
+        this.onKeyDownBound = this.handleKeyDown.bind(this);
+        this.onFocusInBound = this.handleFocusIn.bind(this);
+        this.onStepEventBound = (event) => {
+            const direction = Number(event?.detail?.direction ?? 0);
+            if (direction !== 0) {
+                this.scrollByDirection(direction > 0 ? 1 : -1);
+            }
+        };
 
         if (this.prevBtn) {
-            this.prevBtn.addEventListener('click', () =>
-                this.scrollByDirection(-1)
-            );
+            this.prevBtn.addEventListener('click', this.onPrevClickBound);
         }
 
         if (this.nextBtn) {
-            this.nextBtn.addEventListener('click', () =>
-                this.scrollByDirection(1)
-            );
+            this.nextBtn.addEventListener('click', this.onNextClickBound);
         }
 
         this.track.addEventListener('scroll', this.onScrollBound, {
             passive: true,
         });
+        this.track.addEventListener('keydown', this.onKeyDownBound);
+        this.track.addEventListener('focusin', this.onFocusInBound);
         this.el.addEventListener('rhosono:rail-refresh', this.onRefreshBound);
+        this.el.addEventListener('rhosono:rail-step', this.onStepEventBound);
 
         if (typeof ResizeObserver === 'function') {
             this.resizeObserver = new ResizeObserver(() =>
@@ -52,9 +62,93 @@ export default class RhosonoRailSliderPlugin extends window.PluginBaseClass {
         this.updateControls();
     }
 
+    destroy() {
+        if (!this.track) {
+            return;
+        }
+
+        if (this.prevBtn) {
+            this.prevBtn.removeEventListener('click', this.onPrevClickBound);
+        }
+
+        if (this.nextBtn) {
+            this.nextBtn.removeEventListener('click', this.onNextClickBound);
+        }
+
+        this.track.removeEventListener('scroll', this.onScrollBound);
+        this.track.removeEventListener('keydown', this.onKeyDownBound);
+        this.track.removeEventListener('focusin', this.onFocusInBound);
+        this.el.removeEventListener(
+            'rhosono:rail-refresh',
+            this.onRefreshBound
+        );
+        this.el.removeEventListener('rhosono:rail-step', this.onStepEventBound);
+
+        if (this.resizeObserver) {
+            this.resizeObserver.disconnect();
+            this.resizeObserver = null;
+        }
+    }
+
     handleRefresh() {
+        this.slides = [
+            ...this.track.querySelectorAll('[data-rhosono-rail-slide]'),
+        ];
         this.renderDots();
         this.updateControls();
+    }
+
+    handleKeyDown(event) {
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            this.scrollByDirection(-1);
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            this.scrollByDirection(1);
+        }
+    }
+
+    handleFocusIn(event) {
+        const target = event.target;
+        if (
+            !(target instanceof HTMLElement) ||
+            typeof target.matches !== 'function'
+        ) {
+            return;
+        }
+
+        try {
+            if (!target.matches(':focus-visible')) {
+                return;
+            }
+        } catch {
+            return;
+        }
+
+        target.scrollIntoView({
+            inline: 'nearest',
+            block: 'nearest',
+        });
+    }
+
+    getStepSize() {
+        if (this.options.step === 'card' && this.slides.length >= 2) {
+            const pitch = this.slides[1].offsetLeft - this.slides[0].offsetLeft;
+            if (pitch > 0) {
+                return pitch;
+            }
+        }
+
+        if (this.options.step === 'card' && this.slides.length === 1) {
+            const rect = this.slides[0].getBoundingClientRect();
+            const styles = window.getComputedStyle(this.track);
+            const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
+            if (rect.width > 0) {
+                return Math.round(rect.width + gap);
+            }
+        }
+
+        return Math.max(200, Math.round(this.track.clientWidth * 0.8));
     }
 
     scrollByDirection(direction) {
@@ -62,7 +156,7 @@ export default class RhosonoRailSliderPlugin extends window.PluginBaseClass {
             0,
             this.track.scrollWidth - this.track.clientWidth
         );
-        const step = Math.max(200, Math.round(this.track.clientWidth * 0.8));
+        const step = this.getStepSize();
         let target = this.track.scrollLeft + direction * step;
 
         if (this.options.loop && maxScroll > 0) {
@@ -116,16 +210,24 @@ export default class RhosonoRailSliderPlugin extends window.PluginBaseClass {
             0,
             this.track.scrollWidth - this.track.clientWidth
         );
+        const prevDisabled = !this.options.loop && this.track.scrollLeft <= 2;
+        const nextDisabled =
+            !this.options.loop && this.track.scrollLeft >= maxScroll - 2;
 
         if (this.prevBtn) {
-            this.prevBtn.disabled =
-                !this.options.loop && this.track.scrollLeft <= 2;
+            this.prevBtn.disabled = prevDisabled;
         }
 
         if (this.nextBtn) {
-            this.nextBtn.disabled =
-                !this.options.loop && this.track.scrollLeft >= maxScroll - 2;
+            this.nextBtn.disabled = nextDisabled;
         }
+
+        this.el.dispatchEvent(
+            new CustomEvent('rhosono:rail-state', {
+                bubbles: true,
+                detail: { prevDisabled, nextDisabled },
+            })
+        );
 
         if (this.dotsContainer) {
             const dots = [

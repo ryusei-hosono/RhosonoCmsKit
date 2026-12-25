@@ -9,6 +9,7 @@ final class HeroSplitStruct extends Struct
 {
     /**
      * @param list<array{value: string, label: string}> $kpis
+     * @param list<string> $bullets
      */
     public function __construct(
         private readonly NormalizedStyleStruct $style,
@@ -29,6 +30,15 @@ final class HeroSplitStruct extends Struct
         private readonly ?MediaEntity $videoMedia,
         private readonly ?MediaEntity $posterMedia,
         private readonly array $kpis,
+        private readonly array $bullets = [],
+        private readonly string $mediaUrl = '',
+        private readonly bool $mediaOpenInNewTab = false,
+        private readonly string $badgeUrl = '',
+        private readonly string $badgePosition = 'bottom-start',
+        private readonly bool $mobileMediaFirst = false,
+        private readonly string $kickerStyle = 'badge',
+        private readonly bool $mediaEdgeToEdge = false,
+        private readonly bool $loadOriginalImage = false,
     ) {
     }
 
@@ -123,6 +133,54 @@ final class HeroSplitStruct extends Struct
     public function getKpis(): array
     {
         return $this->kpis;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getBullets(): array
+    {
+        return $this->bullets;
+    }
+
+    public function getMediaUrl(): string
+    {
+        return $this->mediaUrl;
+    }
+
+    public function isMediaOpenInNewTab(): bool
+    {
+        return $this->mediaOpenInNewTab;
+    }
+
+    public function getBadgeUrl(): string
+    {
+        return $this->badgeUrl;
+    }
+
+    public function getBadgePosition(): string
+    {
+        return $this->badgePosition;
+    }
+
+    public function isMobileMediaFirst(): bool
+    {
+        return $this->mobileMediaFirst;
+    }
+
+    public function getKickerStyle(): string
+    {
+        return $this->kickerStyle;
+    }
+
+    public function isMediaEdgeToEdge(): bool
+    {
+        return $this->mediaEdgeToEdge;
+    }
+
+    public function isLoadOriginalImage(): bool
+    {
+        return $this->loadOriginalImage;
     }
 
     public function getApiAlias(): string

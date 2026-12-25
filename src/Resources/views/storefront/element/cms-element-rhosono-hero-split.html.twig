@@ -10,21 +10,32 @@
         {% elseif data.layoutVariant == '5-7' %}
             {% set textColClass = 'col-lg-5' %}
             {% set mediaColClass = 'col-lg-7' %}
+        {% elseif data.layoutVariant == '4-8' %}
+            {% set textColClass = 'col-lg-4' %}
+            {% set mediaColClass = 'col-lg-8' %}
+        {% elseif data.layoutVariant == '8-4' %}
+            {% set textColClass = 'col-lg-8' %}
+            {% set mediaColClass = 'col-lg-4' %}
         {% endif %}
         {% set altText = data.imageAlt ?: (data.media ? (data.media.translated.alt ?: data.headline) : data.headline) %}
-        {% set ratioClass = style.aspectRatioClass ?: 'ratio ratio-4x3' %}
         {% set loadingAttr = data.eagerLoad ? 'eager' : 'lazy' %}
+        {% set decodingAttr = data.eagerLoad ? 'sync' : 'async' %}
         {% set justifyClass = style.textAlignClass == 'text-center' ? 'justify-content-center' : (style.textAlignClass == 'text-end' ? 'justify-content-end' : 'justify-content-start') %}
+        {% set mediaAttrsClass = 'w-100 ' ~ (data.mediaEdgeToEdge or style.aspectRatioClass ? 'h-100 ' : 'h-auto ') ~ style.objectFitClass ~ (style.objectPositionClass ? ' ' ~ style.objectPositionClass : '') ~ (style.mediaBlendClass ? ' ' ~ style.mediaBlendClass : '') %}
+        {% set mediaWrapperClass = 'position-relative overflow-hidden ' ~ (data.mediaEdgeToEdge ? 'h-100' : style.borderRadiusClass) ~ (style.aspectRatioClass ? ' ' ~ style.aspectRatioClass : '') %}
+        {% set badgePosClass = data.badgePosition == 'bottom-end' ? 'bottom-0 end-0' : 'bottom-0 start-0' %}
 
         <section
             {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
             class="cms-element-rhosono-hero-split rhosono-cms-kit overflow-hidden {{ style.wrapperClasses }}"
         >
+            {% if style.containerWidthClass %}<div class="{{ style.containerWidthClass }}">{% endif %}
+
             {% if data.layoutVariant == 'overlay' %}
                 <div class="position-relative overflow-hidden {{ style.borderRadiusClass }}">
                     {% if data.videoMedia %}
                         <video
-                            class="w-100 d-block {{ style.objectFitClass }} rhosono-hero-overlay-media"
+                            class="w-100 d-block {{ style.objectFitClass }} {{ style.objectPositionClass }} rhosono-hero-overlay-media"
                             autoplay muted loop playsinline preload="metadata"
                             {% if data.posterMedia %}poster="{{ data.posterMedia|sw_encode_media_url }}"{% elseif data.media %}poster="{{ data.media|sw_encode_media_url }}"{% endif %}
                         >
@@ -34,10 +45,12 @@
                         {% sw_thumbnails 'rhosono-hero-overlay-thumb' with {
                             media: data.media,
                             sizes: { default: '100vw' },
+                            loadOriginalImage: data.loadOriginalImage,
                             attributes: {
-                                class: 'w-100 d-block rhosono-hero-overlay-media ' ~ style.objectFitClass,
+                                class: 'w-100 d-block rhosono-hero-overlay-media ' ~ style.objectFitClass ~ (style.objectPositionClass ? ' ' ~ style.objectPositionClass : '') ~ (style.mediaBlendClass ? ' ' ~ style.mediaBlendClass : ''),
                                 alt: altText,
                                 loading: loadingAttr,
+                                decoding: decodingAttr,
                                 fetchpriority: data.eagerLoad ? 'high' : 'auto'
                             }
                         } %}
@@ -45,13 +58,24 @@
                     <div class="position-absolute inset-0 top-0 start-0 end-0 bottom-0 rhosono-hero-scrim d-flex align-items-end p-4 p-lg-5 text-white">
                         <div class="rhosono-hero-overlay-copy">
                             {% if data.kicker %}
-                                <span class="badge text-bg-light mb-3">{{ data.kicker }}</span>
+                                {% if data.kickerStyle == 'plain' %}
+                                    <p class="small fw-semibold text-uppercase mb-2">{{ data.kicker }}</p>
+                                {% else %}
+                                    <span class="badge text-bg-light mb-3">{{ data.kicker }}</span>
+                                {% endif %}
                             {% endif %}
                             {% if data.headline %}
                                 <{{ style.headlineTag }} class="mb-3 {{ style.headlineSizeClass }}">{{ data.headline }}</{{ style.headlineTag }}>
                             {% endif %}
                             {% if data.text %}
-                                <p class="lead mb-4">{{ data.text|nl2br }}</p>
+                                <p class="lead mb-3">{{ data.text|nl2br }}</p>
+                            {% endif %}
+                            {% if data.bullets|length > 0 %}
+                                <ul class="mb-4 ps-3">
+                                    {% for bullet in data.bullets %}
+                                        <li class="mb-1">{{ bullet }}</li>
+                                    {% endfor %}
+                                </ul>
                             {% endif %}
                             {% if (data.primaryLabel and data.primaryUrl) or (data.secondaryLabel and data.secondaryUrl) %}
                                 <div class="d-flex flex-wrap gap-2 {{ justifyClass }}">
@@ -67,16 +91,27 @@
                     </div>
                 </div>
             {% else %}
-                <div class="row align-items-center {{ style.gapGridClass }}">
-                    <div class="{{ textColClass }} {{ data.mediaPosition == 'left' ? 'order-lg-2' : 'order-lg-1' }}">
+                <div class="row {{ data.mediaEdgeToEdge ? 'align-items-stretch g-0' : 'align-items-center ' ~ style.gapGridClass }}">
+                    <div class="{{ textColClass }} {{ data.mediaPosition == 'left' ? 'order-lg-2' : 'order-lg-1' }} {{ data.mediaEdgeToEdge ? 'p-4 p-lg-5 d-flex flex-column justify-content-center' : '' }}">
                         {% if data.kicker %}
-                            <span class="badge {{ style.isDarkSurface ? 'text-bg-light' : 'text-bg-primary' }} mb-3">{{ data.kicker }}</span>
+                            {% if data.kickerStyle == 'plain' %}
+                                <p class="small fw-semibold text-uppercase mb-2 {{ style.isDarkSurface ? 'text-white-50' : 'text-primary' }}">{{ data.kicker }}</p>
+                            {% else %}
+                                <span class="badge {{ style.isDarkSurface ? 'text-bg-light' : 'text-bg-primary' }} mb-3">{{ data.kicker }}</span>
+                            {% endif %}
                         {% endif %}
                         {% if data.headline %}
                             <{{ style.headlineTag }} class="mb-3 {{ style.headlineSizeClass }}">{{ data.headline }}</{{ style.headlineTag }}>
                         {% endif %}
                         {% if data.text %}
-                            <p class="mb-4 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ data.text|nl2br }}</p>
+                            <p class="mb-3 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ data.text|nl2br }}</p>
+                        {% endif %}
+                        {% if data.bullets|length > 0 %}
+                            <ul class="mb-4 ps-3 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">
+                                {% for bullet in data.bullets %}
+                                    <li class="mb-1">{{ bullet }}</li>
+                                {% endfor %}
+                            </ul>
                         {% endif %}
                         {% if (data.primaryLabel and data.primaryUrl) or (data.secondaryLabel and data.secondaryUrl) %}
                             <div class="d-flex flex-wrap gap-2 {{ justifyClass }}">
@@ -100,42 +135,60 @@
                         {% endif %}
                     </div>
 
-                    <div class="{{ mediaColClass }} {{ data.mediaPosition == 'left' ? 'order-lg-1' : 'order-lg-2' }}">
-                        <div class="position-relative overflow-hidden {{ style.borderRadiusClass }} {{ ratioClass }}">
+                    <div class="{{ mediaColClass }} {{ data.mobileMediaFirst ? 'order-first ' : '' }}{{ data.mediaPosition == 'left' ? 'order-lg-1' : 'order-lg-2' }}">
+                        <div class="{{ mediaWrapperClass }}">
                             {% if data.videoMedia %}
                                 <video
-                                    class="w-100 h-100 {{ style.objectFitClass }}"
+                                    class="{{ mediaAttrsClass }}"
                                     autoplay muted loop playsinline preload="metadata"
                                     {% if data.posterMedia %}poster="{{ data.posterMedia|sw_encode_media_url }}"{% elseif data.media %}poster="{{ data.media|sw_encode_media_url }}"{% endif %}
                                 >
                                     <source src="{{ data.videoMedia|sw_encode_media_url }}" type="{{ data.videoMedia.mimeType ?: 'video/mp4' }}">
                                 </video>
                             {% elseif data.media %}
+                                {% if data.mediaUrl %}
+                                    <a
+                                        href="{{ data.mediaUrl }}"
+                                        class="d-block w-100 h-100"
+                                        {% if data.mediaOpenInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                                    >
+                                {% endif %}
                                 {% sw_thumbnails 'rhosono-hero-split-thumb' with {
                                     media: data.media,
                                     sizes: { default: '100vw', lg: '50vw' },
+                                    loadOriginalImage: data.loadOriginalImage,
                                     attributes: {
-                                        class: 'w-100 h-100 ' ~ style.objectFitClass,
+                                        class: mediaAttrsClass,
                                         alt: altText,
                                         loading: loadingAttr,
+                                        decoding: decodingAttr,
                                         fetchpriority: data.eagerLoad ? 'high' : 'auto'
                                     }
                                 } %}
+                                {% if data.mediaUrl %}
+                                    </a>
+                                {% endif %}
                             {% endif %}
                             {% if data.badgeTitle or data.badgeSubtitle %}
-                                <div class="position-absolute bottom-0 start-0 m-3 px-3 py-2 bg-body text-body rounded-3 shadow-sm">
+                                {% set badgeTag = data.badgeUrl ? 'a' : 'div' %}
+                                <{{ badgeTag }}
+                                    {% if data.badgeUrl %}href="{{ data.badgeUrl }}"{% endif %}
+                                    class="position-absolute {{ badgePosClass }} m-3 px-3 py-2 bg-body text-body rounded-3 shadow-sm text-decoration-none"
+                                >
                                     {% if data.badgeTitle %}
                                         <div class="fw-semibold small">{{ data.badgeTitle }}</div>
                                     {% endif %}
                                     {% if data.badgeSubtitle %}
                                         <div class="text-body-secondary small">{{ data.badgeSubtitle }}</div>
                                     {% endif %}
-                                </div>
+                                </{{ badgeTag }}>
                             {% endif %}
                         </div>
                     </div>
                 </div>
             {% endif %}
+
+            {% if style.containerWidthClass %}</div>{% endif %}
         </section>
     {% endif %}
 {% endblock %}

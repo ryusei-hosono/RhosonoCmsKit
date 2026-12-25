@@ -5,14 +5,16 @@
         {% set layout = data.layout %}
         {% set isSlider = layout.displayMode == 'slider' %}
         {% set isBento = layout.displayMode == 'bento' %}
-        {% set ratioClass = style.aspectRatioClass ?: 'ratio ratio-4x3' %}
+        {% set ratioClass = style.aspectRatioClass ?: (data.cardStyle == 'tile' ? '' : 'ratio ratio-4x3') %}
 
         <section
             {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
             class="cms-element-rhosono-media-cards rhosono-cms-kit {{ style.wrapperClasses }}"
-            {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade }|json_encode|e('html_attr') }}"{% endif %}
+            {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade, step: layout.sliderStep }|json_encode|e('html_attr') }}"{% endif %}
         >
-            {% if data.headline or data.subtitle or (isSlider and layout.sliderArrows == 'header') %}
+            {% if style.containerWidthClass %}<div class="{{ style.containerWidthClass }}">{% endif %}
+
+            {% if data.headline or data.subtitle or (data.headerLinkLabel and data.headerLinkUrl) or (isSlider and layout.sliderArrows == 'header') %}
                 <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
                     <div>
                         {% if data.headline %}
@@ -22,12 +24,23 @@
                             <p class="mb-0 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ data.subtitle }}</p>
                         {% endif %}
                     </div>
-                    {% if isSlider and layout.sliderArrows == 'header' %}
-                        <div class="d-flex gap-2">
-                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-prev aria-label="{{ 'rhosonoCmsKit.slider.previous'|trans|sw_sanitize }}">&lsaquo;</button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-next aria-label="{{ 'rhosonoCmsKit.slider.next'|trans|sw_sanitize }}">&rsaquo;</button>
-                        </div>
-                    {% endif %}
+                    <div class="d-flex align-items-center gap-3">
+                        {% if data.headerLinkLabel and data.headerLinkUrl %}
+                            <a
+                                href="{{ data.headerLinkUrl }}"
+                                class="small fw-semibold text-decoration-none {{ style.isDarkSurface ? 'text-white' : 'text-primary' }}"
+                                {% if data.headerLinkOpenInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                            >
+                                {{ data.headerLinkLabel }}{% if data.showLinkArrow %} <span aria-hidden="true">&rarr;</span>{% endif %}
+                            </a>
+                        {% endif %}
+                        {% if isSlider and layout.sliderArrows == 'header' %}
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-prev aria-label="{{ 'rhosonoCmsKit.slider.previous'|trans|sw_sanitize }}">&lsaquo;</button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-next aria-label="{{ 'rhosonoCmsKit.slider.next'|trans|sw_sanitize }}">&rsaquo;</button>
+                            </div>
+                        {% endif %}
+                    </div>
                 </div>
             {% endif %}
 
@@ -37,14 +50,25 @@
                         <button type="button" class="btn btn-light btn-sm rounded-circle shadow-sm rhosono-rail-btn rhosono-rail-btn--prev" data-rhosono-rail-prev aria-label="{{ 'rhosonoCmsKit.slider.previous'|trans|sw_sanitize }}">&lsaquo;</button>
                         <button type="button" class="btn btn-light btn-sm rounded-circle shadow-sm rhosono-rail-btn rhosono-rail-btn--next" data-rhosono-rail-next aria-label="{{ 'rhosonoCmsKit.slider.next'|trans|sw_sanitize }}">&rsaquo;</button>
                     {% endif %}
-                    <div class="rhosono-rail" style="{{ layout.railCssVars }}" data-rhosono-rail-track>
+                    <div
+                        class="rhosono-rail"
+                        style="{{ layout.railCssVars }}"
+                        tabindex="0"
+                        role="group"
+                        aria-roledescription="carousel"
+                        {% if data.headline %}aria-label="{{ data.headline }}"{% endif %}
+                        data-rhosono-rail-track
+                    >
                         {% for item in data.items %}
                             <div class="rhosono-rail__item{{ layout.sliderPeek and layout.sliderPeekFade and loop.index > layout.colsDesktop ? ' is-peek' : '' }}" data-rhosono-rail-slide>
                                 {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_media-card.html.twig' with {
                                     item: item,
                                     cardStyle: data.cardStyle,
                                     ratioClass: ratioClass,
-                                    style: style
+                                    style: style,
+                                    mediaMaxHeight: data.mediaMaxHeight,
+                                    showLinkArrow: data.showLinkArrow,
+                                    isFeaturedBento: false
                                 } %}
                             </div>
                         {% endfor %}
@@ -56,12 +80,16 @@
             {% elseif isBento %}
                 <div class="rhosono-bento {{ style.gapFlexClass }}">
                     {% for item in data.items %}
-                        <div class="rhosono-bento__item {{ item.featured or loop.first ? 'rhosono-bento__item--featured' : '' }}">
+                        {% set isFeatured = item.featured or loop.first %}
+                        <div class="rhosono-bento__item {{ isFeatured ? 'rhosono-bento__item--featured' : '' }}">
                             {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_media-card.html.twig' with {
                                 item: item,
                                 cardStyle: 'overlay',
                                 ratioClass: ratioClass,
-                                style: style
+                                style: style,
+                                mediaMaxHeight: 0,
+                                showLinkArrow: data.showLinkArrow,
+                                isFeaturedBento: isFeatured
                             } %}
                         </div>
                     {% endfor %}
@@ -74,7 +102,10 @@
                                 item: item,
                                 cardStyle: data.cardStyle,
                                 ratioClass: ratioClass,
-                                style: style
+                                style: style,
+                                mediaMaxHeight: data.mediaMaxHeight,
+                                showLinkArrow: data.showLinkArrow,
+                                isFeaturedBento: false
                             } %}
                         </div>
                     {% endfor %}
@@ -86,6 +117,8 @@
                     <a href="{{ data.footerUrl }}" class="{{ style.secondaryButtonClasses }}">{{ data.footerLabel }}</a>
                 </div>
             {% endif %}
+
+            {% if style.containerWidthClass %}</div>{% endif %}
         </section>
     {% endif %}
 {% endblock %}

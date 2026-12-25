@@ -18,7 +18,7 @@
 
             <div class="rhosono-cms-config__section-header">
                 <span>{{ $t('rhosonoCmsKit.faqAccordion.items') }} ({{ element.config.items.value.length }})</span>
-                <mt-button variant="secondary" size="x-small" @click="pushItem('items', { question: '', answer: '' })">
+                <mt-button variant="secondary" size="x-small" @click="pushItem('items', { question: '', answer: '', open: false, linkLabel: '', linkUrl: '' })">
                     {{ $t('rhosonoCmsKit.common.addItem') }}
                 </mt-button>
             </div>
@@ -35,20 +35,39 @@
 
                 <mt-text-field v-model="item.question" :label="$t('rhosonoCmsKit.faqAccordion.question')" @update:model-value="emitUpdate" />
                 <mt-textarea v-model="item.answer" :label="$t('rhosonoCmsKit.faqAccordion.answer')" @update:model-value="emitUpdate" />
+                <div class="rhosono-cms-config__grid-3">
+                    <mt-text-field v-model="item.linkLabel" :label="$t('rhosonoCmsKit.common.ctaLabel')" @update:model-value="emitUpdate" />
+                    <mt-text-field v-model="item.linkUrl" :label="$t('rhosonoCmsKit.common.url')" @update:model-value="emitUpdate" />
+                    <mt-switch v-model="item.open" :label="$t('rhosonoCmsKit.faqAccordion.itemOpen')" @update:model-value="emitUpdate" />
+                </div>
             </div>
         </div>
 
         <div v-else-if="active === 'layout'" class="rhosono-cms-config">
-            <div class="rhosono-cms-config__grid">
+            <div class="rhosono-cms-config__grid-3">
                 <mt-select v-model="element.config.layoutVariant.value" :label="$t('rhosonoCmsKit.faqAccordion.layoutVariant')" :options="layoutVariantOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
                 <mt-select v-model="element.config.accordionStyle.value" :label="$t('rhosonoCmsKit.faqAccordion.accordionStyle')" :options="accordionStyleOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                <mt-select v-model="element.config.accordionIcon.value" :label="$t('rhosonoCmsKit.faqAccordion.accordionIcon')" :options="accordionIconOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
             </div>
 
-            <div class="rhosono-cms-config__grid-3">
+            <div class="rhosono-cms-config__grid">
                 <mt-switch v-model="element.config.firstOpen.value" :label="$t('rhosonoCmsKit.faqAccordion.firstOpen')" @update:model-value="emitUpdate" />
                 <mt-switch v-model="element.config.allowMultiple.value" :label="$t('rhosonoCmsKit.faqAccordion.allowMultiple')" @update:model-value="emitUpdate" />
                 <mt-switch v-model="element.config.emitJsonLd.value" :label="$t('rhosonoCmsKit.faqAccordion.emitJsonLd')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.allowHtml.value" :label="$t('rhosonoCmsKit.faqAccordion.allowHtml')" @update:model-value="emitUpdate" />
             </div>
+
+            <template v-if="element.config.layoutVariant.value === 'split-media-right' || element.config.layoutVariant.value === 'split-media-left'">
+                <div class="rhosono-cms-config__grid">
+                    <rhosono-cms-media-picker v-model="element.config.mediaId.value" :label="$t('rhosonoCmsKit.common.media')" :upload-tag="'rhosono-faq-img-1-' + element.id" @update:model-value="emitUpdate" />
+                    <rhosono-cms-media-picker v-model="element.config.secondaryMediaId.value" :label="$t('rhosonoCmsKit.faqAccordion.secondaryMedia')" :upload-tag="'rhosono-faq-img-2-' + element.id" @update:model-value="emitUpdate" />
+                </div>
+                <div class="rhosono-cms-config__grid">
+                    <mt-text-field v-model="element.config.mediaAlt.value" :label="$t('rhosonoCmsKit.common.altText')" @update:model-value="emitUpdate" />
+                    <mt-text-field v-model="element.config.secondaryMediaAlt.value" :label="$t('rhosonoCmsKit.faqAccordion.secondaryMediaAlt')" @update:model-value="emitUpdate" />
+                </div>
+                <mt-switch v-model="element.config.mediaMobileFirst.value" :label="$t('rhosonoCmsKit.heroSplit.mobileMediaFirst')" @update:model-value="emitUpdate" />
+            </template>
         </div>
 
         <rhosono-cms-style-config v-else :element="element" :show-card-padding="false" :show-buttons="false" @update="emitUpdate" />

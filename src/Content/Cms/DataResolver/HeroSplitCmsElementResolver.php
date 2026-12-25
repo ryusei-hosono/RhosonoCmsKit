@@ -13,12 +13,22 @@ final class HeroSplitCmsElementResolver extends AbstractRhosonoCmsElementResolve
     /**
      * @var list<string>
      */
-    private const LAYOUT_VARIANTS = ['6-6', '7-5', '5-7', 'overlay'];
+    private const LAYOUT_VARIANTS = ['6-6', '7-5', '5-7', '4-8', '8-4', 'overlay'];
 
     /**
      * @var list<string>
      */
     private const MEDIA_POSITIONS = ['right', 'left'];
+
+    /**
+     * @var list<string>
+     */
+    private const BADGE_POSITIONS = ['bottom-start', 'bottom-end'];
+
+    /**
+     * @var list<string>
+     */
+    private const KICKER_STYLES = ['badge', 'plain'];
 
     public function getType(): string
     {
@@ -51,12 +61,35 @@ final class HeroSplitCmsElementResolver extends AbstractRhosonoCmsElementResolve
         $positionRaw = $this->getString($config, 'mediaPosition', 'right');
         $mediaPosition = \in_array($positionRaw, self::MEDIA_POSITIONS, true) ? $positionRaw : 'right';
 
+        $badgePosRaw = $this->getString($config, 'badgePosition', 'bottom-start');
+        $badgePosition = \in_array($badgePosRaw, self::BADGE_POSITIONS, true) ? $badgePosRaw : 'bottom-start';
+
+        $kickerStyleRaw = $this->getString($config, 'kickerStyle', 'badge');
+        $kickerStyle = \in_array($kickerStyleRaw, self::KICKER_STYLES, true) ? $kickerStyleRaw : 'badge';
+
         $kpis = [];
         foreach ($this->getArray($config, 'kpis') as $entry) {
             $value = $this->getItemString($entry, 'value');
             $label = $this->getItemString($entry, 'label');
             if ($value !== '' || $label !== '') {
                 $kpis[] = ['value' => $value, 'label' => $label];
+            }
+        }
+
+        $bullets = [];
+        $rawBullets = $config->get('bullets')?->getValue();
+        if (\is_array($rawBullets)) {
+            foreach ($rawBullets as $entry) {
+                if (\is_string($entry)) {
+                    $text = trim($entry);
+                } elseif (\is_array($entry) && \is_string($entry['text'] ?? null)) {
+                    $text = trim($entry['text']);
+                } else {
+                    continue;
+                }
+                if ($text !== '') {
+                    $bullets[] = $text;
+                }
             }
         }
 
@@ -83,6 +116,15 @@ final class HeroSplitCmsElementResolver extends AbstractRhosonoCmsElementResolve
             videoMedia: $mediaMap[$videoId] ?? null,
             posterMedia: $mediaMap[$posterId] ?? null,
             kpis: $kpis,
+            bullets: $bullets,
+            mediaUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'mediaUrl')),
+            mediaOpenInNewTab: $this->getBool($config, 'mediaOpenInNewTab', false),
+            badgeUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'badgeUrl')),
+            badgePosition: $badgePosition,
+            mobileMediaFirst: $this->getBool($config, 'mobileMediaFirst', false),
+            kickerStyle: $kickerStyle,
+            mediaEdgeToEdge: $this->getBool($config, 'mediaEdgeToEdge', false),
+            loadOriginalImage: $this->getBool($config, 'loadOriginalImage', false),
         ));
     }
 }

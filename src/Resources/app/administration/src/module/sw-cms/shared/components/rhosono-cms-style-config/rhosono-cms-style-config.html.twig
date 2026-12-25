@@ -36,7 +36,7 @@
         />
     </div>
 
-    <div class="rhosono-cms-config__grid">
+    <div class="rhosono-cms-config__grid-3">
         <mt-select
             v-model="element.config.background.value"
             :label="$t('rhosonoCmsKit.common.background')"
@@ -46,15 +46,43 @@
         />
 
         <mt-select
+            v-if="element.config.cardBackground"
+            v-model="element.config.cardBackground.value"
+            :label="$t('rhosonoCmsKit.common.cardBackground')"
+            :options="cardBackgroundOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-if="element.config.containerWidth"
+            v-model="element.config.containerWidth.value"
+            :label="$t('rhosonoCmsKit.common.containerWidth')"
+            :options="containerWidthOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+    </div>
+
+    <div class="rhosono-cms-config__grid">
+        <mt-select
             v-model="element.config.borderRadius.value"
             :label="$t('rhosonoCmsKit.common.borderRadius')"
             :options="radiusOptions"
             :hide-clearable-button="true"
             @update:model-value="emitUpdate"
         />
+
+        <mt-select
+            v-model="element.config.textAlign.value"
+            :label="$t('rhosonoCmsKit.common.textAlign')"
+            :options="textAlignOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
     </div>
 
-    <div class="rhosono-cms-config__grid-3">
+    <div class="rhosono-cms-config__grid">
         <mt-select
             v-model="element.config.border.value"
             :label="$t('rhosonoCmsKit.common.border')"
@@ -67,14 +95,6 @@
             v-model="element.config.shadow.value"
             :label="$t('rhosonoCmsKit.common.shadow')"
             :options="shadowOptions"
-            :hide-clearable-button="true"
-            @update:model-value="emitUpdate"
-        />
-
-        <mt-select
-            v-model="element.config.textAlign.value"
-            :label="$t('rhosonoCmsKit.common.textAlign')"
-            :options="textAlignOptions"
             :hide-clearable-button="true"
             @update:model-value="emitUpdate"
         />

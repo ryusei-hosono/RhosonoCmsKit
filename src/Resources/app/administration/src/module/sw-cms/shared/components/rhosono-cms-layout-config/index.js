@@ -2,9 +2,12 @@ import template from './rhosono-cms-layout-config.html.twig';
 import {
     ASPECT_RATIO_OPTIONS,
     DESKTOP_COLS_OPTIONS,
+    MEDIA_BLEND_OPTIONS,
     MOBILE_COLS_OPTIONS,
     OBJECT_FIT_OPTIONS,
+    OBJECT_POSITION_OPTIONS,
     SLIDER_ARROW_OPTIONS,
+    SLIDER_STEP_OPTIONS,
     TABLET_COLS_OPTIONS,
 } from '../../bootstrap-options';
 
@@ -63,12 +66,24 @@ export default {
             return SLIDER_ARROW_OPTIONS;
         },
 
+        sliderStepOptions() {
+            return SLIDER_STEP_OPTIONS;
+        },
+
         aspectRatioOptions() {
             return ASPECT_RATIO_OPTIONS;
         },
 
         objectFitOptions() {
             return OBJECT_FIT_OPTIONS;
+        },
+
+        objectPositionOptions() {
+            return OBJECT_POSITION_OPTIONS;
+        },
+
+        mediaBlendOptions() {
+            return MEDIA_BLEND_OPTIONS;
         },
 
         isSlider() {

@@ -9,20 +9,29 @@
         <section
             {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
             class="cms-element-rhosono-logo-strip rhosono-cms-kit {{ style.wrapperClasses }}"
-            {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade }|json_encode|e('html_attr') }}"{% endif %}
+            {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade, step: layout.sliderStep }|json_encode|e('html_attr') }}"{% endif %}
             {% if isMarquee %}data-rhosono-marquee{% endif %}
         >
-            {% if data.headline or (isSlider and layout.sliderArrows == 'header') %}
+            {% if style.containerWidthClass %}<div class="{{ style.containerWidthClass }}">{% endif %}
+
+            {% if data.headline or (data.headerLinkLabel and data.headerLinkUrl) or (isSlider and layout.sliderArrows == 'header') %}
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                     {% if data.headline %}
                         <{{ style.headlineTag }} class="mb-0 {{ style.headlineSizeClass }}">{{ data.headline }}</{{ style.headlineTag }}>
                     {% endif %}
-                    {% if isSlider and layout.sliderArrows == 'header' %}
-                        <div class="d-flex gap-2">
-                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-prev aria-label="{{ 'rhosonoCmsKit.slider.previous'|trans|sw_sanitize }}">&lsaquo;</button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-next aria-label="{{ 'rhosonoCmsKit.slider.next'|trans|sw_sanitize }}">&rsaquo;</button>
-                        </div>
-                    {% endif %}
+                    <div class="d-flex align-items-center gap-3">
+                        {% if data.headerLinkLabel and data.headerLinkUrl %}
+                            <a href="{{ data.headerLinkUrl }}" class="small fw-semibold text-decoration-none {{ style.isDarkSurface ? 'text-white' : 'text-primary' }}">
+                                {{ data.headerLinkLabel }}{% if data.showLinkArrow %} <span aria-hidden="true">&rarr;</span>{% endif %}
+                            </a>
+                        {% endif %}
+                        {% if isSlider and layout.sliderArrows == 'header' %}
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-prev aria-label="{{ 'rhosonoCmsKit.slider.previous'|trans|sw_sanitize }}">&lsaquo;</button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-next aria-label="{{ 'rhosonoCmsKit.slider.next'|trans|sw_sanitize }}">&rsaquo;</button>
+                            </div>
+                        {% endif %}
+                    </div>
                 </div>
             {% endif %}
 
@@ -36,7 +45,10 @@
                                         item: item,
                                         style: style,
                                         grayscaleHover: data.grayscaleHover,
-                                        maxHeight: data.logoMaxHeight
+                                        maxHeight: data.logoMaxHeight,
+                                        itemStyle: data.itemStyle,
+                                        itemMinHeight: data.itemMinHeight,
+                                        showLinkArrow: data.showLinkArrow
                                     } %}
                                 {% endfor %}
                             </div>
@@ -44,18 +56,32 @@
                     </div>
                 </div>
             {% elseif isSlider %}
-                <div class="rhosono-rail" style="{{ layout.railCssVars }} --rhosono-logo-height: {{ data.logoMaxHeight }}px;" data-rhosono-rail-track>
+                <div
+                    class="rhosono-rail"
+                    style="{{ layout.railCssVars }} --rhosono-logo-height: {{ data.logoMaxHeight }}px;"
+                    tabindex="0"
+                    role="group"
+                    aria-roledescription="carousel"
+                    {% if data.headline %}aria-label="{{ data.headline }}"{% endif %}
+                    data-rhosono-rail-track
+                >
                     {% for item in data.items %}
                         <div class="rhosono-rail__item{{ layout.sliderPeek and layout.sliderPeekFade and loop.index > layout.colsDesktop ? ' is-peek' : '' }}" data-rhosono-rail-slide>
                             {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_logo-item.html.twig' with {
                                 item: item,
                                 style: style,
                                 grayscaleHover: data.grayscaleHover,
-                                maxHeight: data.logoMaxHeight
+                                maxHeight: data.logoMaxHeight,
+                                itemStyle: data.itemStyle,
+                                itemMinHeight: data.itemMinHeight,
+                                showLinkArrow: data.showLinkArrow
                             } %}
                         </div>
                     {% endfor %}
                 </div>
+                {% if layout.sliderDots %}
+                    <div class="d-flex justify-content-center gap-2 mt-3" data-rhosono-rail-dots></div>
+                {% endif %}
             {% else %}
                 <div class="{{ layout.gridRowClasses }}" style="--rhosono-logo-height: {{ data.logoMaxHeight }}px;">
                     {% for item in data.items %}
@@ -64,7 +90,10 @@
                                 item: item,
                                 style: style,
                                 grayscaleHover: data.grayscaleHover,
-                                maxHeight: data.logoMaxHeight
+                                maxHeight: data.logoMaxHeight,
+                                itemStyle: data.itemStyle,
+                                itemMinHeight: data.itemMinHeight,
+                                showLinkArrow: data.showLinkArrow
                             } %}
                         </div>
                     {% endfor %}
@@ -76,6 +105,8 @@
                     <a href="{{ data.footerUrl }}" class="{{ style.secondaryButtonClasses }}">{{ data.footerLabel }}</a>
                 </div>
             {% endif %}
+
+            {% if style.containerWidthClass %}</div>{% endif %}
         </section>
     {% endif %}
 {% endblock %}

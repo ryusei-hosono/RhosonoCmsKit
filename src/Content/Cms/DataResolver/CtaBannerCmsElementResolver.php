@@ -13,7 +13,12 @@ final class CtaBannerCmsElementResolver extends AbstractRhosonoCmsElementResolve
     /**
      * @var list<string>
      */
-    private const BANNER_LAYOUTS = ['split', 'centered'];
+    private const BANNER_LAYOUTS = ['split', 'centered', 'dual'];
+
+    /**
+     * @var list<string>
+     */
+    private const ACTIONS_LAYOUTS = ['inline', 'stacked'];
 
     public function getType(): string
     {
@@ -31,6 +36,9 @@ final class CtaBannerCmsElementResolver extends AbstractRhosonoCmsElementResolve
         $layoutRaw = $this->getString($config, 'bannerLayout', 'split');
         $bannerLayout = \in_array($layoutRaw, self::BANNER_LAYOUTS, true) ? $layoutRaw : 'split';
 
+        $actionsRaw = $this->getString($config, 'actionsLayout', 'inline');
+        $actionsLayout = \in_array($actionsRaw, self::ACTIONS_LAYOUTS, true) ? $actionsRaw : 'inline';
+
         $slot->setData(new CtaBannerStruct(
             style: $this->resolveStyle($config),
             bannerLayout: $bannerLayout,
@@ -41,6 +49,14 @@ final class CtaBannerCmsElementResolver extends AbstractRhosonoCmsElementResolve
             primaryUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'primaryUrl')),
             secondaryLabel: $this->getString($config, 'secondaryLabel'),
             secondaryUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'secondaryUrl')),
+            actionsLayout: $actionsLayout,
+            highlightLabel: $this->getString($config, 'highlightLabel'),
+            highlightUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'highlightUrl')),
+            highlightMeta: $this->getString($config, 'highlightMeta'),
+            secondaryKicker: $this->getString($config, 'secondaryKicker'),
+            secondaryHeadline: $this->getString($config, 'secondaryHeadline'),
+            secondaryText: $this->getString($config, 'secondaryText'),
+            showDivider: $this->getBool($config, 'showDivider', true),
         ));
     }
 }

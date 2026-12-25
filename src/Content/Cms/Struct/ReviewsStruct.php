@@ -23,6 +23,9 @@ final class ReviewsStruct extends Struct
         private readonly string $secondaryLinkLabel,
         private readonly string $secondaryLinkUrl,
         private readonly array $items,
+        private readonly bool $primaryLinkOpenInNewTab = false,
+        private readonly bool $secondaryLinkOpenInNewTab = false,
+        private readonly string $summaryLayout = 'inline',
     ) {
     }
 
@@ -92,6 +95,21 @@ final class ReviewsStruct extends Struct
     public function getItems(): array
     {
         return $this->items;
+    }
+
+    public function isPrimaryLinkOpenInNewTab(): bool
+    {
+        return $this->primaryLinkOpenInNewTab;
+    }
+
+    public function isSecondaryLinkOpenInNewTab(): bool
+    {
+        return $this->secondaryLinkOpenInNewTab;
+    }
+
+    public function getSummaryLayout(): string
+    {
+        return $this->summaryLayout;
     }
 
     public function getApiAlias(): string

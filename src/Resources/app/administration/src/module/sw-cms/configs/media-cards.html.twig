@@ -13,6 +13,11 @@
             </div>
 
             <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.headerLinkLabel.value" :label="$t('rhosonoCmsKit.common.headerLinkLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.headerLinkUrl.value" :label="$t('rhosonoCmsKit.common.headerLinkUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
                 <mt-text-field v-model="element.config.footerLabel.value" :label="$t('rhosonoCmsKit.common.footerLabel')" @update:model-value="emitUpdate" />
                 <mt-text-field v-model="element.config.footerUrl.value" :label="$t('rhosonoCmsKit.common.footerUrl')" @update:model-value="emitUpdate" />
             </div>
@@ -27,7 +32,7 @@
             <template v-else>
                 <div class="rhosono-cms-config__section-header">
                     <span>{{ $t('rhosonoCmsKit.mediaCards.items') }} ({{ element.config.items.value.length }})</span>
-                    <mt-button variant="secondary" size="x-small" @click="pushItem('items', { badge: '', title: '', description: '', mediaId: null, alt: '', categoryId: null, customUrl: '', ctaLabel: '', openInNewTab: false, featured: false })">
+                    <mt-button variant="secondary" size="x-small" @click="pushItem('items', { badge: '', title: '', description: '', mediaId: null, imageUrl: '', alt: '', categoryId: null, customUrl: '', ctaLabel: '', openInNewTab: false, featured: false, objectFit: '', mediaBlend: '' })">
                         {{ $t('rhosonoCmsKit.common.addItem') }}
                     </mt-button>
                 </div>
@@ -67,6 +72,11 @@
                     </div>
 
                     <div class="rhosono-cms-config__grid">
+                        <mt-select v-model="item.objectFit" :label="$t('rhosonoCmsKit.common.objectFit')" :options="itemObjectFitOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                        <mt-select v-model="item.mediaBlend" :label="$t('rhosonoCmsKit.common.mediaBlend')" :options="itemMediaBlendOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                    </div>
+
+                    <div class="rhosono-cms-config__grid">
                         <mt-switch v-model="item.openInNewTab" :label="$t('rhosonoCmsKit.common.openInNewTab')" @update:model-value="emitUpdate" />
                         <mt-switch v-model="item.featured" :label="$t('rhosonoCmsKit.mediaCards.featured')" @update:model-value="emitUpdate" />
                     </div>
@@ -75,7 +85,11 @@
         </div>
 
         <div v-else-if="active === 'layout'" class="rhosono-cms-config">
-            <mt-select v-model="element.config.cardStyle.value" :label="$t('rhosonoCmsKit.mediaCards.cardStyle')" :options="cardStyleOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            <div class="rhosono-cms-config__grid-3">
+                <mt-select v-model="element.config.cardStyle.value" :label="$t('rhosonoCmsKit.mediaCards.cardStyle')" :options="cardStyleOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                <mt-number-field v-model="element.config.mediaMaxHeight.value" :min="0" :max="320" :label="$t('rhosonoCmsKit.mediaCards.mediaMaxHeight')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.showLinkArrow.value" :label="$t('rhosonoCmsKit.common.showLinkArrow')" @update:model-value="emitUpdate" />
+            </div>
             <rhosono-cms-layout-config :element="element" :mode-options="modeOptions" :max-desktop-cols="6" @update="emitUpdate" />
         </div>
 

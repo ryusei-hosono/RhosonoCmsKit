@@ -13,12 +13,17 @@ final class FaqAccordionCmsElementResolver extends AbstractRhosonoCmsElementReso
     /**
      * @var list<string>
      */
-    private const LAYOUT_VARIANTS = ['full', 'split-4-8'];
+    private const LAYOUT_VARIANTS = ['full', 'split-4-8', 'split-media-right', 'split-media-left'];
 
     /**
      * @var list<string>
      */
     private const ACCORDION_STYLES = ['flush', 'cards'];
+
+    /**
+     * @var list<string>
+     */
+    private const ACCORDION_ICONS = ['chevron', 'plus'];
 
     public function getType(): string
     {
@@ -27,18 +32,31 @@ final class FaqAccordionCmsElementResolver extends AbstractRhosonoCmsElementReso
 
     public function collect(CmsSlotEntity $slot, ResolverContext $resolverContext): ?CriteriaCollection
     {
-        return null;
+        $config = $slot->getFieldConfig();
+        $ids = [
+            $this->getString($config, 'mediaId'),
+            $this->getString($config, 'secondaryMediaId'),
+        ];
+
+        $collection = new CriteriaCollection();
+        $this->addMediaCriteria($collection, $this->mediaCriteriaKey($slot, 'faq_media'), $ids);
+
+        return $collection->all() !== [] ? $collection : null;
     }
 
     public function enrich(CmsSlotEntity $slot, ResolverContext $resolverContext, ElementDataCollection $result): void
     {
         $config = $slot->getFieldConfig();
+        $mediaMap = $this->getMediaMap($result, $this->mediaCriteriaKey($slot, 'faq_media'));
 
         $layoutRaw = $this->getString($config, 'layoutVariant', 'full');
         $layoutVariant = \in_array($layoutRaw, self::LAYOUT_VARIANTS, true) ? $layoutRaw : 'full';
 
         $styleRaw = $this->getString($config, 'accordionStyle', 'flush');
         $accordionStyle = \in_array($styleRaw, self::ACCORDION_STYLES, true) ? $styleRaw : 'flush';
+
+        $iconRaw = $this->getString($config, 'accordionIcon', 'chevron');
+        $accordionIcon = \in_array($iconRaw, self::ACCORDION_ICONS, true) ? $iconRaw : 'chevron';
 
         $items = [];
         $schemaEntries = [];
@@ -50,9 +68,15 @@ final class FaqAccordionCmsElementResolver extends AbstractRhosonoCmsElementReso
                 continue;
             }
 
+            $openRaw = $item['open'] ?? null;
+            $open = \is_bool($openRaw) ? $openRaw : null;
+
             $items[] = [
                 'question' => $question,
                 'answer' => $answer,
+                'open' => $open,
+                'linkLabel' => $this->getItemString($item, 'linkLabel'),
+                'linkUrl' => $this->normalizer->sanitizeUrl($this->getItemString($item, 'linkUrl')),
             ];
 
             $schemaEntries[] = [
@@ -79,6 +103,9 @@ final class FaqAccordionCmsElementResolver extends AbstractRhosonoCmsElementReso
             $jsonLd = \is_string($encoded) ? $encoded : '';
         }
 
+        $mediaId = $this->getString($config, 'mediaId');
+        $secondaryMediaId = $this->getString($config, 'secondaryMediaId');
+
         $slot->setData(new FaqAccordionStruct(
             style: $this->resolveStyle($config),
             layoutVariant: $layoutVariant,
@@ -92,6 +119,13 @@ final class FaqAccordionCmsElementResolver extends AbstractRhosonoCmsElementReso
             contactUrl: $this->normalizer->sanitizeUrl($this->getString($config, 'contactUrl')),
             items: $items,
             jsonLd: $jsonLd,
+            allowHtml: $this->getBool($config, 'allowHtml', false),
+            accordionIcon: $accordionIcon,
+            media: $mediaMap[$mediaId] ?? null,
+            mediaAlt: $this->getString($config, 'mediaAlt'),
+            secondaryMedia: $mediaMap[$secondaryMediaId] ?? null,
+            secondaryMediaAlt: $this->getString($config, 'secondaryMediaAlt'),
+            mediaMobileFirst: $this->getBool($config, 'mediaMobileFirst', false),
         ));
     }
 }
