@@ -1,0 +1,37 @@
+{% block element_rhosono_cta_banner %}
+    {% set data = element.data %}
+    {% if data %}
+        {% set style = data.style %}
+        {% set isCentered = data.bannerLayout == 'centered' %}
+
+        <section
+            {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
+            class="cms-element-rhosono-cta-banner rhosono-cms-kit {{ style.wrapperClasses }}"
+        >
+            <div class="{{ isCentered ? 'text-center mx-auto rhosono-cta-centered' : 'd-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4' }}">
+                <div>
+                    {% if data.kicker %}
+                        <span class="badge {{ style.isDarkSurface ? 'text-bg-light' : 'text-bg-primary' }} mb-2">{{ data.kicker }}</span>
+                    {% endif %}
+                    {% if data.headline %}
+                        <{{ style.headlineTag }} class="mb-2 {{ style.headlineSizeClass }}">{{ data.headline }}</{{ style.headlineTag }}>
+                    {% endif %}
+                    {% if data.text %}
+                        <p class="mb-0 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ data.text|nl2br }}</p>
+                    {% endif %}
+                </div>
+
+                {% if (data.primaryLabel and data.primaryUrl) or (data.secondaryLabel and data.secondaryUrl) %}
+                    <div class="d-flex flex-wrap gap-2 flex-shrink-0 {{ isCentered ? 'justify-content-center mt-4' : '' }}">
+                        {% if data.primaryLabel and data.primaryUrl %}
+                            <a href="{{ data.primaryUrl }}" class="{{ style.primaryButtonClasses }}">{{ data.primaryLabel }}</a>
+                        {% endif %}
+                        {% if data.secondaryLabel and data.secondaryUrl %}
+                            <a href="{{ data.secondaryUrl }}" class="{{ style.secondaryButtonClasses }}">{{ data.secondaryLabel }}</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

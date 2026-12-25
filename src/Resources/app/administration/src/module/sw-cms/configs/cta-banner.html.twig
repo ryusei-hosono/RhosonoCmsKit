@@ -1,0 +1,31 @@
+<sw-tabs default-item="content" position-identifier="rhosono-cms-cta-banner-config">
+    <template #default="{ active }">
+        <sw-tabs-item name="content" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.content') }}</sw-tabs-item>
+        <sw-tabs-item name="layout" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.layout') }}</sw-tabs-item>
+        <sw-tabs-item name="style" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.style') }}</sw-tabs-item>
+    </template>
+
+    <template #content="{ active }">
+        <div v-if="active === 'content'" class="rhosono-cms-config">
+            <mt-text-field v-model="element.config.kicker.value" :label="$t('rhosonoCmsKit.common.kicker')" @update:model-value="emitUpdate" />
+            <mt-text-field v-model="element.config.headline.value" :label="$t('rhosonoCmsKit.common.headline')" @update:model-value="emitUpdate" />
+            <mt-textarea v-model="element.config.text.value" :label="$t('rhosonoCmsKit.common.text')" @update:model-value="emitUpdate" />
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.primaryLabel.value" :label="$t('rhosonoCmsKit.common.primaryLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.primaryUrl.value" :label="$t('rhosonoCmsKit.common.primaryUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.secondaryLabel.value" :label="$t('rhosonoCmsKit.common.secondaryLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.secondaryUrl.value" :label="$t('rhosonoCmsKit.common.secondaryUrl')" @update:model-value="emitUpdate" />
+            </div>
+        </div>
+
+        <div v-else-if="active === 'layout'" class="rhosono-cms-config">
+            <mt-select v-model="element.config.bannerLayout.value" :label="$t('rhosonoCmsKit.ctaBanner.bannerLayout')" :options="bannerLayoutOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+        </div>
+
+        <rhosono-cms-style-config v-else :element="element" :show-card-padding="false" @update="emitUpdate" />
+    </template>
+</sw-tabs>

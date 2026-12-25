@@ -1,0 +1,56 @@
+<sw-tabs default-item="content" position-identifier="rhosono-cms-faq-accordion-config">
+    <template #default="{ active }">
+        <sw-tabs-item name="content" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.content') }}</sw-tabs-item>
+        <sw-tabs-item name="layout" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.layout') }}</sw-tabs-item>
+        <sw-tabs-item name="style" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.style') }}</sw-tabs-item>
+    </template>
+
+    <template #content="{ active }">
+        <div v-if="active === 'content'" class="rhosono-cms-config">
+            <mt-text-field v-model="element.config.headline.value" :label="$t('rhosonoCmsKit.common.headline')" @update:model-value="emitUpdate" />
+            <mt-textarea v-model="element.config.lead.value" :label="$t('rhosonoCmsKit.common.lead')" @update:model-value="emitUpdate" />
+
+            <div class="rhosono-cms-config__grid-3">
+                <mt-text-field v-model="element.config.contactLabel.value" :label="$t('rhosonoCmsKit.faqAccordion.contactLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.contactValue.value" :label="$t('rhosonoCmsKit.faqAccordion.contactValue')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.contactUrl.value" :label="$t('rhosonoCmsKit.faqAccordion.contactUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__section-header">
+                <span>{{ $t('rhosonoCmsKit.faqAccordion.items') }} ({{ element.config.items.value.length }})</span>
+                <mt-button variant="secondary" size="x-small" @click="pushItem('items', { question: '', answer: '' })">
+                    {{ $t('rhosonoCmsKit.common.addItem') }}
+                </mt-button>
+            </div>
+
+            <div v-for="(item, index) in element.config.items.value" :key="index" class="rhosono-cms-config__item">
+                <div class="rhosono-cms-config__item-header">
+                    <span>{{ item.question || ($t('rhosonoCmsKit.common.item') + ' #' + (index + 1)) }}</span>
+                    <div class="rhosono-cms-config__item-actions">
+                        <mt-button variant="secondary" size="x-small" :disabled="index === 0" @click="moveItem('items', index, -1)">↑</mt-button>
+                        <mt-button variant="secondary" size="x-small" :disabled="index === element.config.items.value.length - 1" @click="moveItem('items', index, 1)">↓</mt-button>
+                        <mt-button variant="critical" size="x-small" @click="removeItem('items', index)">×</mt-button>
+                    </div>
+                </div>
+
+                <mt-text-field v-model="item.question" :label="$t('rhosonoCmsKit.faqAccordion.question')" @update:model-value="emitUpdate" />
+                <mt-textarea v-model="item.answer" :label="$t('rhosonoCmsKit.faqAccordion.answer')" @update:model-value="emitUpdate" />
+            </div>
+        </div>
+
+        <div v-else-if="active === 'layout'" class="rhosono-cms-config">
+            <div class="rhosono-cms-config__grid">
+                <mt-select v-model="element.config.layoutVariant.value" :label="$t('rhosonoCmsKit.faqAccordion.layoutVariant')" :options="layoutVariantOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                <mt-select v-model="element.config.accordionStyle.value" :label="$t('rhosonoCmsKit.faqAccordion.accordionStyle')" :options="accordionStyleOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid-3">
+                <mt-switch v-model="element.config.firstOpen.value" :label="$t('rhosonoCmsKit.faqAccordion.firstOpen')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.allowMultiple.value" :label="$t('rhosonoCmsKit.faqAccordion.allowMultiple')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.emitJsonLd.value" :label="$t('rhosonoCmsKit.faqAccordion.emitJsonLd')" @update:model-value="emitUpdate" />
+            </div>
+        </div>
+
+        <rhosono-cms-style-config v-else :element="element" :show-card-padding="false" :show-buttons="false" @update="emitUpdate" />
+    </template>
+</sw-tabs>

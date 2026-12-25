@@ -1,0 +1,77 @@
+{% block element_rhosono_faq_accordion %}
+    {% set data = element.data %}
+    {% if data and data.items|length > 0 %}
+        {% set style = data.style %}
+        {% set accordionId = 'rhosono-faq-' ~ element.id %}
+        {% set isSplit = data.layoutVariant == 'split-4-8' %}
+        {% set isFlush = data.accordionStyle == 'flush' %}
+
+        <section
+            {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
+            class="cms-element-rhosono-faq-accordion rhosono-cms-kit {{ style.wrapperClasses }}"
+        >
+            <div class="{{ isSplit ? 'row ' ~ style.gapGridClass : '' }}">
+                {% if isSplit or data.headline or data.lead or (data.contactLabel and data.contactValue) %}
+                    <div class="{{ isSplit ? 'col-lg-4' : 'mb-4' }}">
+                        {% if data.headline %}
+                            <{{ style.headlineTag }} class="mb-2 {{ style.headlineSizeClass }}">{{ data.headline }}</{{ style.headlineTag }}>
+                        {% endif %}
+                        {% if data.lead %}
+                            <p class="mb-3 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ data.lead }}</p>
+                        {% endif %}
+                        {% if data.contactLabel or data.contactValue %}
+                            <div class="p-3 bg-body-tertiary text-body {{ style.borderRadiusClass }}">
+                                {% if data.contactLabel %}
+                                    <div class="small text-body-secondary mb-1">{{ data.contactLabel }}</div>
+                                {% endif %}
+                                {% if data.contactUrl %}
+                                    <a href="{{ data.contactUrl }}" class="fw-semibold text-decoration-none">{{ data.contactValue ?: data.contactUrl }}</a>
+                                {% else %}
+                                    <div class="fw-semibold">{{ data.contactValue }}</div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                <div class="{{ isSplit ? 'col-lg-8' : '' }}">
+                    <div class="accordion {{ isFlush ? 'accordion-flush' : 'd-flex flex-column ' ~ style.gapFlexClass }}" id="{{ accordionId }}">
+                        {% for item in data.items %}
+                            {% set headingId = accordionId ~ '-h-' ~ loop.index %}
+                            {% set panelId = accordionId ~ '-p-' ~ loop.index %}
+                            {% set isOpen = data.firstOpen and loop.first %}
+                            <div class="accordion-item {{ not isFlush ? 'border ' ~ style.borderRadiusClass ~ ' overflow-hidden' : '' }}">
+                                <h3 class="accordion-header" id="{{ headingId }}">
+                                    <button
+                                        class="accordion-button {{ isOpen ? '' : 'collapsed' }}"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#{{ panelId }}"
+                                        aria-expanded="{{ isOpen ? 'true' : 'false' }}"
+                                        aria-controls="{{ panelId }}"
+                                    >
+                                        {{ item.question }}
+                                    </button>
+                                </h3>
+                                <div
+                                    id="{{ panelId }}"
+                                    class="accordion-collapse collapse {{ isOpen ? 'show' : '' }}"
+                                    aria-labelledby="{{ headingId }}"
+                                    {% if not data.allowMultiple %}data-bs-parent="#{{ accordionId }}"{% endif %}
+                                >
+                                    <div class="accordion-body">
+                                        {{ item.answer|nl2br }}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            {% if data.jsonLd %}
+                <script type="application/ld+json">{{ data.jsonLd|raw }}</script>
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock %}

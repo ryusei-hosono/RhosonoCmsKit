@@ -1,0 +1,87 @@
+<sw-tabs default-item="content" position-identifier="rhosono-cms-hero-split-config">
+    <template #default="{ active }">
+        <sw-tabs-item name="content" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.content') }}</sw-tabs-item>
+        <sw-tabs-item name="layout" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.layout') }}</sw-tabs-item>
+        <sw-tabs-item name="style" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.style') }}</sw-tabs-item>
+    </template>
+
+    <template #content="{ active }">
+        <div v-if="active === 'content'" class="rhosono-cms-config">
+            <mt-text-field v-model="element.config.kicker.value" :label="$t('rhosonoCmsKit.common.kicker')" @update:model-value="emitUpdate" />
+            <mt-text-field v-model="element.config.headline.value" :label="$t('rhosonoCmsKit.common.headline')" @update:model-value="emitUpdate" />
+            <mt-textarea v-model="element.config.text.value" :label="$t('rhosonoCmsKit.common.text')" @update:model-value="emitUpdate" />
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.primaryLabel.value" :label="$t('rhosonoCmsKit.common.primaryLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.primaryUrl.value" :label="$t('rhosonoCmsKit.common.primaryUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.secondaryLabel.value" :label="$t('rhosonoCmsKit.common.secondaryLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.secondaryUrl.value" :label="$t('rhosonoCmsKit.common.secondaryUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <rhosono-cms-media-picker
+                v-model="element.config.media.value"
+                :label="$t('rhosonoCmsKit.common.media')"
+                :upload-tag="'rhosono-hero-img-' + element.id"
+                @update:model-value="emitUpdate"
+            />
+
+            <mt-text-field v-model="element.config.imageAlt.value" :label="$t('rhosonoCmsKit.common.altText')" @update:model-value="emitUpdate" />
+
+            <div class="rhosono-cms-config__grid">
+                <rhosono-cms-media-picker
+                    v-model="element.config.videoMedia.value"
+                    :label="$t('rhosonoCmsKit.heroSplit.videoMedia')"
+                    :upload-tag="'rhosono-hero-vid-' + element.id"
+                    @update:model-value="emitUpdate"
+                />
+                <rhosono-cms-media-picker
+                    v-model="element.config.posterMedia.value"
+                    :label="$t('rhosonoCmsKit.heroSplit.posterMedia')"
+                    :upload-tag="'rhosono-hero-poster-' + element.id"
+                    @update:model-value="emitUpdate"
+                />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.badgeTitle.value" :label="$t('rhosonoCmsKit.heroSplit.badgeTitle')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.badgeSubtitle.value" :label="$t('rhosonoCmsKit.heroSplit.badgeSubtitle')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__section-header">
+                <span>{{ $t('rhosonoCmsKit.heroSplit.kpis') }} ({{ element.config.kpis.value.length }})</span>
+                <mt-button variant="secondary" size="x-small" @click="pushItem('kpis', { value: '', label: '' })">
+                    {{ $t('rhosonoCmsKit.common.addItem') }}
+                </mt-button>
+            </div>
+
+            <div v-for="(kpi, index) in element.config.kpis.value" :key="index" class="rhosono-cms-config__item">
+                <div class="rhosono-cms-config__item-header">
+                    <span>{{ $t('rhosonoCmsKit.common.item') }} #{{ index + 1 }}</span>
+                    <div class="rhosono-cms-config__item-actions">
+                        <mt-button variant="secondary" size="x-small" :disabled="index === 0" @click="moveItem('kpis', index, -1)">↑</mt-button>
+                        <mt-button variant="secondary" size="x-small" :disabled="index === element.config.kpis.value.length - 1" @click="moveItem('kpis', index, 1)">↓</mt-button>
+                        <mt-button variant="critical" size="x-small" @click="removeItem('kpis', index)">×</mt-button>
+                    </div>
+                </div>
+                <div class="rhosono-cms-config__grid">
+                    <mt-text-field v-model="kpi.value" :label="$t('rhosonoCmsKit.common.value')" @update:model-value="emitUpdate" />
+                    <mt-text-field v-model="kpi.label" :label="$t('rhosonoCmsKit.common.label')" @update:model-value="emitUpdate" />
+                </div>
+            </div>
+        </div>
+
+        <div v-else-if="active === 'layout'" class="rhosono-cms-config">
+            <div class="rhosono-cms-config__grid">
+                <mt-select v-model="element.config.layoutVariant.value" :label="$t('rhosonoCmsKit.heroSplit.layoutVariant')" :options="layoutVariantOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                <mt-select v-model="element.config.mediaPosition.value" :label="$t('rhosonoCmsKit.heroSplit.mediaPosition')" :options="mediaPositionOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            </div>
+            <mt-switch v-model="element.config.eagerLoad.value" :label="$t('rhosonoCmsKit.heroSplit.eagerLoad')" @update:model-value="emitUpdate" />
+            <rhosono-cms-layout-config :element="element" :show-grid-controls="false" @update="emitUpdate" />
+        </div>
+
+        <rhosono-cms-style-config v-else :element="element" :show-card-padding="false" @update="emitUpdate" />
+    </template>
+</sw-tabs>

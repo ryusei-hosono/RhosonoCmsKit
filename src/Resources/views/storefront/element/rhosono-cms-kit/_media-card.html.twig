@@ -1,0 +1,67 @@
+{% set href = item.url ?: (item.categoryId ? seoUrl('frontend.navigation.page', { navigationId: item.categoryId }) : '') %}
+{% set tag = href ? 'a' : 'div' %}
+
+<{{ tag }}
+    {% if href %}href="{{ href }}"{% endif %}
+    {% if href and item.openInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
+    class="card h-100 text-decoration-none overflow-hidden rhosono-media-card {{ cardStyle == 'horizontal' ? 'flex-row align-items-stretch' : '' }} {{ style.cardClasses }}"
+>
+    {% if cardStyle == 'overlay' %}
+        <div class="position-relative w-100 h-100 {{ ratioClass }}">
+            {% if item.media %}
+                {% sw_thumbnails 'rhosono-card-overlay-thumb' with {
+                    media: item.media,
+                    sizes: { default: '100vw', md: '50vw', lg: '25vw' },
+                    attributes: {
+                        class: 'w-100 h-100 ' ~ style.objectFitClass,
+                        alt: item.alt ?: item.title,
+                        loading: 'lazy'
+                    }
+                } %}
+            {% else %}
+                <div class="w-100 h-100 bg-body-secondary"></div>
+            {% endif %}
+            <div class="position-absolute top-0 start-0 end-0 bottom-0 rhosono-card-scrim d-flex flex-column justify-content-end p-3 text-white">
+                {% if item.badge %}
+                    <span class="badge text-bg-light align-self-start mb-2">{{ item.badge }}</span>
+                {% endif %}
+                {% if item.title %}
+                    <h3 class="h5 mb-1">{{ item.title }}</h3>
+                {% endif %}
+                {% if item.description %}
+                    <p class="small mb-0 text-white-50">{{ item.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        {% if item.media %}
+            <div class="{{ cardStyle == 'horizontal' ? 'col-4' : '' }} overflow-hidden">
+                <div class="{{ cardStyle == 'horizontal' ? 'h-100 ratio ratio-1x1' : ratioClass }}">
+                    {% sw_thumbnails 'rhosono-card-thumb' with {
+                        media: item.media,
+                        sizes: { default: '100vw', md: '50vw', lg: '25vw' },
+                        attributes: {
+                            class: 'w-100 h-100 ' ~ style.objectFitClass,
+                            alt: item.alt ?: item.title,
+                            loading: 'lazy'
+                        }
+                    } %}
+                </div>
+            </div>
+        {% endif %}
+        <div class="card-body d-flex flex-column justify-content-center">
+            {% if item.badge %}
+                <span class="badge text-bg-secondary align-self-start mb-2">{{ item.badge }}</span>
+            {% endif %}
+            {% if item.title %}
+                <h3 class="h6 card-title mb-1 text-body">{{ item.title }}</h3>
+            {% endif %}
+            {% if item.description %}
+                <p class="card-text small text-body-secondary mb-0">{{ item.description }}</p>
+            {% endif %}
+            {% if item.ctaLabel %}
+                <span class="small fw-semibold text-primary mt-2">{{ item.ctaLabel }}</span>
+            {% endif %}
+        </div>
+    {% endif %}
+</{{ tag }}>

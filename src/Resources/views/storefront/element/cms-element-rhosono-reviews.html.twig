@@ -1,0 +1,72 @@
+{% block element_rhosono_reviews %}
+    {% set data = element.data %}
+    {% if data %}
+        {% set style = data.style %}
+        {% set layout = data.layout %}
+        {% set isSlider = layout.displayMode == 'slider' %}
+
+        <section
+            {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
+            class="cms-element-rhosono-reviews rhosono-cms-kit {{ style.wrapperClasses }}"
+            {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade }|json_encode|e('html_attr') }}"{% endif %}
+        >
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+                <div>
+                    {% if data.headline %}
+                        <{{ style.headlineTag }} class="mb-1 {{ style.headlineSizeClass }}">{{ data.headline }}</{{ style.headlineTag }}>
+                    {% endif %}
+                    {% if data.showAggregate and data.rating > 0 %}
+                        <div class="d-flex align-items-center flex-wrap gap-2 mt-2">
+                            <span class="rhosono-stars" style="--rhosono-star-fill: {{ data.starFillPercent }}%;" role="img" aria-label="{{ 'rhosonoCmsKit.reviews.ratingAria'|trans({ '%rating%': data.rating|number_format(2, '.', '') })|sw_sanitize }}"></span>
+                            <span class="fw-bold">{{ data.rating|number_format(2, '.', '') }} / 5</span>
+                            {% if data.reviewCount > 0 %}
+                                <span class="small {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">
+                                    ({{ data.reviewCount }} {{ 'rhosonoCmsKit.reviews.countLabel'|trans|sw_sanitize }})
+                                </span>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    {% if data.subheading %}
+                        <p class="small mb-0 mt-1 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ data.subheading }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    {% if data.primaryLinkLabel and data.primaryLinkUrl %}
+                        <a href="{{ data.primaryLinkUrl }}" class="{{ style.primaryButtonClasses }}" target="_blank" rel="noopener noreferrer">{{ data.primaryLinkLabel }}</a>
+                    {% endif %}
+                    {% if data.secondaryLinkLabel and data.secondaryLinkUrl %}
+                        <a href="{{ data.secondaryLinkUrl }}" class="{{ style.secondaryButtonClasses }}" target="_blank" rel="noopener noreferrer">{{ data.secondaryLinkLabel }}</a>
+                    {% endif %}
+                    {% if isSlider and layout.sliderArrows == 'header' and data.items|length > 0 %}
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-prev aria-label="{{ 'rhosonoCmsKit.slider.previous'|trans|sw_sanitize }}">&lsaquo;</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-next aria-label="{{ 'rhosonoCmsKit.slider.next'|trans|sw_sanitize }}">&rsaquo;</button>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if data.items|length > 0 %}
+                {% if isSlider %}
+                    <div class="rhosono-rail" style="{{ layout.railCssVars }}" data-rhosono-rail-track>
+                        {% for item in data.items %}
+                            <div class="rhosono-rail__item{{ layout.sliderPeek and layout.sliderPeekFade and loop.index > layout.colsDesktop ? ' is-peek' : '' }}" data-rhosono-rail-slide>
+                                {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_review-card.html.twig' with { item: item, style: style } %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {% if layout.sliderDots %}
+                        <div class="d-flex justify-content-center gap-2 mt-3" data-rhosono-rail-dots></div>
+                    {% endif %}
+                {% else %}
+                    <div class="{{ layout.gridRowClasses }}">
+                        {% for item in data.items %}
+                            <div class="col">
+                                {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_review-card.html.twig' with { item: item, style: style } %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock %}

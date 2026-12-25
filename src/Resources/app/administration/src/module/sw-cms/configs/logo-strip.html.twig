@@ -1,0 +1,60 @@
+<sw-tabs default-item="content" position-identifier="rhosono-cms-logo-strip-config">
+    <template #default="{ active }">
+        <sw-tabs-item name="content" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.content') }}</sw-tabs-item>
+        <sw-tabs-item name="layout" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.layout') }}</sw-tabs-item>
+        <sw-tabs-item name="style" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.style') }}</sw-tabs-item>
+    </template>
+
+    <template #content="{ active }">
+        <div v-if="active === 'content'" class="rhosono-cms-config">
+            <mt-text-field v-model="element.config.headline.value" :label="$t('rhosonoCmsKit.common.headline')" @update:model-value="emitUpdate" />
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.footerLabel.value" :label="$t('rhosonoCmsKit.common.footerLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.footerUrl.value" :label="$t('rhosonoCmsKit.common.footerUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__section-header">
+                <span>{{ $t('rhosonoCmsKit.logoStrip.items') }} ({{ element.config.items.value.length }})</span>
+                <mt-button variant="secondary" size="x-small" @click="pushItem('items', { name: '', mediaId: null, url: '', openInNewTab: false })">
+                    {{ $t('rhosonoCmsKit.common.addItem') }}
+                </mt-button>
+            </div>
+
+            <div v-for="(item, index) in element.config.items.value" :key="index" class="rhosono-cms-config__item">
+                <div class="rhosono-cms-config__item-header">
+                    <span>{{ item.name || ($t('rhosonoCmsKit.common.item') + ' #' + (index + 1)) }}</span>
+                    <div class="rhosono-cms-config__item-actions">
+                        <mt-button variant="secondary" size="x-small" :disabled="index === 0" @click="moveItem('items', index, -1)">↑</mt-button>
+                        <mt-button variant="secondary" size="x-small" :disabled="index === element.config.items.value.length - 1" @click="moveItem('items', index, 1)">↓</mt-button>
+                        <mt-button variant="critical" size="x-small" @click="removeItem('items', index)">×</mt-button>
+                    </div>
+                </div>
+
+                <div class="rhosono-cms-config__grid">
+                    <mt-text-field v-model="item.name" :label="$t('rhosonoCmsKit.common.title')" @update:model-value="emitUpdate" />
+                    <mt-text-field v-model="item.url" :label="$t('rhosonoCmsKit.common.url')" @update:model-value="emitUpdate" />
+                </div>
+
+                <rhosono-cms-media-picker
+                    v-model="item.mediaId"
+                    :label="$t('rhosonoCmsKit.common.media')"
+                    :upload-tag="'rhosono-logo-' + element.id + '-' + index"
+                    @update:model-value="emitUpdate"
+                />
+
+                <mt-switch v-model="item.openInNewTab" :label="$t('rhosonoCmsKit.common.openInNewTab')" @update:model-value="emitUpdate" />
+            </div>
+        </div>
+
+        <div v-else-if="active === 'layout'" class="rhosono-cms-config">
+            <div class="rhosono-cms-config__grid">
+                <mt-number-field v-model="element.config.logoMaxHeight.value" :min="24" :max="120" :label="$t('rhosonoCmsKit.logoStrip.logoMaxHeight')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.grayscaleHover.value" :label="$t('rhosonoCmsKit.logoStrip.grayscaleHover')" @update:model-value="emitUpdate" />
+            </div>
+            <rhosono-cms-layout-config :element="element" :mode-options="modeOptions" :show-media-controls="false" :max-desktop-cols="8" @update="emitUpdate" />
+        </div>
+
+        <rhosono-cms-style-config v-else :element="element" @update="emitUpdate" />
+    </template>
+</sw-tabs>

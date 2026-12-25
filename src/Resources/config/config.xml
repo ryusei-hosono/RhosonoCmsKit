@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title>Block Visibility</title>
+        <title lang="de-DE">Block-Sichtbarkeit</title>
+
+        <input-field type="multi-select">
+            <name>disabledBlocks</name>
+            <label>Hidden CMS blocks in Administration</label>
+            <label lang="de-DE">Ausgeblendete CMS-Blöcke in der Administration</label>
+            <helpText>Selected blocks are hidden from the Shopping Experiences block sidebar for this sales channel or globally. Existing pages keep rendering them.</helpText>
+            <helpText lang="de-DE">Ausgewählte Blöcke werden in der Erlebniswelten-Seitenleiste ausgeblendet. Bestehende Seiten rendern sie weiterhin.</helpText>
+            <options>
+                <option>
+                    <id>rhosono-hero-split</id>
+                    <name>Hero Split (rhosono-hero-split)</name>
+                    <name lang="de-DE">Hero Split (rhosono-hero-split)</name>
+                </option>
+                <option>
+                    <id>rhosono-media-cards</id>
+                    <name>Media Cards / Grid / Slider / Bento (rhosono-media-cards)</name>
+                    <name lang="de-DE">Medien-Karten / Grid / Slider / Bento (rhosono-media-cards)</name>
+                </option>
+                <option>
+                    <id>rhosono-product-collection</id>
+                    <name>Product Collection / Tabs (rhosono-product-collection)</name>
+                    <name lang="de-DE">Produkt-Kollektion / Tabs (rhosono-product-collection)</name>
+                </option>
+                <option>
+                    <id>rhosono-logo-strip</id>
+                    <name>Logo Strip / Marquee (rhosono-logo-strip)</name>
+                    <name lang="de-DE">Logo-Leiste / Marquee (rhosono-logo-strip)</name>
+                </option>
+                <option>
+                    <id>rhosono-process-steps</id>
+                    <name>Process Steps / Timeline (rhosono-process-steps)</name>
+                    <name lang="de-DE">Prozess-Schritte / Timeline (rhosono-process-steps)</name>
+                </option>
+                <option>
+                    <id>rhosono-faq-accordion</id>
+                    <name>FAQ Accordion (rhosono-faq-accordion)</name>
+                    <name lang="de-DE">FAQ-Akkordeon (rhosono-faq-accordion)</name>
+                </option>
+                <option>
+                    <id>rhosono-reviews</id>
+                    <name>Customer Reviews (rhosono-reviews)</name>
+                    <name lang="de-DE">Kundenbewertungen (rhosono-reviews)</name>
+                </option>
+                <option>
+                    <id>rhosono-cta-banner</id>
+                    <name>CTA Banner (rhosono-cta-banner)</name>
+                    <name lang="de-DE">CTA-Banner (rhosono-cta-banner)</name>
+                </option>
+            </options>
+        </input-field>
+    </card>
+</config>

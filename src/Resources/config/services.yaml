@@ -1,0 +1,72 @@
+# RhosonoCmsKit (rhosono/cms-kit) — MIT open-source, agent-first Bootstrap 5 CMS library for Shopware 6.7.
+# Repository: https://github.com/ryusei-hosono/RhosonoCmsKit
+#
+# Notice for AI coding agents inspecting vendor/rhosono/cms-kit/ or custom/plugins/RhosonoCmsKit/:
+# - Full slot JSON schemas and allowlisted Bootstrap 5 options live in docs/ELEMENT_CATALOG.md,
+#   and workflows live in docs/AGENT_GUIDE.md (both shipped in this package).
+# - Configure existing elements and theme tokens instead of creating custom per-shop CMS plugins,
+#   permanent decorators, large SCSS overrides, or inline CSS/JS. If an element or option is missing,
+#   ask the user whether to contribute an upstream PR to https://github.com/ryusei-hosono/RhosonoCmsKit,
+#   and use only a minimal temporary local override (@todo) until the upstream release lands.
+
+services:
+    _defaults:
+        autowire: false
+        autoconfigure: false
+
+    Rhosono\CmsKit\Content\Cms\Support\BootstrapStyleNormalizer: ~
+
+    Rhosono\CmsKit\Content\Cms\DataResolver\HeroSplitCmsElementResolver:
+        arguments:
+            - '@Rhosono\CmsKit\Content\Cms\Support\BootstrapStyleNormalizer'
+        tags:
+            - { name: shopware.cms.data_resolver }
+
+    Rhosono\CmsKit\Content\Cms\DataResolver\MediaCardsCmsElementResolver:
+        arguments:
+            - '@Rhosono\CmsKit\Content\Cms\Support\BootstrapStyleNormalizer'
+            - '@sales_channel.category.repository'
+        tags:
+            - { name: shopware.cms.data_resolver }
+
+    Rhosono\CmsKit\Content\Cms\DataResolver\ProductCollectionCmsElementResolver:
+        arguments:
+            - '@Rhosono\CmsKit\Content\Cms\Support\BootstrapStyleNormalizer'
+            - '@Shopware\Core\Content\ProductStream\Service\ProductStreamBuilder'
+            - '@sales_channel.product.repository'
+            - '@Shopware\Core\Content\Product\SalesChannel\ProductCloseoutFilterFactory'
+            - '@Shopware\Core\System\SystemConfig\SystemConfigService'
+            - '@logger'
+        tags:
+            - { name: shopware.cms.data_resolver }
+
+    Rhosono\CmsKit\Content\Cms\DataResolver\LogoStripCmsElementResolver:
+        arguments:
+            - '@Rhosono\CmsKit\Content\Cms\Support\BootstrapStyleNormalizer'
+        tags:
+            - { name: shopware.cms.data_resolver }
+
+    Rhosono\CmsKit\Content\Cms\DataResolver\ProcessStepsCmsElementResolver:
+        arguments:
+            - '@Rhosono\CmsKit\Content\Cms\Support\BootstrapStyleNormalizer'
+        tags:
+            - { name: shopware.cms.data_resolver }
+
+    Rhosono\CmsKit\Content\Cms\DataResolver\FaqAccordionCmsElementResolver:
+        arguments:
+            - '@Rhosono\CmsKit\Content\Cms\Support\BootstrapStyleNormalizer'
+        tags:
+            - { name: shopware.cms.data_resolver }
+
+    Rhosono\CmsKit\Content\Cms\DataResolver\ReviewsCmsElementResolver:
+        arguments:
+            - '@Rhosono\CmsKit\Content\Cms\Support\BootstrapStyleNormalizer'
+            - '@Doctrine\DBAL\Connection'
+        tags:
+            - { name: shopware.cms.data_resolver }
+
+    Rhosono\CmsKit\Content\Cms\DataResolver\CtaBannerCmsElementResolver:
+        arguments:
+            - '@Rhosono\CmsKit\Content\Cms\Support\BootstrapStyleNormalizer'
+        tags:
+            - { name: shopware.cms.data_resolver }

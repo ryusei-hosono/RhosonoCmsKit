@@ -1,0 +1,104 @@
+<div class="rhosono-cms-config">
+    <mt-select
+        v-if="modeOptions.length > 0 && element.config.displayMode"
+        v-model="element.config.displayMode.value"
+        :label="$t('rhosonoCmsKit.common.displayMode')"
+        :options="modeOptions"
+        :hide-clearable-button="true"
+        @update:model-value="emitUpdate"
+    />
+
+    <div
+        v-if="showGridControls && element.config.colsMobile"
+        class="rhosono-cms-config__grid-3"
+    >
+        <mt-select
+            v-model="element.config.colsMobile.value"
+            :label="$t('rhosonoCmsKit.common.colsMobile')"
+            :options="mobileColsOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.colsTablet.value"
+            :label="$t('rhosonoCmsKit.common.colsTablet')"
+            :options="tabletColsOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.colsDesktop.value"
+            :label="$t('rhosonoCmsKit.common.colsDesktop')"
+            :options="desktopColsOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+    </div>
+
+    <template v-if="isSlider">
+        <div class="rhosono-cms-config__grid">
+            <mt-select
+                v-if="element.config.sliderArrows"
+                v-model="element.config.sliderArrows.value"
+                :label="$t('rhosonoCmsKit.common.sliderArrows')"
+                :options="sliderArrowOptions"
+                :hide-clearable-button="true"
+                @update:model-value="emitUpdate"
+            />
+        </div>
+
+        <div class="rhosono-cms-config__grid">
+            <mt-switch
+                v-if="element.config.sliderPeek"
+                v-model="element.config.sliderPeek.value"
+                :label="$t('rhosonoCmsKit.common.sliderPeek')"
+                @update:model-value="emitUpdate"
+            />
+
+            <mt-switch
+                v-if="element.config.sliderPeekFade"
+                v-model="element.config.sliderPeekFade.value"
+                :disabled="element.config.sliderPeek && !element.config.sliderPeek.value"
+                :label="$t('rhosonoCmsKit.common.sliderPeekFade')"
+                @update:model-value="emitUpdate"
+            />
+
+            <mt-switch
+                v-if="element.config.sliderDots"
+                v-model="element.config.sliderDots.value"
+                :label="$t('rhosonoCmsKit.common.sliderDots')"
+                @update:model-value="emitUpdate"
+            />
+
+            <mt-switch
+                v-if="element.config.sliderLoop"
+                v-model="element.config.sliderLoop.value"
+                :label="$t('rhosonoCmsKit.common.sliderLoop')"
+                @update:model-value="emitUpdate"
+            />
+        </div>
+    </template>
+
+    <div
+        v-if="showMediaControls && element.config.aspectRatio"
+        class="rhosono-cms-config__grid"
+    >
+        <mt-select
+            v-model="element.config.aspectRatio.value"
+            :label="$t('rhosonoCmsKit.common.aspectRatio')"
+            :options="aspectRatioOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.objectFit.value"
+            :label="$t('rhosonoCmsKit.common.objectFit')"
+            :options="objectFitOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+    </div>
+</div>

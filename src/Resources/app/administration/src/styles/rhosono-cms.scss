@@ -1,0 +1,142 @@
+.rhosono-cms-config {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    &__grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    &__item {
+        border: 1px solid #d1d9e0;
+        border-radius: 6px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: #fafbfd;
+    }
+
+    &__item-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    &__item-actions {
+        display: flex;
+        gap: 4px;
+    }
+
+    &__section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 600;
+        font-size: 13px;
+        padding-top: 4px;
+    }
+
+    &__hint {
+        margin: 0;
+        color: #6b7280;
+        font-size: 12px;
+    }
+}
+
+.rhosono-cms-preview {
+    width: 100%;
+    height: 100%;
+    min-height: 76px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+
+    &__row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+    }
+
+    &__bar {
+        height: 8px;
+        border-radius: 3px;
+        background: #0f172a;
+        opacity: 0.78;
+
+        &--short {
+            width: 55%;
+            background: #38bdf8;
+        }
+    }
+
+    &__tile {
+        height: 28px;
+        border-radius: 3px;
+        background: #cbd5e1;
+
+        &--accent {
+            background: #38bdf8;
+            opacity: 0.75;
+        }
+    }
+}
+
+.rhosono-cms-stage {
+    padding: 18px 20px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #0f172a;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 6px;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    &__badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    &__badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background: #e0f2fe;
+        color: #0369a1;
+    }
+
+    &__meta {
+        margin: 0;
+        font-size: 12px;
+        color: #475569;
+    }
+}

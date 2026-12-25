@@ -1,0 +1,12 @@
+{
+    "rhosonoCmsKit": {
+        "slider": {
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "reviews": {
+            "ratingAria": "%rating% out of 5 stars",
+            "countLabel": "reviews"
+        }
+    }
+}

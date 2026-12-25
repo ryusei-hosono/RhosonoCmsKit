@@ -1,0 +1,164 @@
+{
+    "apps": {
+        "sw-cms": {
+            "detail": {
+                "label": {
+                    "blockCategory": {
+                        "rhosono-cms": "Rhosono CMS Kit"
+                    }
+                }
+            }
+        }
+    },
+    "rhosonoCmsKit": {
+        "tabs": {
+            "content": "Content",
+            "layout": "Layout & Mode",
+            "style": "Spacing & Style"
+        },
+        "blocks": {
+            "heroSplit": "Hero Split (Image / Video)",
+            "mediaCards": "Media Cards (Grid / Slider / Bento)",
+            "productCollection": "Product Collection (Tabs / Slider)",
+            "logoStrip": "Logo Strip (Grid / Marquee)",
+            "processSteps": "Process Steps / Timeline",
+            "faqAccordion": "FAQ Accordion (JSON-LD)",
+            "reviews": "Customer Reviews",
+            "ctaBanner": "CTA Banner"
+        },
+        "common": {
+            "anchorId": "Anchor ID",
+            "anchorIdHelp": "Optional HTML id for deep links (letters, digits, - and _).",
+            "headline": "Headline",
+            "subtitle": "Subtitle",
+            "lead": "Lead text",
+            "text": "Text",
+            "kicker": "Kicker / Eyebrow",
+            "primaryLabel": "Primary button label",
+            "primaryUrl": "Primary button URL",
+            "secondaryLabel": "Secondary button label",
+            "secondaryUrl": "Secondary button URL",
+            "footerLabel": "Footer link label",
+            "footerUrl": "Footer link URL",
+            "addItem": "Add item",
+            "moveUp": "Move up",
+            "moveDown": "Move down",
+            "remove": "Remove",
+            "emptyList": "No entries added yet.",
+            "item": "Item",
+            "media": "Media",
+            "category": "Category",
+            "url": "URL",
+            "openInNewTab": "Open in new tab",
+            "altText": "Alt text",
+            "label": "Label",
+            "value": "Value",
+            "title": "Title",
+            "description": "Description",
+            "badge": "Badge",
+            "ctaLabel": "CTA label",
+            "extraClasses": "Extra CSS utility classes",
+            "extraClassesHelp": "Space-separated utility tokens (validated on render).",
+            "headlineTag": "Headline tag",
+            "headlineSize": "Headline display size",
+            "primaryButtonVariant": "Primary button style",
+            "secondaryButtonVariant": "Secondary button style",
+            "buttonSize": "Button size",
+            "wrapperPadding": "Wrapper padding",
+            "wrapperPaddingY": "Vertical section padding",
+            "cardPadding": "Card padding",
+            "gap": "Grid / item gap",
+            "background": "Background",
+            "borderRadius": "Border radius",
+            "border": "Border",
+            "shadow": "Shadow",
+            "textAlign": "Text alignment",
+            "aspectRatio": "Aspect ratio",
+            "objectFit": "Image / video fit",
+            "displayMode": "Display mode",
+            "colsMobile": "Columns mobile (xs)",
+            "colsTablet": "Columns tablet (md)",
+            "colsDesktop": "Columns desktop (lg)",
+            "sliderPeek": "Next card peek (+0.33)",
+            "sliderPeekFade": "Dim peeking card (60% opacity)",
+            "sliderArrows": "Slider arrows",
+            "sliderDots": "Show pagination dots",
+            "sliderLoop": "Loop slider",
+            "stageHint": "Configure content, layout mode, and Bootstrap 5 spacing via the element gear icon."
+        },
+        "heroSplit": {
+            "layoutVariant": "Split ratio / variant",
+            "mediaPosition": "Media position",
+            "eagerLoad": "Eager load (LCP / above the fold)",
+            "videoMedia": "Video (MP4/WebM, optional)",
+            "posterMedia": "Video poster image (optional)",
+            "badgeTitle": "Floating badge title",
+            "badgeSubtitle": "Floating badge subtitle",
+            "kpis": "KPIs"
+        },
+        "mediaCards": {
+            "cardStyle": "Card layout",
+            "sourceMode": "Data source",
+            "parentCategory": "Parent category",
+            "maxItems": "Max items",
+            "featured": "Featured (large tile in Bento)",
+            "items": "Cards"
+        },
+        "productCollection": {
+            "boxLayout": "Product card layout",
+            "respectCloseout": "Hide out-of-stock closeouts",
+            "deduplicateVariants": "Prefer parent products",
+            "tabs": "Tabs / Sources",
+            "sourceType": "Source type",
+            "productStream": "Dynamic product group",
+            "productIds": "Manual products",
+            "sorting": "Sorting",
+            "limit": "Max products"
+        },
+        "logoStrip": {
+            "grayscaleHover": "Grayscale with color on hover",
+            "logoMaxHeight": "Max logo height (px)",
+            "items": "Logos"
+        },
+        "processSteps": {
+            "indicatorStyle": "Step indicator",
+            "steps": "Steps",
+            "specs": "Key/value specs",
+            "monospace": "Monospace",
+            "linkUrl": "Step link URL",
+            "linkLabel": "Step link label"
+        },
+        "faqAccordion": {
+            "layoutVariant": "FAQ layout",
+            "accordionStyle": "Accordion style",
+            "firstOpen": "Open first item by default",
+            "allowMultiple": "Allow multiple open items",
+            "emitJsonLd": "Output FAQPage JSON-LD",
+            "contactLabel": "Contact box label",
+            "contactValue": "Contact box text",
+            "contactUrl": "Contact box link (tel:/mailto:/URL)",
+            "items": "Questions & answers",
+            "question": "Question",
+            "answer": "Answer"
+        },
+        "reviews": {
+            "showAggregate": "Show aggregate star rating",
+            "aggregateSource": "Aggregate source",
+            "itemsSource": "Review cards source",
+            "fallbackRating": "Fallback rating (0–5)",
+            "fallbackCount": "Fallback review count",
+            "maxItems": "Max shopware reviews",
+            "primaryLinkLabel": "External profile 1 label",
+            "primaryLinkUrl": "External profile 1 URL",
+            "secondaryLinkLabel": "External profile 2 label",
+            "secondaryLinkUrl": "External profile 2 URL",
+            "items": "Manual review cards",
+            "author": "Author",
+            "rating": "Rating (1–5)",
+            "meta": "Meta / Date"
+        },
+        "ctaBanner": {
+            "bannerLayout": "Banner alignment"
+        }
+    }
+}

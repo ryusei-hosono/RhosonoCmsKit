@@ -1,0 +1,82 @@
+{% block element_rhosono_process_steps %}
+    {% set data = element.data %}
+    {% if data and data.steps|length > 0 %}
+        {% set style = data.style %}
+        {% set layout = data.layout %}
+        {% set isSlider = layout.displayMode == 'slider' %}
+        {% set isTimeline = layout.displayMode == 'timeline' %}
+
+        <section
+            {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
+            class="cms-element-rhosono-process-steps rhosono-cms-kit {{ style.wrapperClasses }}"
+            {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade }|json_encode|e('html_attr') }}"{% endif %}
+        >
+            {% if data.headline or data.lead or (isSlider and layout.sliderArrows == 'header') %}
+                <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+                    <div>
+                        {% if data.headline %}
+                            <{{ style.headlineTag }} class="mb-2 {{ style.headlineSizeClass }}">{{ data.headline }}</{{ style.headlineTag }}>
+                        {% endif %}
+                        {% if data.lead %}
+                            <p class="mb-0 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ data.lead }}</p>
+                        {% endif %}
+                    </div>
+                    {% if isSlider and layout.sliderArrows == 'header' %}
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-prev aria-label="{{ 'rhosonoCmsKit.slider.previous'|trans|sw_sanitize }}">&lsaquo;</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-next aria-label="{{ 'rhosonoCmsKit.slider.next'|trans|sw_sanitize }}">&rsaquo;</button>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            {% if isTimeline %}
+                <ol class="list-unstyled rhosono-timeline mb-0 d-flex flex-column {{ style.gapFlexClass }}">
+                    {% for step in data.steps %}
+                        <li class="rhosono-timeline__item position-relative {{ style.cardClasses }}">
+                            {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_step-card-body.html.twig' with {
+                                step: step,
+                                indicatorStyle: data.indicatorStyle,
+                                style: style
+                            } %}
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% elseif isSlider %}
+                <div class="rhosono-rail" style="{{ layout.railCssVars }}" data-rhosono-rail-track>
+                    {% for step in data.steps %}
+                        <div class="rhosono-rail__item{{ layout.sliderPeek and layout.sliderPeekFade and loop.index > layout.colsDesktop ? ' is-peek' : '' }}" data-rhosono-rail-slide>
+                            <div class="h-100 {{ style.cardClasses }}">
+                                {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_step-card-body.html.twig' with {
+                                    step: step,
+                                    indicatorStyle: data.indicatorStyle,
+                                    style: style
+                                } %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="{{ layout.gridRowClasses }}">
+                    {% for step in data.steps %}
+                        <div class="col">
+                            <div class="h-100 {{ style.cardClasses }}">
+                                {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_step-card-body.html.twig' with {
+                                    step: step,
+                                    indicatorStyle: data.indicatorStyle,
+                                    style: style
+                                } %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if data.ctaLabel and data.ctaUrl %}
+                <div class="mt-4 {{ style.textAlignClass }}">
+                    <a href="{{ data.ctaUrl }}" class="{{ style.primaryButtonClasses }}">{{ data.ctaLabel }}</a>
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock %}

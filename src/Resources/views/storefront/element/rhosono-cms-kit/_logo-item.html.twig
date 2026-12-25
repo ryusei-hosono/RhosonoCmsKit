@@ -1,0 +1,21 @@
+{% set tag = item.url ? 'a' : 'div' %}
+<{{ tag }}
+    {% if item.url %}href="{{ item.url }}"{% endif %}
+    {% if item.url and item.openInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
+    class="d-flex align-items-center justify-content-center h-100 text-decoration-none text-body rhosono-logo-item {{ grayscaleHover ? 'rhosono-logo-grayscale' : '' }} {{ style.cardClasses }}"
+>
+    {% if item.media %}
+        {% sw_thumbnails 'rhosono-logo-thumb' with {
+            media: item.media,
+            sizes: { default: '180px' },
+            attributes: {
+                class: 'img-fluid object-fit-contain rhosono-logo-img',
+                alt: item.name,
+                loading: 'lazy',
+                style: 'max-height: ' ~ maxHeight ~ 'px;'
+            }
+        } %}
+    {% else %}
+        <span class="fw-semibold text-truncate">{{ item.name }}</span>
+    {% endif %}
+</{{ tag }}>

@@ -1,0 +1,81 @@
+{% block element_rhosono_logo_strip %}
+    {% set data = element.data %}
+    {% if data and data.items|length > 0 %}
+        {% set style = data.style %}
+        {% set layout = data.layout %}
+        {% set isSlider = layout.displayMode == 'slider' %}
+        {% set isMarquee = layout.displayMode == 'marquee' %}
+
+        <section
+            {% if style.anchorId %}id="{{ style.anchorId }}"{% endif %}
+            class="cms-element-rhosono-logo-strip rhosono-cms-kit {{ style.wrapperClasses }}"
+            {% if isSlider %}data-rhosono-rail data-rhosono-rail-options="{{ { loop: layout.sliderLoop, peek: layout.sliderPeek, peekFade: layout.sliderPeekFade }|json_encode|e('html_attr') }}"{% endif %}
+            {% if isMarquee %}data-rhosono-marquee{% endif %}
+        >
+            {% if data.headline or (isSlider and layout.sliderArrows == 'header') %}
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                    {% if data.headline %}
+                        <{{ style.headlineTag }} class="mb-0 {{ style.headlineSizeClass }}">{{ data.headline }}</{{ style.headlineTag }}>
+                    {% endif %}
+                    {% if isSlider and layout.sliderArrows == 'header' %}
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-prev aria-label="{{ 'rhosonoCmsKit.slider.previous'|trans|sw_sanitize }}">&lsaquo;</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle rhosono-rail-btn" data-rhosono-rail-next aria-label="{{ 'rhosonoCmsKit.slider.next'|trans|sw_sanitize }}">&rsaquo;</button>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            {% if isMarquee %}
+                <div class="rhosono-marquee overflow-hidden" style="--rhosono-logo-height: {{ data.logoMaxHeight }}px;">
+                    <div class="rhosono-marquee__track d-flex align-items-center {{ style.gapFlexClass }}">
+                        {% for pass in [0, 1] %}
+                            <div class="d-flex align-items-center flex-shrink-0 {{ style.gapFlexClass }}" {% if pass == 1 %}aria-hidden="true"{% endif %}>
+                                {% for item in data.items %}
+                                    {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_logo-item.html.twig' with {
+                                        item: item,
+                                        style: style,
+                                        grayscaleHover: data.grayscaleHover,
+                                        maxHeight: data.logoMaxHeight
+                                    } %}
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% elseif isSlider %}
+                <div class="rhosono-rail" style="{{ layout.railCssVars }} --rhosono-logo-height: {{ data.logoMaxHeight }}px;" data-rhosono-rail-track>
+                    {% for item in data.items %}
+                        <div class="rhosono-rail__item{{ layout.sliderPeek and layout.sliderPeekFade and loop.index > layout.colsDesktop ? ' is-peek' : '' }}" data-rhosono-rail-slide>
+                            {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_logo-item.html.twig' with {
+                                item: item,
+                                style: style,
+                                grayscaleHover: data.grayscaleHover,
+                                maxHeight: data.logoMaxHeight
+                            } %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="{{ layout.gridRowClasses }}" style="--rhosono-logo-height: {{ data.logoMaxHeight }}px;">
+                    {% for item in data.items %}
+                        <div class="col">
+                            {% sw_include '@Storefront/storefront/element/rhosono-cms-kit/_logo-item.html.twig' with {
+                                item: item,
+                                style: style,
+                                grayscaleHover: data.grayscaleHover,
+                                maxHeight: data.logoMaxHeight
+                            } %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if data.footerLabel and data.footerUrl %}
+                <div class="mt-4 {{ style.textAlignClass }}">
+                    <a href="{{ data.footerUrl }}" class="{{ style.secondaryButtonClasses }}">{{ data.footerLabel }}</a>
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock %}

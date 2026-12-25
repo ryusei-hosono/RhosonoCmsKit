@@ -1,0 +1,27 @@
+<div>
+    <sw-media-upload-v2
+        variant="regular"
+        :upload-tag="uploadTag"
+        :source="previewSource"
+        :allow-multi-select="false"
+        :label="label"
+        @media-upload-sidebar-open="mediaModalIsOpen = true"
+        @media-upload-remove-image="onImageRemove"
+    />
+
+    <sw-upload-listener
+        :upload-tag="uploadTag"
+        auto-upload
+        @media-upload-finish="onImageUpload"
+    />
+
+    <sw-media-modal-v2
+        v-if="mediaModalIsOpen"
+        variant="full"
+        :caption="label"
+        :allow-multi-select="false"
+        @media-upload-remove-image="onImageRemove"
+        @media-modal-selection-change="onSelectionChanges"
+        @modal-close="mediaModalIsOpen = false"
+    />
+</div>

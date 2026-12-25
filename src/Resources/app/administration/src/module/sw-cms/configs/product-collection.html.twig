@@ -1,0 +1,82 @@
+<sw-tabs default-item="content" position-identifier="rhosono-cms-product-collection-config">
+    <template #default="{ active }">
+        <sw-tabs-item name="content" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.content') }}</sw-tabs-item>
+        <sw-tabs-item name="layout" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.layout') }}</sw-tabs-item>
+        <sw-tabs-item name="style" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.style') }}</sw-tabs-item>
+    </template>
+
+    <template #content="{ active }">
+        <div v-if="active === 'content'" class="rhosono-cms-config">
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.headline.value" :label="$t('rhosonoCmsKit.common.headline')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.subtitle.value" :label="$t('rhosonoCmsKit.common.subtitle')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-switch v-model="element.config.respectCloseout.value" :label="$t('rhosonoCmsKit.productCollection.respectCloseout')" @update:model-value="emitUpdate" />
+                <mt-switch v-model="element.config.deduplicateVariants.value" :label="$t('rhosonoCmsKit.productCollection.deduplicateVariants')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__section-header">
+                <span>{{ $t('rhosonoCmsKit.productCollection.tabs') }} ({{ element.config.tabs.value.length }})</span>
+                <mt-button variant="secondary" size="x-small" @click="pushItem('tabs', { key: '', label: '', sourceType: 'product_stream', productStreamId: null, categoryId: null, productIds: [], sorting: 'newest', limit: 10 })">
+                    {{ $t('rhosonoCmsKit.common.addItem') }}
+                </mt-button>
+            </div>
+
+            <div v-for="(tab, index) in element.config.tabs.value" :key="index" class="rhosono-cms-config__item">
+                <div class="rhosono-cms-config__item-header">
+                    <span>{{ tab.label || ($t('rhosonoCmsKit.common.item') + ' #' + (index + 1)) }}</span>
+                    <div class="rhosono-cms-config__item-actions">
+                        <mt-button variant="secondary" size="x-small" :disabled="index === 0" @click="moveItem('tabs', index, -1)">↑</mt-button>
+                        <mt-button variant="secondary" size="x-small" :disabled="index === element.config.tabs.value.length - 1" @click="moveItem('tabs', index, 1)">↓</mt-button>
+                        <mt-button variant="critical" size="x-small" @click="removeItem('tabs', index)">×</mt-button>
+                    </div>
+                </div>
+
+                <div class="rhosono-cms-config__grid">
+                    <mt-text-field v-model="tab.label" :label="$t('rhosonoCmsKit.common.label')" @update:model-value="emitUpdate" />
+                    <mt-select v-model="tab.sourceType" :label="$t('rhosonoCmsKit.productCollection.sourceType')" :options="sourceTypeOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                </div>
+
+                <sw-entity-single-select
+                    v-if="tab.sourceType === 'product_stream'"
+                    v-model:value="tab.productStreamId"
+                    entity="product_stream"
+                    :label="$t('rhosonoCmsKit.productCollection.productStream')"
+                    show-clearable-button
+                    @update:value="emitUpdate"
+                />
+
+                <sw-entity-single-select
+                    v-else-if="tab.sourceType === 'category'"
+                    v-model:value="tab.categoryId"
+                    entity="category"
+                    :label="$t('rhosonoCmsKit.common.category')"
+                    show-clearable-button
+                    @update:value="emitUpdate"
+                />
+
+                <sw-entity-multi-id-select
+                    v-else
+                    v-model:value="tab.productIds"
+                    entity="product"
+                    :label="$t('rhosonoCmsKit.productCollection.productIds')"
+                    @update:value="emitUpdate"
+                />
+
+                <div class="rhosono-cms-config__grid">
+                    <mt-select v-model="tab.sorting" :label="$t('rhosonoCmsKit.productCollection.sorting')" :options="sortingOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+                    <mt-number-field v-model="tab.limit" :min="1" :max="24" :label="$t('rhosonoCmsKit.productCollection.limit')" @update:model-value="emitUpdate" />
+                </div>
+            </div>
+        </div>
+
+        <div v-else-if="active === 'layout'" class="rhosono-cms-config">
+            <mt-select v-model="element.config.boxLayout.value" :label="$t('rhosonoCmsKit.productCollection.boxLayout')" :options="boxLayoutOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            <rhosono-cms-layout-config :element="element" :mode-options="modeOptions" :show-media-controls="false" :max-desktop-cols="6" @update="emitUpdate" />
+        </div>
+
+        <rhosono-cms-style-config v-else :element="element" :show-card-padding="false" :show-buttons="false" @update="emitUpdate" />
+    </template>
+</sw-tabs>

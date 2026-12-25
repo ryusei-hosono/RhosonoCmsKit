@@ -1,0 +1,84 @@
+<sw-tabs default-item="content" position-identifier="rhosono-cms-media-cards-config">
+    <template #default="{ active }">
+        <sw-tabs-item name="content" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.content') }}</sw-tabs-item>
+        <sw-tabs-item name="layout" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.layout') }}</sw-tabs-item>
+        <sw-tabs-item name="style" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.style') }}</sw-tabs-item>
+    </template>
+
+    <template #content="{ active }">
+        <div v-if="active === 'content'" class="rhosono-cms-config">
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.headline.value" :label="$t('rhosonoCmsKit.common.headline')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.subtitle.value" :label="$t('rhosonoCmsKit.common.subtitle')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.footerLabel.value" :label="$t('rhosonoCmsKit.common.footerLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.footerUrl.value" :label="$t('rhosonoCmsKit.common.footerUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <mt-select v-model="element.config.sourceMode.value" :label="$t('rhosonoCmsKit.mediaCards.sourceMode')" :options="sourceModeOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+
+            <div v-if="element.config.sourceMode.value === 'subcategories'" class="rhosono-cms-config__grid">
+                <sw-entity-single-select v-model:value="element.config.parentCategoryId.value" entity="category" :label="$t('rhosonoCmsKit.mediaCards.parentCategory')" show-clearable-button @update:value="emitUpdate" />
+                <mt-number-field v-model="element.config.maxItems.value" :min="1" :max="24" :label="$t('rhosonoCmsKit.mediaCards.maxItems')" @update:model-value="emitUpdate" />
+            </div>
+
+            <template v-else>
+                <div class="rhosono-cms-config__section-header">
+                    <span>{{ $t('rhosonoCmsKit.mediaCards.items') }} ({{ element.config.items.value.length }})</span>
+                    <mt-button variant="secondary" size="x-small" @click="pushItem('items', { badge: '', title: '', description: '', mediaId: null, alt: '', categoryId: null, customUrl: '', ctaLabel: '', openInNewTab: false, featured: false })">
+                        {{ $t('rhosonoCmsKit.common.addItem') }}
+                    </mt-button>
+                </div>
+
+                <div v-for="(item, index) in element.config.items.value" :key="index" class="rhosono-cms-config__item">
+                    <div class="rhosono-cms-config__item-header">
+                        <span>{{ item.title || ($t('rhosonoCmsKit.common.item') + ' #' + (index + 1)) }}</span>
+                        <div class="rhosono-cms-config__item-actions">
+                            <mt-button variant="secondary" size="x-small" :disabled="index === 0" @click="moveItem('items', index, -1)">↑</mt-button>
+                            <mt-button variant="secondary" size="x-small" :disabled="index === element.config.items.value.length - 1" @click="moveItem('items', index, 1)">↓</mt-button>
+                            <mt-button variant="critical" size="x-small" @click="removeItem('items', index)">×</mt-button>
+                        </div>
+                    </div>
+
+                    <div class="rhosono-cms-config__grid">
+                        <mt-text-field v-model="item.title" :label="$t('rhosonoCmsKit.common.title')" @update:model-value="emitUpdate" />
+                        <mt-text-field v-model="item.badge" :label="$t('rhosonoCmsKit.common.badge')" @update:model-value="emitUpdate" />
+                    </div>
+
+                    <mt-textarea v-model="item.description" :label="$t('rhosonoCmsKit.common.description')" @update:model-value="emitUpdate" />
+
+                    <rhosono-cms-media-picker
+                        v-model="item.mediaId"
+                        :label="$t('rhosonoCmsKit.common.media')"
+                        :upload-tag="'rhosono-card-' + element.id + '-' + index"
+                        @update:model-value="emitUpdate"
+                    />
+
+                    <div class="rhosono-cms-config__grid">
+                        <sw-entity-single-select v-model:value="item.categoryId" entity="category" :label="$t('rhosonoCmsKit.common.category')" show-clearable-button @update:value="emitUpdate" />
+                        <mt-text-field v-model="item.customUrl" :label="$t('rhosonoCmsKit.common.url')" @update:model-value="emitUpdate" />
+                    </div>
+
+                    <div class="rhosono-cms-config__grid">
+                        <mt-text-field v-model="item.ctaLabel" :label="$t('rhosonoCmsKit.common.ctaLabel')" @update:model-value="emitUpdate" />
+                        <mt-text-field v-model="item.alt" :label="$t('rhosonoCmsKit.common.altText')" @update:model-value="emitUpdate" />
+                    </div>
+
+                    <div class="rhosono-cms-config__grid">
+                        <mt-switch v-model="item.openInNewTab" :label="$t('rhosonoCmsKit.common.openInNewTab')" @update:model-value="emitUpdate" />
+                        <mt-switch v-model="item.featured" :label="$t('rhosonoCmsKit.mediaCards.featured')" @update:model-value="emitUpdate" />
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div v-else-if="active === 'layout'" class="rhosono-cms-config">
+            <mt-select v-model="element.config.cardStyle.value" :label="$t('rhosonoCmsKit.mediaCards.cardStyle')" :options="cardStyleOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            <rhosono-cms-layout-config :element="element" :mode-options="modeOptions" :max-desktop-cols="6" @update="emitUpdate" />
+        </div>
+
+        <rhosono-cms-style-config v-else :element="element" @update="emitUpdate" />
+    </template>
+</sw-tabs>

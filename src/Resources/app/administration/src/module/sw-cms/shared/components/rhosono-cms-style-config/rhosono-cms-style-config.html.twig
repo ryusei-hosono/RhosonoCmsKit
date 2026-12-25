@@ -1,0 +1,145 @@
+<div class="rhosono-cms-config">
+    <div class="rhosono-cms-config__grid">
+        <mt-select
+            v-model="element.config.wrapperPadding.value"
+            :label="$t('rhosonoCmsKit.common.wrapperPadding')"
+            :options="paddingOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.wrapperPaddingY.value"
+            :label="$t('rhosonoCmsKit.common.wrapperPaddingY')"
+            :options="paddingYOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+    </div>
+
+    <div class="rhosono-cms-config__grid">
+        <mt-select
+            v-if="showCardPadding"
+            v-model="element.config.cardPadding.value"
+            :label="$t('rhosonoCmsKit.common.cardPadding')"
+            :options="cardPaddingOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.gap.value"
+            :label="$t('rhosonoCmsKit.common.gap')"
+            :options="gapOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+    </div>
+
+    <div class="rhosono-cms-config__grid">
+        <mt-select
+            v-model="element.config.background.value"
+            :label="$t('rhosonoCmsKit.common.background')"
+            :options="backgroundOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.borderRadius.value"
+            :label="$t('rhosonoCmsKit.common.borderRadius')"
+            :options="radiusOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+    </div>
+
+    <div class="rhosono-cms-config__grid-3">
+        <mt-select
+            v-model="element.config.border.value"
+            :label="$t('rhosonoCmsKit.common.border')"
+            :options="borderOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.shadow.value"
+            :label="$t('rhosonoCmsKit.common.shadow')"
+            :options="shadowOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.textAlign.value"
+            :label="$t('rhosonoCmsKit.common.textAlign')"
+            :options="textAlignOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+    </div>
+
+    <div class="rhosono-cms-config__grid">
+        <mt-select
+            v-model="element.config.headlineTag.value"
+            :label="$t('rhosonoCmsKit.common.headlineTag')"
+            :options="headlineTagOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.headlineSize.value"
+            :label="$t('rhosonoCmsKit.common.headlineSize')"
+            :options="headlineSizeOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+    </div>
+
+    <div
+        v-if="showButtons"
+        class="rhosono-cms-config__grid-3"
+    >
+        <mt-select
+            v-model="element.config.primaryButtonVariant.value"
+            :label="$t('rhosonoCmsKit.common.primaryButtonVariant')"
+            :options="buttonVariantOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.secondaryButtonVariant.value"
+            :label="$t('rhosonoCmsKit.common.secondaryButtonVariant')"
+            :options="buttonVariantOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-select
+            v-model="element.config.buttonSize.value"
+            :label="$t('rhosonoCmsKit.common.buttonSize')"
+            :options="buttonSizeOptions"
+            :hide-clearable-button="true"
+            @update:model-value="emitUpdate"
+        />
+    </div>
+
+    <div class="rhosono-cms-config__grid">
+        <mt-text-field
+            v-model="element.config.anchorId.value"
+            :label="$t('rhosonoCmsKit.common.anchorId')"
+            :help-text="$t('rhosonoCmsKit.common.anchorIdHelp')"
+            @update:model-value="emitUpdate"
+        />
+
+        <mt-text-field
+            v-model="element.config.extraClasses.value"
+            :label="$t('rhosonoCmsKit.common.extraClasses')"
+            :help-text="$t('rhosonoCmsKit.common.extraClassesHelp')"
+            @update:model-value="emitUpdate"
+        />
+    </div>
+</div>

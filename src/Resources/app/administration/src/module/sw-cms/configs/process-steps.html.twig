@@ -1,0 +1,77 @@
+<sw-tabs default-item="content" position-identifier="rhosono-cms-process-steps-config">
+    <template #default="{ active }">
+        <sw-tabs-item name="content" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.content') }}</sw-tabs-item>
+        <sw-tabs-item name="layout" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.layout') }}</sw-tabs-item>
+        <sw-tabs-item name="style" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.style') }}</sw-tabs-item>
+    </template>
+
+    <template #content="{ active }">
+        <div v-if="active === 'content'" class="rhosono-cms-config">
+            <mt-text-field v-model="element.config.headline.value" :label="$t('rhosonoCmsKit.common.headline')" @update:model-value="emitUpdate" />
+            <mt-textarea v-model="element.config.lead.value" :label="$t('rhosonoCmsKit.common.lead')" @update:model-value="emitUpdate" />
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.ctaLabel.value" :label="$t('rhosonoCmsKit.common.primaryLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.ctaUrl.value" :label="$t('rhosonoCmsKit.common.primaryUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__section-header">
+                <span>{{ $t('rhosonoCmsKit.processSteps.steps') }} ({{ element.config.steps.value.length }})</span>
+                <mt-button variant="secondary" size="x-small" @click="pushItem('steps', { badge: '', title: '', text: '', mediaId: null, specs: [], url: '', linkLabel: '' })">
+                    {{ $t('rhosonoCmsKit.common.addItem') }}
+                </mt-button>
+            </div>
+
+            <div v-for="(step, index) in element.config.steps.value" :key="index" class="rhosono-cms-config__item">
+                <div class="rhosono-cms-config__item-header">
+                    <span>{{ step.title || ($t('rhosonoCmsKit.common.item') + ' #' + (index + 1)) }}</span>
+                    <div class="rhosono-cms-config__item-actions">
+                        <mt-button variant="secondary" size="x-small" :disabled="index === 0" @click="moveItem('steps', index, -1)">↑</mt-button>
+                        <mt-button variant="secondary" size="x-small" :disabled="index === element.config.steps.value.length - 1" @click="moveItem('steps', index, 1)">↓</mt-button>
+                        <mt-button variant="critical" size="x-small" @click="removeItem('steps', index)">×</mt-button>
+                    </div>
+                </div>
+
+                <div class="rhosono-cms-config__grid">
+                    <mt-text-field v-model="step.badge" :label="$t('rhosonoCmsKit.common.badge')" @update:model-value="emitUpdate" />
+                    <mt-text-field v-model="step.title" :label="$t('rhosonoCmsKit.common.title')" @update:model-value="emitUpdate" />
+                </div>
+
+                <mt-textarea v-model="step.text" :label="$t('rhosonoCmsKit.common.text')" @update:model-value="emitUpdate" />
+
+                <rhosono-cms-media-picker
+                    v-model="step.mediaId"
+                    :label="$t('rhosonoCmsKit.common.media')"
+                    :upload-tag="'rhosono-step-' + element.id + '-' + index"
+                    @update:model-value="emitUpdate"
+                />
+
+                <div class="rhosono-cms-config__grid">
+                    <mt-text-field v-model="step.linkLabel" :label="$t('rhosonoCmsKit.processSteps.linkLabel')" @update:model-value="emitUpdate" />
+                    <mt-text-field v-model="step.url" :label="$t('rhosonoCmsKit.processSteps.linkUrl')" @update:model-value="emitUpdate" />
+                </div>
+
+                <div class="rhosono-cms-config__section-header">
+                    <span>{{ $t('rhosonoCmsKit.processSteps.specs') }} ({{ (step.specs || []).length }})</span>
+                    <mt-button variant="secondary" size="x-small" @click="addSpec(step)">+</mt-button>
+                </div>
+
+                <div v-for="(spec, specIdx) in step.specs || []" :key="specIdx" class="rhosono-cms-config__grid-3">
+                    <mt-text-field v-model="spec.label" :label="$t('rhosonoCmsKit.common.label')" @update:model-value="emitUpdate" />
+                    <mt-text-field v-model="spec.value" :label="$t('rhosonoCmsKit.common.value')" @update:model-value="emitUpdate" />
+                    <div class="d-flex">
+                        <mt-switch v-model="spec.monospace" :label="$t('rhosonoCmsKit.processSteps.monospace')" @update:model-value="emitUpdate" />
+                        <mt-button variant="critical" size="x-small" @click="removeSpec(step, specIdx)">×</mt-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div v-else-if="active === 'layout'" class="rhosono-cms-config">
+            <mt-select v-model="element.config.indicatorStyle.value" :label="$t('rhosonoCmsKit.processSteps.indicatorStyle')" :options="indicatorOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            <rhosono-cms-layout-config :element="element" :mode-options="modeOptions" :max-desktop-cols="6" @update="emitUpdate" />
+        </div>
+
+        <rhosono-cms-style-config v-else :element="element" @update="emitUpdate" />
+    </template>
+</sw-tabs>

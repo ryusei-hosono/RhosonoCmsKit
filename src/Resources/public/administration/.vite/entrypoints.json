@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/rhosonocmskit/administration/",
+  "entryPoints": {
+    "rhosono-cms-kit": {
+      "css": [
+        "/bundles/rhosonocmskit/administration/assets/rhosono-cms-kit-CA4uZssF.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/rhosonocmskit/administration/assets/rhosono-cms-kit-DiaptnVB.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

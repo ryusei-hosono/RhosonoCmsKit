@@ -1,0 +1,35 @@
+{% if indicatorStyle == 'media' and step.media %}
+    <div class="mb-3 overflow-hidden {{ style.borderRadiusClass }} {{ style.aspectRatioClass ?: 'ratio ratio-4x3' }}">
+        {% sw_thumbnails 'rhosono-step-thumb' with {
+            media: step.media,
+            sizes: { default: '100vw', lg: '25vw' },
+            attributes: {
+                class: 'w-100 h-100 ' ~ style.objectFitClass,
+                alt: step.title,
+                loading: 'lazy'
+            }
+        } %}
+    </div>
+{% elseif indicatorStyle == 'pill' and step.badge %}
+    <span class="badge text-bg-primary rounded-pill mb-3">{{ step.badge }}</span>
+{% elseif indicatorStyle == 'number' and step.badge %}
+    <div class="fs-4 fw-bold text-primary mb-2">{{ step.badge }}</div>
+{% endif %}
+
+{% if step.title %}
+    <h3 class="h5 mb-2">{{ step.title }}</h3>
+{% endif %}
+{% if step.text %}
+    <p class="mb-0 {{ style.isDarkSurface ? 'text-white-50' : 'text-body-secondary' }}">{{ step.text|nl2br }}</p>
+{% endif %}
+{% if step.specs|length > 0 %}
+    <dl class="row g-1 mt-3 mb-0 small border-top pt-2">
+        {% for spec in step.specs %}
+            <dt class="col-6 fw-normal text-body-secondary">{{ spec.label }}</dt>
+            <dd class="col-6 text-end mb-0 {{ spec.monospace ? 'font-monospace' : '' }}">{{ spec.value }}</dd>
+        {% endfor %}
+    </dl>
+{% endif %}
+{% if step.linkLabel and step.url %}
+    <a href="{{ step.url }}" class="btn btn-link px-0 mt-2">{{ step.linkLabel }}</a>
+{% endif %}

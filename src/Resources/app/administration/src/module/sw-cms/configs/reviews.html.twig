@@ -1,0 +1,70 @@
+<sw-tabs default-item="content" position-identifier="rhosono-cms-reviews-config">
+    <template #default="{ active }">
+        <sw-tabs-item name="content" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.content') }}</sw-tabs-item>
+        <sw-tabs-item name="layout" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.layout') }}</sw-tabs-item>
+        <sw-tabs-item name="style" :active-tab="active">{{ $t('rhosonoCmsKit.tabs.style') }}</sw-tabs-item>
+    </template>
+
+    <template #content="{ active }">
+        <div v-if="active === 'content'" class="rhosono-cms-config">
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.headline.value" :label="$t('rhosonoCmsKit.common.headline')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.subheading.value" :label="$t('rhosonoCmsKit.common.subtitle')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-switch v-model="element.config.showAggregate.value" :label="$t('rhosonoCmsKit.reviews.showAggregate')" @update:model-value="emitUpdate" />
+                <mt-select v-model="element.config.aggregateSource.value" :label="$t('rhosonoCmsKit.reviews.aggregateSource')" :options="aggregateSourceOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid-3">
+                <mt-number-field v-model="element.config.fallbackRating.value" :min="0" :max="5" :step="0.1" number-type="float" :label="$t('rhosonoCmsKit.reviews.fallbackRating')" @update:model-value="emitUpdate" />
+                <mt-number-field v-model="element.config.fallbackCount.value" :min="0" :label="$t('rhosonoCmsKit.reviews.fallbackCount')" @update:model-value="emitUpdate" />
+                <mt-number-field v-model="element.config.maxItems.value" :min="1" :max="18" :label="$t('rhosonoCmsKit.reviews.maxItems')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.primaryLinkLabel.value" :label="$t('rhosonoCmsKit.reviews.primaryLinkLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.primaryLinkUrl.value" :label="$t('rhosonoCmsKit.reviews.primaryLinkUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <div class="rhosono-cms-config__grid">
+                <mt-text-field v-model="element.config.secondaryLinkLabel.value" :label="$t('rhosonoCmsKit.reviews.secondaryLinkLabel')" @update:model-value="emitUpdate" />
+                <mt-text-field v-model="element.config.secondaryLinkUrl.value" :label="$t('rhosonoCmsKit.reviews.secondaryLinkUrl')" @update:model-value="emitUpdate" />
+            </div>
+
+            <mt-select v-model="element.config.itemsSource.value" :label="$t('rhosonoCmsKit.reviews.itemsSource')" :options="itemsSourceOptions" :hide-clearable-button="true" @update:model-value="emitUpdate" />
+
+            <div class="rhosono-cms-config__section-header">
+                <span>{{ $t('rhosonoCmsKit.reviews.items') }} ({{ element.config.reviews.value.length }})</span>
+                <mt-button variant="secondary" size="x-small" @click="pushItem('reviews', { author: '', rating: 5, title: '', content: '', meta: '' })">
+                    {{ $t('rhosonoCmsKit.common.addItem') }}
+                </mt-button>
+            </div>
+
+            <div v-for="(review, index) in element.config.reviews.value" :key="index" class="rhosono-cms-config__item">
+                <div class="rhosono-cms-config__item-header">
+                    <span>{{ review.author || ($t('rhosonoCmsKit.common.item') + ' #' + (index + 1)) }}</span>
+                    <div class="rhosono-cms-config__item-actions">
+                        <mt-button variant="secondary" size="x-small" :disabled="index === 0" @click="moveItem('reviews', index, -1)">↑</mt-button>
+                        <mt-button variant="secondary" size="x-small" :disabled="index === element.config.reviews.value.length - 1" @click="moveItem('reviews', index, 1)">↓</mt-button>
+                        <mt-button variant="critical" size="x-small" @click="removeItem('reviews', index)">×</mt-button>
+                    </div>
+                </div>
+
+                <div class="rhosono-cms-config__grid-3">
+                    <mt-text-field v-model="review.author" :label="$t('rhosonoCmsKit.reviews.author')" @update:model-value="emitUpdate" />
+                    <mt-number-field v-model="review.rating" :min="1" :max="5" :step="0.5" number-type="float" :label="$t('rhosonoCmsKit.reviews.rating')" @update:model-value="emitUpdate" />
+                    <mt-text-field v-model="review.meta" :label="$t('rhosonoCmsKit.reviews.meta')" @update:model-value="emitUpdate" />
+                </div>
+
+                <mt-text-field v-model="review.title" :label="$t('rhosonoCmsKit.common.title')" @update:model-value="emitUpdate" />
+                <mt-textarea v-model="review.content" :label="$t('rhosonoCmsKit.common.text')" @update:model-value="emitUpdate" />
+            </div>
+        </div>
+
+        <rhosono-cms-layout-config v-else-if="active === 'layout'" :element="element" :mode-options="modeOptions" :show-media-controls="false" :max-desktop-cols="4" @update="emitUpdate" />
+
+        <rhosono-cms-style-config v-else :element="element" @update="emitUpdate" />
+    </template>
+</sw-tabs>

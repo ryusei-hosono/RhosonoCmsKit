@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/rhosono-cms-kit-DiaptnVB.js",
+    "name": "rhosono-cms-kit",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/rhosono-cms-kit-CA4uZssF.css"
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+    "apps": {
+        "sw-cms": {
+            "detail": {
+                "label": {
+                    "blockCategory": {
+                        "rhosono-cms": "Rhosono CMS Kit"
+                    }
+                }
+            }
+        }
+    },
+    "rhosonoCmsKit": {
+        "tabs": {
+            "content": "Inhalt",
+            "layout": "Layout & Modus",
+            "style": "Abstände & Stil"
+        },
+        "blocks": {
+            "heroSplit": "Hero Split (Bild / Video)",
+            "mediaCards": "Medien-Karten (Grid / Slider / Bento)",
+            "productCollection": "Produkt-Kollektion (Tabs / Slider)",
+            "logoStrip": "Logo-Leiste (Grid / Marquee)",
+            "processSteps": "Prozess-Schritte / Timeline",
+            "faqAccordion": "FAQ-Akkordeon (JSON-LD)",
+            "reviews": "Kundenbewertungen",
+            "ctaBanner": "CTA-Banner"
+        },
+        "common": {
+            "anchorId": "Anker-ID",
+            "anchorIdHelp": "Optionale HTML-ID für Sprungmarken (Buchstaben, Ziffern, - und _).",
+            "headline": "Überschrift",
+            "subtitle": "Untertitel",
+            "lead": "Einleitungstext",
+            "text": "Text",
+            "kicker": "Kicker / Dachzeile",
+            "primaryLabel": "Primärer Button-Text",
+            "primaryUrl": "Primärer Button-Link",
+            "secondaryLabel": "Sekundärer Button-Text",
+            "secondaryUrl": "Sekundärer Button-Link",
+            "footerLabel": "Footer-Link-Text",
+            "footerUrl": "Footer-Link-URL",
+            "addItem": "Eintrag hinzufügen",
+            "moveUp": "Nach oben",
+            "moveDown": "Nach unten",
+            "remove": "Entfernen",
+            "emptyList": "Noch keine Einträge vorhanden.",
+            "item": "Eintrag",
+            "media": "Medium",
+            "category": "Kategorie",
+            "url": "URL",
+            "openInNewTab": "In neuem Tab öffnen",
+            "altText": "Alt-Text",
+            "label": "Label",
+            "value": "Wert",
+            "title": "Titel",
+            "description": "Beschreibung",
+            "badge": "Badge",
+            "ctaLabel": "CTA-Label",
+            "extraClasses": "Zusätzliche Utility-Klassen",
+            "extraClassesHelp": "Durch Leerzeichen getrennte CSS-Klassen (werden serverseitig geprüft).",
+            "headlineTag": "Überschrift-Tag",
+            "headlineSize": "Display-Größe",
+            "primaryButtonVariant": "Stil Primär-Button",
+            "secondaryButtonVariant": "Stil Sekundär-Button",
+            "buttonSize": "Button-Größe",
+            "wrapperPadding": "Innenabstand Container (Padding)",
+            "wrapperPaddingY": "Vertikales Section-Padding",
+            "cardPadding": "Innenabstand Karten",
+            "gap": "Abstand zwischen Elementen (Gap)",
+            "background": "Hintergrund",
+            "borderRadius": "Eckenradius",
+            "border": "Rahmen",
+            "shadow": "Schatten",
+            "textAlign": "Textausrichtung",
+            "aspectRatio": "Seitenverhältnis",
+            "objectFit": "Bild-/Video-Einpassung",
+            "displayMode": "Darstellung",
+            "colsMobile": "Spalten Mobil (xs)",
+            "colsTablet": "Spalten Tablet (md)",
+            "colsDesktop": "Spalten Desktop (lg)",
+            "sliderPeek": "Nächste Karte anschneiden (+0,33)",
+            "sliderPeekFade": "Angeschnittene Karte abdunkeln (60 % Deckkraft)",
+            "sliderArrows": "Slider-Pfeile",
+            "sliderDots": "Pagination-Punkte anzeigen",
+            "sliderLoop": "Endlosschleife (Loop)",
+            "stageHint": "Inhalt, Layout-Modus und Bootstrap-5-Abstände über das Zahnrad-Icon anpassen."
+        },
+        "heroSplit": {
+            "layoutVariant": "Spaltenverhältnis / Variante",
+            "mediaPosition": "Medien-Position",
+            "eagerLoad": "Eager Loading (LCP / Above the fold)",
+            "videoMedia": "Video (MP4/WebM, optional)",
+            "posterMedia": "Video-Posterbild (optional)",
+            "badgeTitle": "Badge-Titel",
+            "badgeSubtitle": "Badge-Untertitel",
+            "kpis": "Kennzahlen (KPIs)"
+        },
+        "mediaCards": {
+            "cardStyle": "Karten-Stil",
+            "sourceMode": "Datenquelle",
+            "parentCategory": "Elternkategorie",
+            "maxItems": "Max. Einträge",
+            "featured": "Hervorgehoben (große Bento-Kachel)",
+            "items": "Karten"
+        },
+        "productCollection": {
+            "boxLayout": "Produktkarten-Layout",
+            "respectCloseout": "Ausverkaufte Abverkäufe ausblenden",
+            "deduplicateVariants": "Hauptprodukte bevorzugen",
+            "tabs": "Tabs / Quellen",
+            "sourceType": "Quellentyp",
+            "productStream": "Dynamische Produktgruppe",
+            "productIds": "Manuelle Produkte",
+            "sorting": "Sortierung",
+            "limit": "Max. Produkte"
+        },
+        "logoStrip": {
+            "grayscaleHover": "Graustufen, Farbe bei Hover",
+            "logoMaxHeight": "Max. Logo-Höhe (px)",
+            "items": "Logos"
+        },
+        "processSteps": {
+            "indicatorStyle": "Schritt-Indikator",
+            "steps": "Schritte",
+            "specs": "Key/Value-Spezifikationen",
+            "monospace": "Monospace",
+            "linkUrl": "Schritt-Link-URL",
+            "linkLabel": "Schritt-Link-Text"
+        },
+        "faqAccordion": {
+            "layoutVariant": "FAQ-Layout",
+            "accordionStyle": "Akkordeon-Stil",
+            "firstOpen": "Ersten Eintrag geöffnet starten",
+            "allowMultiple": "Mehrere Einträge gleichzeitig öffnen",
+            "emitJsonLd": "FAQPage-JSON-LD ausgeben",
+            "contactLabel": "Kontaktbox-Label",
+            "contactValue": "Kontaktbox-Text",
+            "contactUrl": "Kontaktbox-Link (tel:/mailto:/URL)",
+            "items": "Fragen & Antworten",
+            "question": "Frage",
+            "answer": "Antwort"
+        },
+        "reviews": {
+            "showAggregate": "Gesamtwertung anzeigen",
+            "aggregateSource": "Quelle Gesamtwertung",
+            "itemsSource": "Quelle Bewertungskarten",
+            "fallbackRating": "Fallback-Wertung (0–5)",
+            "fallbackCount": "Fallback-Anzahl",
+            "maxItems": "Max. Shop-Bewertungen",
+            "primaryLinkLabel": "Profil-Link 1 Text",
+            "primaryLinkUrl": "Profil-Link 1 URL",
+            "secondaryLinkLabel": "Profil-Link 2 Text",
+            "secondaryLinkUrl": "Profil-Link 2 URL",
+            "items": "Manuelle Bewertungskarten",
+            "author": "Autor",
+            "rating": "Sterne (1–5)",
+            "meta": "Meta / Datum"
+        },
+        "ctaBanner": {
+            "bannerLayout": "Banner-Ausrichtung"
+        }
+    }
+}
